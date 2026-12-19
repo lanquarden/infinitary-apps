@@ -103343,6 +103343,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Make your own copy of a runbook`;
   }
+  function panelChangeSavedNames() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسمك وأسماء طاقمك`;
+      case "de":
+        return `Dein Name und die Namen deiner Crew`;
+      case "es":
+        return `Tus nombres y los de tu tripulación`;
+      case "fr":
+        return `Votre nom et ceux de votre équipage`;
+      case "ja":
+        return `あなたと乗組員の名前`;
+      case "ko":
+        return `당신과 선원의 이름`;
+      case "pl":
+        return `Twoje imię i imiona załogi`;
+      case "pt-BR":
+        return `Seu nome e os da sua tripulação`;
+      case "ru":
+        return `Ваше имя и имена экипажа`;
+      case "vi":
+        return `Tên của bạn và thủy thủ đoàn`;
+      case "zh-Hans":
+        return `你和船员的名字`;
+      case "zh-Hant":
+        return `你和船員的名字`;
+      case "en-XA":
+        return `[Ýöûŕ áñð ýöûŕ çŕéŵ'š ñáɱéš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your and your crew's names‬`;
+    }
+    return `Your and your crew's names`;
+  }
   function panelChangeShowInDock() {
     switch (currentLanguage()) {
       case "ar":
@@ -258720,6 +258753,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeReleasePage,
     panelChangeRunbook,
     panelChangeRunbookCopy,
+    panelChangeSavedNames,
     panelChangeShowInDock,
     panelChangeShowWhatsNew,
     panelChangeSideBySideViews,
@@ -265633,6 +265667,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeReleasePage": [],
     "panelChangeRunbook": [],
     "panelChangeRunbookCopy": [],
+    "panelChangeSavedNames": [],
     "panelChangeShowInDock": [],
     "panelChangeShowWhatsNew": [],
     "panelChangeSideBySideViews": [],
