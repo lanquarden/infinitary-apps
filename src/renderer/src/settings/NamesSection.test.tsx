@@ -58,9 +58,7 @@ describe("Settings → General's Names controls", () => {
     expect(html.indexOf("data-names-privacy")).toBeLessThan(
       html.indexOf('id="saved-name-captain"'),
     );
-    expect(html.indexOf(m.settingsSavedNamesPrivacy())).toBeLessThan(
-      html.indexOf(">Save<"),
-    );
+    expect(html.indexOf(m.settingsSavedNamesPrivacy())).toBeLessThan(html.indexOf(">Save<"));
 
     const markers: number[] = [];
     for (const role of SAVED_NAME_ROLES) {

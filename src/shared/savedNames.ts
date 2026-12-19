@@ -135,10 +135,14 @@ const RESERVED_NAMES = new Set(
 );
 
 /** Control characters, line and paragraph separators, which a name must never carry. */
+// biome-ignore lint/suspicious/noControlCharactersInRegex: refusing control characters is the point.
 const CONTROL = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/;
 
 export type SavedNameProblem = "control" | "too-long" | "reserved";
-export type SavedNamesRejection = { role: SavedNameRole | null; problem: SavedNameProblem | "nothing" };
+export type SavedNamesRejection = {
+  role: SavedNameRole | null;
+  problem: SavedNameProblem | "nothing";
+};
 
 /** A refused name patch, carrying enough to word the refusal in the person's language. */
 export class SavedNamesError extends Error {
@@ -179,11 +183,7 @@ export function cleanSavedName(raw: string): string | undefined {
 }
 
 function reservedKey(value: string): string {
-  return value
-    .normalize("NFKC")
-    .toLowerCase()
-    .replace(/\s+/g, " ")
-    .trim();
+  return value.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
 /**
@@ -259,4 +259,3 @@ export function savedNamesRefusal(rejection: SavedNamesRejection): string {
       return m.settingsSavedNamesErrorReserved({ field });
   }
 }
-

@@ -120,5 +120,6 @@ it("finds a row by its words in the window's language and by its English ones", 
   );
   setCurrentLanguage("es");
   const spanish = facts({ sectionLabel: () => "General" });
-  for (const query of ["nombres", "apodo", "names"]) expect(items(query, spanish)).toContain("names");
+  for (const query of ["nombres", "apodo", "names"])
+    expect(items(query, spanish)).toContain("names");
 });

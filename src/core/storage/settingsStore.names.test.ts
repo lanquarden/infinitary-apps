@@ -94,7 +94,10 @@ describe("saved names in the settings store", () => {
       const rawBefore = stored(db, "saved-names");
       const attempts: { patch: Parameters<SettingsStore["setSavedNames"]>[0]; message: RegExp }[] =
         [
-          { patch: { captain: "Manolo", firstMate: "Captain" }, message: /reserved for a role or tool/ },
+          {
+            patch: { captain: "Manolo", firstMate: "Captain" },
+            message: /reserved for a role or tool/,
+          },
           { patch: { crewTogether: "bad\nname" }, message: /control characters/ },
           { patch: { captain: "a".repeat(41) }, message: /at most 40 characters/ },
           { patch: {}, message: /at least one name/ },

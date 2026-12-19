@@ -20,6 +20,7 @@ Clearing every saved name removes the row; unknown fields a later build saves ar
 
 Settings sends only the roles whose trimmed draft differs from the saved record, so a stale form does not overwrite another device's edit.
 An individual Clear sends `null` for that role alone and leaves the unsaved drafts in the other fields; Reset all sends all four `null`s and asks nothing.
-The first mate changes the same setting only through the catalogued `saved-names` action (`src/shared/savedNamesActions.ts`), at the `asked` tier: `current` is `inf:settings:saved-names:get`, `change` is `inf:settings:saved-names:set`, its readback is the saved record, and the action trail records which roles changed or were cleared. A panel granted `saved-names` changes it through that same catalog line; `settings.current` does not expose names to a panel.
+The first mate changes the same setting only through the catalogued `saved-names` action (`src/shared/savedNamesActions.ts`), at the `asked` tier: `current` is `inf:settings:saved-names:get`, `change` is `inf:settings:saved-names:set`, its readback is the saved record, and the action trail records which roles changed or were cleared.
+A panel granted `saved-names` changes it through that same catalog line; `settings.current` does not expose names to a panel.
 The contract change `saved-names` (`src/shared/contract-changes/saved-names.md`) publishes those two optional requests to views; an older home does not answer them, so a new window shows the row unavailable.
 An older view or phone calls neither request and receives no new field in any existing answer or push; because the names sit in their own row, an older build saving the look or another setting, or reconnecting, never erases them.

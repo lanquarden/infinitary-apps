@@ -100,8 +100,8 @@ import {
   applySavedNamesPatch,
   readSavedNames,
   type SavedNames,
-  type SavedNamesPatch,
   SavedNamesError,
+  type SavedNamesPatch,
   savedNamesRefusal,
 } from "@shared/savedNames";
 import { DEFAULT_SHARING, type Sharing, sharingSchema } from "@shared/sharing";

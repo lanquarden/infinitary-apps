@@ -101,7 +101,10 @@ describe("optional saved names patches", () => {
 
   it("rejects every invalid or empty patch atomically, naming the field and reason", () => {
     const cases: { patch: Record<string, string | null>; expected: string }[] = [
-      { patch: { captain: "Val", firstMate: "Captain" }, expected: "First mate's name is reserved for a role or tool." },
+      {
+        patch: { captain: "Val", firstMate: "Captain" },
+        expected: "First mate's name is reserved for a role or tool.",
+      },
       { patch: { captain: "bad\u0000" }, expected: "Your name cannot contain control characters." },
       {
         patch: { crewTogether: "a".repeat(SAVED_NAME_MAX_LENGTH + 1) },

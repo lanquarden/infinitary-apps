@@ -30,6 +30,7 @@ import {
 } from "../preferences";
 import { projectPanelViewSchema } from "../projectPanels";
 import { runbookViewSchema } from "../runbooks";
+import { savedNamesPatchSchema, savedNamesSchema } from "../savedNames";
 import {
   phoneDiagnosticSchema,
   sharingAskAnswerSchema,
@@ -37,7 +38,6 @@ import {
   sharingPreviewSchema,
   sharingViewSchema,
 } from "../sharing";
-import { savedNamesPatchSchema, savedNamesSchema } from "../savedNames";
 import { settingsShowSchema } from "../showActions";
 import { summaryPointSchema, summaryPointViewSchema } from "../summaryPoint";
 import { tagCheckChangeSchema, tagCheckReadSchema, tagCheckViewSchema } from "../tagCheck";

@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
 import { settingRow } from "./settings";
+import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 // docs/saved-names.md: Settings → General's Names
 // row is reachable from the keyboard, explains where names travel before
@@ -16,44 +18,74 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
     const row = settingRow(page, "names");
     await expect(row).toBeVisible();
     const privacy = row.locator("[data-names-privacy]");
-    await expect(privacy).toContainText("Where names travel");
-    await expect(privacy).toContainText("Antigravity gets screen labels only");
-    await expect(privacy).toContainText("Use nicknames if you prefer privacy");
-    const captain = row.getByRole("textbox", { name: "Your name", exact: true });
-    const firstMate = row.getByRole("textbox", { name: "First mate's name", exact: true });
-    const crewmate = row.getByRole("textbox", { name: "One crewmate's name", exact: true });
-    const crewTogether = row.getByRole("textbox", { name: "Crew together's name", exact: true });
+    await expect(privacy).toContainText(m.settingsSavedNamesPrivacyTitle());
+    await expect(privacy).toContainText(m.settingsSavedNamesPrivacy());
+    const labelCaptain = m.settingsSavedNamesYou();
+    const labelFirstMate = m.settingsSavedNamesFirstMate();
+    const labelCrewmate = m.settingsSavedNamesCrewmate();
+    const labelCrewTogether = m.settingsSavedNamesCrewTogether();
+    const captain = row.getByRole("textbox", { name: labelCaptain, exact: true });
+    const firstMate = row.getByRole("textbox", { name: labelFirstMate, exact: true });
+    const crewmate = row.getByRole("textbox", { name: labelCrewmate, exact: true });
+    const crewTogether = row.getByRole("textbox", { name: labelCrewTogether, exact: true });
     // The disclosure sits before every names control in reading order.
     expect(
       await page.evaluate(() => {
         const note = document.querySelector('[data-setting="names"] [data-names-privacy]');
         const input = document.querySelector("#saved-name-captain");
         return Boolean(
-          note &&
-            input &&
-            note.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_FOLLOWING,
+          note && input && note.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_FOLLOWING,
         );
       }),
     ).toBe(true);
 
-    // Tab reaches each field through its own Clear button; typing fills all four.
-    await captain.focus();
-    await page.keyboard.type("Manolo");
-    await page.keyboard.press("Tab");
-    await expect(row.getByRole("button", { name: "Clear: Your name" })).toBeFocused();
-    await page.keyboard.press("Tab");
+    // Tab reaches each field through its own Clear button, then Save and Reset all.
+    const clearCaptain = row.getByRole("button", {
+      name: m.settingsSavedNamesClearField({ field: labelCaptain }),
+    });
+    const clearFirstMate = row.getByRole("button", {
+      name: m.settingsSavedNamesClearField({ field: labelFirstMate }),
+    });
+    const clearCrewmate = row.getByRole("button", {
+      name: m.settingsSavedNamesClearField({ field: labelCrewmate }),
+    });
+    const clearCrewTogether = row.getByRole("button", {
+      name: m.settingsSavedNamesClearField({ field: labelCrewTogether }),
+    });
+    const save = row.getByRole("button", { name: m.settingsSavedNamesSave(), exact: true });
+    const resetAll = row.getByRole("button", { name: m.settingsSavedNamesResetAll(), exact: true });
+    await focusOn(captain);
+    await typeInto(captain, "Manolo");
+    await pressKey(captain, "Tab");
+    await expect(clearCaptain).toBeFocused();
+    await pressKey(clearCaptain, "Tab");
     await expect(firstMate).toBeFocused();
-    await page.keyboard.type("Manolito");
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
+    await typeInto(firstMate, "Manolito");
+    await pressKey(firstMate, "Tab");
+    await expect(clearFirstMate).toBeFocused();
+    await pressKey(clearFirstMate, "Tab");
     await expect(crewmate).toBeFocused();
-    await page.keyboard.type("Leonor");
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
+    await typeInto(crewmate, "Leonor");
+    await pressKey(crewmate, "Tab");
+    await expect(clearCrewmate).toBeFocused();
+    await pressKey(clearCrewmate, "Tab");
     await expect(crewTogether).toBeFocused();
-    await page.keyboard.type("Manolitos");
-    const save = row.getByRole("button", { name: "Save", exact: true });
-    await save.click();
+    await typeInto(crewTogether, "Manolitos");
+    await pressKey(crewTogether, "Tab");
+    await expect(clearCrewTogether).toBeFocused();
+    await pressKey(clearCrewTogether, "Tab");
+    await expect(save).toBeFocused();
+    await pressKey(save, "Tab");
+    await expect(resetAll).toBeFocused();
+    await pressKey(resetAll, "Enter");
+    await expect
+      .poll(() => page.evaluate(() => window.infinitary.settings.getSavedNames()))
+      .toEqual({});
+    await captain.fill("Manolo");
+    await firstMate.fill("Manolito");
+    await crewmate.fill("Leonor");
+    await crewTogether.fill("Manolitos");
+    await pressKey(save, "Enter");
     await expect
       .poll(() => page.evaluate(() => window.infinitary.settings.getSavedNames()))
       .toEqual({
@@ -85,7 +117,7 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
       });
 
     // Individual Clear returns one field to the default.
-    await row.getByRole("button", { name: "Clear: One crewmate's name" }).click();
+    await clearCrewmate.click();
     await expect(crewmate).toHaveValue("");
     await expect
       .poll(() => page.evaluate(() => window.infinitary.settings.getSavedNames()))
@@ -94,7 +126,9 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
     // A reserved word is refused with the local error and keeps the saved names.
     await captain.fill("Captain");
     await save.click();
-    await expect(row.getByText("Your name is reserved for a role or tool.")).toBeVisible();
+    await expect(
+      row.getByText(m.settingsSavedNamesErrorReserved({ field: labelCaptain })),
+    ).toBeVisible();
     expect(await page.evaluate(() => window.infinitary.settings.getSavedNames())).toEqual({
       captain: "Manolo",
       firstMate: "Manolito II",
@@ -102,7 +136,7 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
     });
 
     // Reset all clears every field and returns the defaults.
-    await row.getByRole("button", { name: "Reset all", exact: true }).click();
+    await resetAll.click();
     await expect
       .poll(() => page.evaluate(() => window.infinitary.settings.getSavedNames()))
       .toEqual({});

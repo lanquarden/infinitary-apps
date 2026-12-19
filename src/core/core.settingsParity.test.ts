@@ -1757,5 +1757,4 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         .catch(() => {});
     }
   });
-
 });

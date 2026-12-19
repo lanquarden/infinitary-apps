@@ -64,9 +64,7 @@ export function NamesSectionView({
   onResetAll,
 }: NamesSectionViewProps) {
   const available = saved !== null;
-  const dirty = SAVED_NAME_ROLES.some(
-    (role) => drafts[role].trim() !== (saved?.[role] ?? ""),
-  );
+  const dirty = SAVED_NAME_ROLES.some((role) => drafts[role].trim() !== (saved?.[role] ?? ""));
   return (
     <SettingRow
       id="names"
@@ -158,7 +156,14 @@ export function NamesSectionView({
               );
             })}
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "var(--space-2)",
+              flexWrap: "wrap",
+            }}
+          >
             <Button
               variant="primary"
               size="md"
