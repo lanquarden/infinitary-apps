@@ -103,6 +103,36 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
     await expect(crewmate).toHaveValue("Leonor");
     await expect(crewTogether).toHaveValue("Manolitos");
 
+    // Each Clear button clears only its own role while the other three stay saved.
+    const allNames = {
+      captain: "Manolo",
+      firstMate: "Manolito",
+      crewmate: "Leonor",
+      crewTogether: "Manolitos",
+    } as const;
+    const fields = [
+      ["captain", captain, clearCaptain],
+      ["firstMate", firstMate, clearFirstMate],
+      ["crewmate", crewmate, clearCrewmate],
+      ["crewTogether", crewTogether, clearCrewTogether],
+    ] as const;
+    for (const [role, input, clear] of fields) {
+      const without = Object.fromEntries(Object.entries(allNames).filter(([key]) => key !== role));
+      await clear.click();
+      await expect
+        .poll(() => page.evaluate(() => window.infinitary.settings.getSavedNames()))
+        .toEqual(without);
+      await expect(input).toHaveValue("");
+      for (const [otherRole, otherInput] of fields)
+        if (otherRole !== role) await expect(otherInput).toHaveValue(allNames[otherRole]);
+      await input.fill(allNames[role]);
+      await save.click();
+      await expect
+        .poll(() => page.evaluate(() => window.infinitary.settings.getSavedNames()))
+        .toEqual(allNames);
+      await expect(input).toHaveValue(allNames[role]);
+    }
+
     // A partial edit changes one field and leaves the other three.
     await firstMate.fill("");
     await firstMate.type("Manolito II");
@@ -142,6 +172,56 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
       .toEqual({});
     for (const input of [captain, firstMate, crewmate, crewTogether])
       await expect(input).toHaveValue("");
+
+    // A second writer changes the home while this form still holds the old
+    // readback; Clear adopts the newer record and keeps only the pending edit.
+    await captain.fill("Manolo");
+    await firstMate.fill("Manolito");
+    await crewmate.fill("Leonor");
+    await crewTogether.fill("Manolitos");
+    await save.click();
+    await expect
+      .poll(() => page.evaluate(() => window.infinitary.settings.getSavedNames()))
+      .toEqual({
+        captain: "Manolo",
+        firstMate: "Manolito",
+        crewmate: "Leonor",
+        crewTogether: "Manolitos",
+      });
+    expect(
+      await page.evaluate(() => window.infinitary.settings.setSavedNames({ captain: "Miguel" })),
+    ).toEqual({
+      captain: "Miguel",
+      firstMate: "Manolito",
+      crewmate: "Leonor",
+      crewTogether: "Manolitos",
+    });
+    await crewmate.fill("Lucía");
+    await clearFirstMate.click();
+    await expect
+      .poll(() => page.evaluate(() => window.infinitary.settings.getSavedNames()))
+      .toEqual({ captain: "Miguel", crewmate: "Leonor", crewTogether: "Manolitos" });
+    await expect(captain).toHaveValue("Miguel");
+    await expect(firstMate).toHaveValue("");
+    await expect(crewmate).toHaveValue("Lucía");
+    await expect(crewTogether).toHaveValue("Manolitos");
+
+    // Another writer changes an untouched field before Save; only the edited
+    // crewmate is sent and the newer crew-together name survives.
+    expect(
+      await page.evaluate(() =>
+        window.infinitary.settings.setSavedNames({ crewTogether: "Manolitos II" }),
+      ),
+    ).toEqual({
+      captain: "Miguel",
+      crewmate: "Leonor",
+      crewTogether: "Manolitos II",
+    });
+    await save.click();
+    await expect
+      .poll(() => page.evaluate(() => window.infinitary.settings.getSavedNames()))
+      .toEqual({ captain: "Miguel", crewmate: "Lucía", crewTogether: "Manolitos II" });
+    await expect(crewTogether).toHaveValue("Manolitos II");
   } finally {
     await launched.close();
   }

@@ -119,4 +119,61 @@ describe("saved names across connected devices and homes", () => {
       dbB.close();
     }
   });
+
+  it("keeps two connected views' partial edits and one view's clear on the same home", async () => {
+    const db = openInMemoryDatabase();
+    try {
+      const store = new SettingsStore(db);
+      const at = await home({ dispatch: dispatchFor(store) });
+      const grant = await at.join();
+      const mac = await connectClient(grant, {
+        changes: ["saved-names"],
+        system: { system: "macos" },
+      });
+      const phone = await connectClient(grant, {
+        changes: ["saved-names"],
+        system: { system: "ios" },
+      });
+      expect(await mac.invoke("inf:settings:saved-names:set", [{ captain: "Manolo" }])).toEqual({
+        captain: "Manolo",
+      });
+
+      // Two views set different roles on the same home; neither partial patch erases the other.
+      const [fromMac, fromPhone] = await Promise.all([
+        mac.invoke("inf:settings:saved-names:set", [{ crewmate: "Leonor" }]),
+        phone.invoke("inf:settings:saved-names:set", [{ firstMate: "Manolito" }]),
+      ]);
+      expect(fromMac).toMatchObject({ crewmate: "Leonor" });
+      expect(fromPhone).toMatchObject({ firstMate: "Manolito" });
+      expect(store.getSavedNames()).toEqual({
+        captain: "Manolo",
+        firstMate: "Manolito",
+        crewmate: "Leonor",
+      });
+
+      // A refused save from one view leaves the same home's record untouched.
+      await expect(
+        mac.invoke("inf:settings:saved-names:set", [{ captain: "Captain" }]),
+      ).rejects.toThrow(/reserved for a role or tool/);
+      expect(store.getSavedNames()).toEqual({
+        captain: "Manolo",
+        firstMate: "Manolito",
+        crewmate: "Leonor",
+      });
+
+      // One view clears a role while another edits a different role.
+      const [cleared] = await Promise.all([
+        phone.invoke("inf:settings:saved-names:set", [{ firstMate: null }]),
+        mac.invoke("inf:settings:saved-names:set", [{ crewmate: "Lucía" }]),
+      ]);
+      expect(cleared).not.toHaveProperty("firstMate");
+      expect(cleared).toMatchObject({ captain: "Manolo" });
+      expect(store.getSavedNames()).toEqual({ captain: "Manolo", crewmate: "Lucía" });
+
+      await mac.close();
+      await phone.close();
+    } finally {
+      db.close();
+    }
+  });
 });

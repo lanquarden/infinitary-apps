@@ -6,6 +6,7 @@ import {
   type SavedNames,
   type SavedNamesPatch,
   savedNameLabel,
+  savedNamesPatchRefusal,
 } from "@shared/savedNames";
 import { useEffect, useState } from "react";
 import { Button, Input } from "../design";
@@ -13,16 +14,35 @@ import { ROW_GAP, SETTINGS_QUIET_TEXT, SettingRow } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
 
 type Drafts = Record<SavedNameRole, string>;
+/** Only the fields the person actually edited; everything else follows the latest readback. */
+export type NamesEdits = Partial<Drafts>;
 
-const EMPTY_DRAFTS: Drafts = { captain: "", firstMate: "", crewmate: "", crewTogether: "" };
-
-function draftsOf(names: SavedNames | null): Drafts {
+/** The values shown in the four fields: real edits on top of the current saved record. */
+export function namesDrafts(saved: SavedNames | null, edits: NamesEdits): Drafts {
   return {
-    captain: names?.captain ?? "",
-    firstMate: names?.firstMate ?? "",
-    crewmate: names?.crewmate ?? "",
-    crewTogether: names?.crewTogether ?? "",
+    captain: edits.captain ?? saved?.captain ?? "",
+    firstMate: edits.firstMate ?? saved?.firstMate ?? "",
+    crewmate: edits.crewmate ?? saved?.crewmate ?? "",
+    crewTogether: edits.crewTogether ?? saved?.crewTogether ?? "",
   };
+}
+
+/** Records one typed field, dropping the override when it matches the saved readback again. */
+export function withNameDraft(
+  saved: SavedNames | null,
+  edits: NamesEdits,
+  role: SavedNameRole,
+  value: string,
+): NamesEdits {
+  if (value === (saved?.[role] ?? "")) return withoutNameDraft(edits, role);
+  return { ...edits, [role]: value };
+}
+
+/** Drops one role's draft while keeping every other edited field. */
+export function withoutNameDraft(edits: NamesEdits, role: SavedNameRole): NamesEdits {
+  const next = { ...edits };
+  delete next[role];
+  return next;
 }
 
 /** Only the fields whose trimmed draft differs from the saved name, so another device's edit elsewhere survives. */
@@ -195,43 +215,52 @@ export function NamesSectionView({
  */
 export function NamesSection() {
   const save = useSettingSave(() => window.infinitary.settings.getSavedNames());
-  const [drafts, setDrafts] = useState<Drafts | null>(null);
+  const [edits, setEdits] = useState<NamesEdits>({});
+  const [refusal, setRefusal] = useState<string | null>(null);
   useEffect(() => {
     void save.refresh();
   }, [save.refresh]);
   const view = save.value;
-  const shown = drafts ?? draftsOf(view);
+  const shown = namesDrafts(view, edits);
 
   const onDraft = (role: SavedNameRole, value: string) => {
-    setDrafts({ ...shown, [role]: value });
+    setRefusal(null);
+    setEdits((current) => withNameDraft(view, current, role, value));
   };
   const onSave = () => {
     if (!view) return;
     const patch = namesPatch(view, shown);
-    if (Object.keys(patch).length === 0) return;
+    const problem = savedNamesPatchRefusal(patch);
+    if (problem) {
+      setRefusal(problem);
+      return;
+    }
+    setRefusal(null);
     void save.save(async () => {
       const next = await window.infinitary.settings.setSavedNames(patch);
-      setDrafts(draftsOf(next));
+      setEdits({});
       return next;
     });
   };
   const onClear = (role: SavedNameRole) => {
     if (!view) return;
+    setRefusal(null);
     if (view[role] === undefined) {
-      setDrafts({ ...shown, [role]: "" });
+      setEdits((current) => withoutNameDraft(current, role));
       return;
     }
     void save.save(async () => {
       const next = await window.infinitary.settings.setSavedNames({ [role]: null });
-      setDrafts({ ...shown, [role]: "" });
+      setEdits((current) => withoutNameDraft(current, role));
       return next;
     });
   };
   const onResetAll = () => {
     if (!view) return;
+    setRefusal(null);
     const hadSaved = SAVED_NAME_ROLES.some((role) => view[role] !== undefined);
     if (!hadSaved) {
-      setDrafts(EMPTY_DRAFTS);
+      setEdits({});
       return;
     }
     void save.save(async () => {
@@ -241,7 +270,7 @@ export function NamesSection() {
         crewmate: null,
         crewTogether: null,
       });
-      setDrafts(EMPTY_DRAFTS);
+      setEdits({});
       return next;
     });
   };
@@ -249,7 +278,7 @@ export function NamesSection() {
     <NamesSectionView
       saved={view}
       drafts={shown}
-      error={save.error}
+      error={refusal ?? save.error}
       saving={save.saving}
       onDraft={onDraft}
       onSave={onSave}

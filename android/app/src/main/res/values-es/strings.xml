@@ -3730,6 +3730,7 @@
     <string name="panelChangeReleasePage">Abrir la página de una versión</string>
     <string name="panelChangeRunbook">Qué manuales están activados</string>
     <string name="panelChangeRunbookCopy">Hacer tu propia copia de un manual</string>
+    <string name="panelChangeSavedNames">Tus nombres y los de tu tripulación</string>
     <string name="panelChangeShowInDock">Mostrar en el Dock</string>
     <string name="panelChangeShowWhatsNew">Mostrar las novedades</string>
     <string name="panelChangeSideBySideViews">Mostrar las vistas lado a lado en ventanas anchas</string>

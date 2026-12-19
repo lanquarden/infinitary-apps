@@ -3480,6 +3480,7 @@
     <string name="panelChangeReleasePage">バージョンのリリースページを開く</string>
     <string name="panelChangeRunbook">有効なランブック</string>
     <string name="panelChangeRunbookCopy">ランブックの自分用コピーを作る</string>
+    <string name="panelChangeSavedNames">あなたと乗組員の名前</string>
     <string name="panelChangeShowInDock">Dockに表示</string>
     <string name="panelChangeShowWhatsNew">新機能を表示</string>
     <string name="panelChangeSideBySideViews">広いウィンドウでビューを並べて表示</string>

@@ -2913,6 +2913,7 @@
   {"said":{"m":"panelChangeReleasePage"},"words":"Open a version's release page"},
   {"said":{"m":"panelChangeRunbook"},"words":"Which runbooks are on"},
   {"said":{"m":"panelChangeRunbookCopy"},"words":"Make your own copy of a runbook"},
+  {"said":{"m":"panelChangeSavedNames"},"words":"Your and your crew's names"},
   {"said":{"m":"panelChangeShowInDock"},"words":"Show in the Dock"},
   {"said":{"m":"panelChangeShowWhatsNew"},"words":"Show what's new"},
   {"said":{"m":"panelChangeSideBySideViews"},"words":"Show views side by side on wide windows"},

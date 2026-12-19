@@ -3102,6 +3102,7 @@
 "panelChangeReleasePage" = "Release-Seite einer Version öffnen";
 "panelChangeRunbook" = "Welche Leitfäden aktiv sind";
 "panelChangeRunbookCopy" = "Eigene Kopie eines Leitfadens anlegen";
+"panelChangeSavedNames" = "Dein Name und die Namen deiner Crew";
 "panelChangeShowInDock" = "Im Dock anzeigen";
 "panelChangeShowWhatsNew" = "Neuigkeiten anzeigen";
 "panelChangeSideBySideViews" = "Ansichten in breiten Fenstern nebeneinander zeigen";

@@ -83,6 +83,7 @@ const RESERVED_NAMES = new Set(
     "worker",
     // Tools the first mate, crewmates and models can call.
     "app_change",
+    "app_command",
     "app_state",
     "app_launch",
     "ask_secret",
@@ -91,6 +92,7 @@ const RESERVED_NAMES = new Set(
     "cancel_schedule",
     "capture_panel",
     "check_change",
+    "close_card",
     "compact_context",
     "correction_case",
     "create_task",
@@ -99,35 +101,52 @@ const RESERVED_NAMES = new Set(
     "edit",
     "edit_file",
     "emit_card",
+    "file_followup",
     "find",
     "finish_change",
     "firstmate_echo",
     "flag_duplicate",
     "flag_missed_escalation",
+    "generate_image",
     "github_read",
     "github_write",
     "glob",
     "grep",
     "install_plugin",
+    "integrations",
     "interrupt_crewmate",
+    "knowledge",
     "link_tasks",
+    "lint_panel",
     "list_tasks",
+    "locate_project",
     "ls",
     "move_task",
+    "note_progress",
+    "open_change",
     "open_work",
     "personalize",
+    "place_panel",
     "prepare_change",
     "read",
     "read_file",
+    "read_more",
     "read_workflow",
+    "record_knowledge",
+    "reply",
+    "report",
     "revise_required_action",
     "say_on_call",
     "schedule_prompt",
     "settle_task",
+    "show_merge_card",
     "spawn_crewmate",
+    "start_program",
     "steer_crewmate",
     "supervision_log",
+    "tasks",
     "update_task",
+    "use_integration",
     "web_read",
     "web_search",
     "write",
@@ -258,5 +277,21 @@ export function savedNamesRefusal(rejection: SavedNamesRejection): string {
       });
     case "reserved":
       return m.settingsSavedNamesErrorReserved({ field });
+  }
+}
+
+/**
+ * The refusal for a patch the controls are about to send, worded in the
+ * calling view's language, or null when it is valid. The core still checks
+ * every write; the renderer asks this first so a remote view shows its own
+ * language rather than the home's.
+ */
+export function savedNamesPatchRefusal(patch: SavedNamesPatch): string | null {
+  try {
+    applySavedNamesPatch({}, patch);
+    return null;
+  } catch (error) {
+    if (error instanceof SavedNamesError) return savedNamesRefusal(error.rejection);
+    throw error;
   }
 }

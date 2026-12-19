@@ -3605,6 +3605,7 @@
     <string name="panelChangeReleasePage">Open a version\'s release page</string>
     <string name="panelChangeRunbook">Which runbooks are on</string>
     <string name="panelChangeRunbookCopy">Make your own copy of a runbook</string>
+    <string name="panelChangeSavedNames">Your and your crew\'s names</string>
     <string name="panelChangeShowInDock">Show in the Dock</string>
     <string name="panelChangeShowWhatsNew">Show what\'s new</string>
     <string name="panelChangeSideBySideViews">Show views side by side on wide windows</string>

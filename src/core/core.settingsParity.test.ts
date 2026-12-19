@@ -1669,10 +1669,10 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       devices.mockRestore();
     }
   });
-  // The captain's names plan (INA2-4, saved-names): controls and the first
-  // mate's explicit request both go through the one catalogued action and
-  // validated channel, with readback, permission, change records, partial
-  // edits, a refusal that keeps prior values, and Reset all clearing every role.
+  // Controls and the first mate's explicit request both use the one
+  // catalogued action and validated channel, which read back saved names,
+  // record changes, keep partial edits, refuse invalid values without losing
+  // prior names, and clear every role on Reset all.
   it("saves, edits, clears and resets optional names through the shared action and channel", async () => {
     const get = () => core.dispatch("inf:settings:saved-names:get", []);
     const all = {

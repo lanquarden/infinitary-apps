@@ -1,9 +1,22 @@
 import { setCurrentLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
-import { SAVED_NAME_ROLES, type SavedNames, savedNameLabel } from "@shared/savedNames";
+import {
+  SAVED_NAME_ROLES,
+  type SavedNames,
+  savedNameLabel,
+  savedNamesPatchRefusal,
+} from "@shared/savedNames";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
-import { NamesSectionView, namesPatch } from "./NamesSection";
+import {
+  type NamesEdits,
+  NamesSectionView,
+  namesDrafts,
+  namesPatch,
+  withNameDraft,
+  withoutNameDraft,
+} from "./NamesSection";
+import { SettingSave, type SettingSaveState } from "./settingSave";
 
 const draftsFor = (saved: SavedNames) => ({
   captain: saved.captain ?? "",
@@ -27,13 +40,14 @@ function render(
   saved: SavedNames | null,
   drafts: ReturnType<typeof draftsFor>,
   saving = false,
+  error: string | null = null,
 ): string {
   setCurrentLanguage(language);
   return renderToStaticMarkup(
     <NamesSectionView
       saved={saved}
       drafts={drafts}
-      error={null}
+      error={error}
       saving={saving}
       onDraft={() => {}}
       onSave={() => {}}
@@ -154,5 +168,64 @@ describe("Settings → General's Names controls", () => {
       crewmate: "Manolo",
       crewTogether: "Manolitos",
     });
+  });
+
+  it("words invalid drafts and refusals in the viewing window's Spanish before sending them", () => {
+    setCurrentLanguage("es");
+    const refusal = savedNamesPatchRefusal({ captain: "Captain" });
+    expect(refusal).toBe(m.settingsSavedNamesErrorReserved({ field: m.settingsSavedNamesYou() }));
+    expect(refusal).not.toContain("is reserved for a role or tool");
+    expect(savedNamesPatchRefusal({ captain: null })).toBeNull();
+    const saved = { captain: "Manolo" };
+    const html = render("es", saved, draftsFor(saved), false, refusal);
+    expect(html).toContain(refusal);
+    setCurrentLanguage("en");
+    expect(savedNamesPatchRefusal({ captain: "Captain" })).toBe(
+      "Your name is reserved for a role or tool.",
+    );
+  });
+
+  it("keeps only genuine drafts across a second writer, Clear and failed-save recovery", async () => {
+    let server: SavedNames = { captain: "Manolo", firstMate: "Manolito", crewmate: "Leonor" };
+    let edits: NamesEdits = {};
+    edits = withNameDraft(server, edits, "crewmate", "Lucía");
+    expect(withNameDraft(server, edits, "crewmate", "Leonor")).toEqual({});
+
+    // Another view saves while this form holds the old readback; a failed save
+    // re-reads that newer record and must not turn the old readback into drafts.
+    server = { ...server, captain: "Miguel" };
+    const states: SettingSaveState<SavedNames>[] = [];
+    const writer = new SettingSave(
+      async () => server,
+      (state) => states.push(state),
+      "Reload Names.",
+    );
+    expect(
+      await writer.save(async () => {
+        throw new Error("Could not save Names. Try again.");
+      }),
+    ).toBe(false);
+    expect(writer.state.error).toBe("Could not save Names. Try again.");
+    const recovered = writer.state.value!;
+    expect(recovered).toEqual({ captain: "Miguel", firstMate: "Manolito", crewmate: "Leonor" });
+    expect(namesDrafts(recovered, edits)).toEqual({
+      captain: "Miguel",
+      firstMate: "Manolito",
+      crewmate: "Lucía",
+      crewTogether: "",
+    });
+    expect(namesPatch(recovered, namesDrafts(recovered, edits))).toEqual({ crewmate: "Lucía" });
+
+    // Clear removes the saved role and only that role's draft; other edits stay.
+    edits = withNameDraft(recovered, edits, "firstMate", "Leo");
+    server = { captain: "Miguel", crewmate: "Leonor", crewTogether: "Manolitos" };
+    edits = withoutNameDraft(edits, "firstMate");
+    expect(namesDrafts(server, edits)).toEqual({
+      captain: "Miguel",
+      firstMate: "",
+      crewmate: "Lucía",
+      crewTogether: "Manolitos",
+    });
+    expect(namesPatch(server, namesDrafts(server, edits))).toEqual({ crewmate: "Lucía" });
   });
 });

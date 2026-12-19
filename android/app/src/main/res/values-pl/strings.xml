@@ -3855,6 +3855,7 @@
     <string name="panelChangeReleasePage">Otwórz stronę wydania wersji</string>
     <string name="panelChangeRunbook">Które procedury są włączone</string>
     <string name="panelChangeRunbookCopy">Utwórz własną kopię procedury</string>
+    <string name="panelChangeSavedNames">Twoje imię i imiona załogi</string>
     <string name="panelChangeShowInDock">Pokazuj w Docku</string>
     <string name="panelChangeShowWhatsNew">Pokaż nowości</string>
     <string name="panelChangeSideBySideViews">Pokazuj widoki obok siebie w szerokich oknach</string>

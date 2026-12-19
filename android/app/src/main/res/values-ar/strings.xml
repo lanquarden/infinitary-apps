@@ -4105,6 +4105,7 @@
     <string name="panelChangeReleasePage">فتح صفحة إصدار</string>
     <string name="panelChangeRunbook">أدلة التشغيل المفعّلة</string>
     <string name="panelChangeRunbookCopy">إنشاء نسختك من دليل تشغيل</string>
+    <string name="panelChangeSavedNames">اسمك وأسماء طاقمك</string>
     <string name="panelChangeShowInDock">العرض في Dock</string>
     <string name="panelChangeShowWhatsNew">عرض الجديد</string>
     <string name="panelChangeSideBySideViews">عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة</string>

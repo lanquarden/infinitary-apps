@@ -3480,6 +3480,7 @@
     <string name="panelChangeReleasePage">打开版本的发布页面</string>
     <string name="panelChangeRunbook">启用的操作手册</string>
     <string name="panelChangeRunbookCopy">复制一份自己的操作手册</string>
+    <string name="panelChangeSavedNames">你和船员的名字</string>
     <string name="panelChangeShowInDock">在程序坞中显示</string>
     <string name="panelChangeShowWhatsNew">显示新功能</string>
     <string name="panelChangeSideBySideViews">在宽窗口中并排显示视图</string>

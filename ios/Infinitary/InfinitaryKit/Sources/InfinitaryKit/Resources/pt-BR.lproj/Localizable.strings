@@ -3102,6 +3102,7 @@
 "panelChangeReleasePage" = "Abrir a página de uma versão";
 "panelChangeRunbook" = "Quais manuais estão ativos";
 "panelChangeRunbookCopy" = "Fazer sua própria cópia de um manual";
+"panelChangeSavedNames" = "Seu nome e os da sua tripulação";
 "panelChangeShowInDock" = "Mostrar no Dock";
 "panelChangeShowWhatsNew" = "Mostrar as novidades";
 "panelChangeSideBySideViews" = "Mostrar as visualizações lado a lado em janelas largas";

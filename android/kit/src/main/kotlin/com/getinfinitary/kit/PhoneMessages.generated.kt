@@ -3232,6 +3232,7 @@ object PhoneMessages {
     fun `panelChangeReleasePage`(): String = PhoneWords.format("panelChangeReleasePage", listOf())
     fun `panelChangeRunbook`(): String = PhoneWords.format("panelChangeRunbook", listOf())
     fun `panelChangeRunbookCopy`(): String = PhoneWords.format("panelChangeRunbookCopy", listOf())
+    fun `panelChangeSavedNames`(): String = PhoneWords.format("panelChangeSavedNames", listOf())
     fun `panelChangeShowInDock`(): String = PhoneWords.format("panelChangeShowInDock", listOf())
     fun `panelChangeShowWhatsNew`(): String = PhoneWords.format("panelChangeShowWhatsNew", listOf())
     fun `panelChangeSideBySideViews`(): String = PhoneWords.format("panelChangeSideBySideViews", listOf())

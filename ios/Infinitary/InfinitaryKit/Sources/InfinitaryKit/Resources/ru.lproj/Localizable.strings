@@ -3102,6 +3102,7 @@
 "panelChangeReleasePage" = "Открыть страницу выпуска версии";
 "panelChangeRunbook" = "Какие руководства включены";
 "panelChangeRunbookCopy" = "Сделать свою копию руководства";
+"panelChangeSavedNames" = "Ваше имя и имена экипажа";
 "panelChangeShowInDock" = "Показывать в Dock";
 "panelChangeShowWhatsNew" = "Показывать, что нового";
 "panelChangeSideBySideViews" = "Показывать виды рядом в широких окнах";

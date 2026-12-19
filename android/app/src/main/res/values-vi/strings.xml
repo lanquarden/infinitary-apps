@@ -3480,6 +3480,7 @@
     <string name="panelChangeReleasePage">Mở trang phát hành của một phiên bản</string>
     <string name="panelChangeRunbook">Những quy trình đang bật</string>
     <string name="panelChangeRunbookCopy">Tạo bản sao quy trình của riêng bạn</string>
+    <string name="panelChangeSavedNames">Tên của bạn và thủy thủ đoàn</string>
     <string name="panelChangeShowInDock">Hiện trên Dock</string>
     <string name="panelChangeShowWhatsNew">Hiện có gì mới</string>
     <string name="panelChangeSideBySideViews">Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng</string>

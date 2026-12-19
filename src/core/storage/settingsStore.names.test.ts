@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { type AppDatabase, openInMemoryDatabase } from "./db";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { type AppDatabase, openDatabase, openInMemoryDatabase } from "./db";
 import { SettingsStore } from "./settingsStore";
 
 /** Reads the raw JSON row an older or later build also shares. */
@@ -30,8 +31,11 @@ function withStore(run: (db: AppDatabase, store: SettingsStore) => void): void {
 // clears, defaults when blank, invalid saves rejected without losing values,
 // independent between homes, and never erased by an older build's own writes.
 describe("saved names in the settings store", () => {
-  it("starts empty with local defaults and persists all four names, a partial edit and a reopen", () => {
-    withStore((db, store) => {
+  it("starts empty with local defaults and persists all four names, a partial edit and a clear across a disk reopen", () => {
+    const dir = scratchDir("saved-names-persist-");
+    let db: AppDatabase | null = openDatabase(dir);
+    try {
+      const store = new SettingsStore(db);
       expect(store.getSavedNames()).toEqual({});
       expect(stored(db, "saved-names")).toBeUndefined();
 
@@ -62,20 +66,35 @@ describe("saved names in the settings store", () => {
         firstMate: "Manolito",
         crewTogether: "Manolitos",
       });
-      // A reopened store on the same home database reads the same values.
+      // Close the disposable database and reopen its folder, as an app restart does.
+      db.close();
+      db = openDatabase(dir);
       expect(new SettingsStore(db).getSavedNames()).toEqual({
         captain: "Manolo",
         firstMate: "Manolito",
         crewTogether: "Manolitos",
       });
-    });
+    } finally {
+      db?.close();
+    }
   });
 
-  it("clears every field, removes the empty row and reads defaults after a reopen", () => {
-    withStore((db, store) => {
+  it("clears every field, removes the empty row and reads defaults after a disk reopen", () => {
+    const dir = scratchDir("saved-names-reset-");
+    let db: AppDatabase | null = openDatabase(dir);
+    try {
+      const store = new SettingsStore(db);
       store.setSavedNames({ captain: "Manolo", firstMate: "Manolito", crewTogether: "Manolitos" });
+      db.close();
+      db = openDatabase(dir);
+      expect(new SettingsStore(db).getSavedNames()).toEqual({
+        captain: "Manolo",
+        firstMate: "Manolito",
+        crewTogether: "Manolitos",
+      });
+      const reopened = new SettingsStore(db);
       expect(
-        store.setSavedNames({
+        reopened.setSavedNames({
           captain: null,
           firstMate: "   ",
           crewmate: null,
@@ -83,8 +102,12 @@ describe("saved names in the settings store", () => {
         }),
       ).toEqual({});
       expect(stored(db, "saved-names")).toBeUndefined();
+      db.close();
+      db = openDatabase(dir);
       expect(new SettingsStore(db).getSavedNames()).toEqual({});
-    });
+    } finally {
+      db?.close();
+    }
   });
 
   it("rejects invalid saves without losing any prior value", () => {

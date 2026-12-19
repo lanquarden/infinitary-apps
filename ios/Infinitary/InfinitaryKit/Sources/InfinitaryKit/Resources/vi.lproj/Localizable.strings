@@ -3102,6 +3102,7 @@
 "panelChangeReleasePage" = "Mở trang phát hành của một phiên bản";
 "panelChangeRunbook" = "Những quy trình đang bật";
 "panelChangeRunbookCopy" = "Tạo bản sao quy trình của riêng bạn";
+"panelChangeSavedNames" = "Tên của bạn và thủy thủ đoàn";
 "panelChangeShowInDock" = "Hiện trên Dock";
 "panelChangeShowWhatsNew" = "Hiện có gì mới";
 "panelChangeSideBySideViews" = "Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng";

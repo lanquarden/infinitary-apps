@@ -3605,6 +3605,7 @@
     <string name="panelChangeReleasePage">Release-Seite einer Version öffnen</string>
     <string name="panelChangeRunbook">Welche Leitfäden aktiv sind</string>
     <string name="panelChangeRunbookCopy">Eigene Kopie eines Leitfadens anlegen</string>
+    <string name="panelChangeSavedNames">Dein Name und die Namen deiner Crew</string>
     <string name="panelChangeShowInDock">Im Dock anzeigen</string>
     <string name="panelChangeShowWhatsNew">Neuigkeiten anzeigen</string>
     <string name="panelChangeSideBySideViews">Ansichten in breiten Fenstern nebeneinander zeigen</string>

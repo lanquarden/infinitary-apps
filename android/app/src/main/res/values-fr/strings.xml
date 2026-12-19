@@ -3730,6 +3730,7 @@
     <string name="panelChangeReleasePage">Ouvrir la page d’une version</string>
     <string name="panelChangeRunbook">Les procédures activées</string>
     <string name="panelChangeRunbookCopy">Faire votre copie d’une procédure</string>
+    <string name="panelChangeSavedNames">Votre nom et ceux de votre équipage</string>
     <string name="panelChangeShowInDock">Afficher dans le Dock</string>
     <string name="panelChangeShowWhatsNew">Afficher les nouveautés</string>
     <string name="panelChangeSideBySideViews">Afficher les vues côte à côte dans les fenêtres larges</string>
