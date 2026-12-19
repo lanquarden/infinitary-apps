@@ -3,9 +3,9 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "08a7ecd211af637e"
+    "68f0531d5b016c12"
   "#general":
-    "4d08e39a17869528"
+    "7bd7e01a5bd4c9df"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -42,7 +42,7 @@ Palavras como caixa de entrada, tema ou gastos encontram o ajuste mesmo quando o
 
 | Seção | O que contém | Mais |
 | --- | --- | --- |
-| **Geral** | Abrir ao fazer login, avisos, ditado, seus painéis, por quanto tempo os arquivos de trabalho de uma tarefa fechada ficam, Compartilhamento e a versão que você usa | [Abaixo](#general) |
+| **Geral** | Abrir ao fazer login, avisos, ditado, nomes opcionais, seus painéis, por quanto tempo os arquivos de trabalho de uma tarefa fechada ficam, Compartilhamento e a versão que você usa | [Abaixo](#general) |
 | **Aparência** | Tamanho, cartões, tema, fontes, idioma e música ambiente | [Abaixo](#appearance) |
 | **Painéis** | Onde cada painel fica nas laterais da janela, quais aparecem, e remover os seus | [Painéis](/pt-br/panels/#arrange-your-panels) |
 | **Teclado** | Seu conjunto de teclas e as teclas de cada comando e **Mostrar a dica de tecla quando o campo de entrada estiver sem foco** | [Teclado](/pt-br/keyboard/) |
@@ -97,6 +97,9 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
   Embaixo dela, o Infinitary diz se você está com a versão mais recente, com um botão como **Verificar atualizações**.
   Em um computador que controla o seu imediato, a área de atualização abre com o computador onde fica o seu imediato, e depois com cada computador que segue a versão dele.
   Veja [Atualizar e remover o Infinitary](/pt-br/update-and-remove/).
+- **Nomes** salva nomes opcionais para você, seu imediato, um tripulante e toda a tripulação; deixe um campo em branco para manter o padrão.
+  Antes de salvar, explica para onde os nomes viajam: seu imediato os compartilha entre seus computadores e celulares conectados, e eles chegam aos modelos que escrevem ou falam por você, incluindo tripulantes compatíveis e voz ao vivo; o Antigravity recebe só rótulos de tela; use apelidos se preferir privacidade.
+  Nomes mudam como as pessoas aparecem no app, não a personalidade do seu imediato, permissões, descrições de papel nem mensagens passadas.
 
 Em um computador que sua organização gerencia, Geral também mostra **Definido pela sua organização**: o que a política dela desativa e de onde vem cada ajuste.
 Nada ali pode ser alterado no app; veja [Gerenciar o Infinitary na sua organização](/pt-br/manage-in-your-organization/).

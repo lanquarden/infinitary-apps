@@ -134,6 +134,7 @@ export const REQUEST_COPY = {
     fallback: "Could not save routing. Please try again.",
     prefix: "Could not save routing: ",
   },
+  "inf:settings:saved-names:set": { fallback: m.settingsSavedNamesSaveFailed(), prefix: "" },
   "inf:settings:firstmate-account:set": {
     fallback: "Could not change Firstmate's account. Please try again.",
     prefix: "Could not change Firstmate's account: ",

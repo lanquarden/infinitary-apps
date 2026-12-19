@@ -37,6 +37,7 @@ import {
   sharingPreviewSchema,
   sharingViewSchema,
 } from "../sharing";
+import { savedNamesPatchSchema, savedNamesSchema } from "../savedNames";
 import { settingsShowSchema } from "../showActions";
 import { summaryPointSchema, summaryPointViewSchema } from "../summaryPoint";
 import { tagCheckChangeSchema, tagCheckReadSchema, tagCheckViewSchema } from "../tagCheck";
@@ -457,6 +458,26 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([hooksChangeSchema]),
     response: hooksViewSchema,
+  },
+  /**
+   * The optional names for the person, first mate, one crewmate and the crew
+   * together (docs/saved-names.md): one typed record per home. A set takes a
+   * partial patch, validates every field before writing, and answers the
+   * record as it stands after.
+   */
+  "inf:settings:saved-names:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: savedNamesSchema,
+  },
+  "inf:settings:saved-names:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([savedNamesPatchSchema]),
+    response: savedNamesSchema,
   },
   "inf:settings:summary-point:get": {
     effect: "read",

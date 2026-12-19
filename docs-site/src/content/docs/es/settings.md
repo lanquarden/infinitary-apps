@@ -3,9 +3,9 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "08a7ecd211af637e"
+    "68f0531d5b016c12"
   "#general":
-    "4d08e39a17869528"
+    "7bd7e01a5bd4c9df"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -42,7 +42,7 @@ Palabras como bandeja, tema o gasto encuentran el ajuste aunque su nombre no las
 
 | Sección | Lo que contiene | Más |
 | --- | --- | --- |
-| **General** | Abrir al iniciar sesión, notificaciones, dictado, tus paneles, cuánto tiempo se conservan los archivos de trabajo de una tarea cerrada, Compartir y la versión que usas | [Abajo](#general) |
+| **General** | Abrir al iniciar sesión, notificaciones, dictado, nombres opcionales, tus paneles, cuánto tiempo se conservan los archivos de trabajo de una tarea cerrada, Compartir y la versión que usas | [Abajo](#general) |
 | **Apariencia** | Tamaño, tarjetas, tema, fuentes, idioma y música ambiental | [Abajo](#appearance) |
 | **Paneles** | Dónde va cada panel en los costados de la ventana, cuáles se muestran, y quitar los tuyos | [Paneles](/es/panels/#arrange-your-panels) |
 | **Teclado** | Tu conjunto de teclas, y las teclas de cada comando y **Mostrar la tecla cuando el campo de entrada no tiene el foco** | [Teclado](/es/keyboard/) |
@@ -97,6 +97,9 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
   Debajo, Infinitary dice si estás al día, con un botón como **Buscar actualizaciones**.
   En una computadora que controla a tu primer oficial, la zona de actualización empieza en cambio por la computadora donde vive tu primer oficial, y luego por cada computadora que sigue su versión.
   Consulta [Actualizar y quitar Infinitary](/es/update-and-remove/).
+- **Nombres** guarda nombres opcionales para ti, tu primer oficial, un tripulante y toda la tripulación; deja un campo en blanco para mantener el valor predeterminado.
+  Antes de guardar, explica adónde viajan los nombres: tu primer oficial los comparte entre tus computadoras y teléfonos conectados y llegan a los modelos que escriben o hablan por ti, incluidos los tripulantes compatibles y la voz en vivo; Antigravity recibe solo etiquetas de pantalla; usa apodos si prefieres privacidad.
+  Los nombres cambian cómo aparecen las personas en la app, no la personalidad de tu primer oficial, los permisos, las descripciones de los roles ni los mensajes anteriores.
 
 En una computadora que administra tu organización, General también muestra **Establecido por tu organización**: lo que su directiva desactiva y de dónde viene cada ajuste.
 Nada ahí se puede cambiar en la app; consulta [Administrar Infinitary en tu organización](/es/manage-in-your-organization/).

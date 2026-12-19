@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "saved-names",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Name yourself, your first mate and your crew in Settings",
+      "body": "Settings → General has a Names row with four optional fields: your name, your first mate's name, one crewmate's name and the crew together's name. Each field has its own Clear button, Save sends only the fields you changed, and Reset all clears every name back to the default. Before you save, the row explains where names travel, that supported models and live calls receive them, and that Antigravity gets screen labels only. Leave a field blank to keep the default; the app never guesses a plural. You can also ask the first mate to change names through the shared app action.",
+      "picture": {
+        "dark": "saved-names-dark.webp",
+        "light": "saved-names-light.webp",
+        "alt": "Settings → General's Names row showing the privacy note above fields set to Manolo for Your name, Manolito for First mate's name and Manolitos for Crew together's name, with Save and Reset all below"
+      },
+      "docsSite": [
+        "settings"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

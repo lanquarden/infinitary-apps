@@ -192,6 +192,7 @@ import type {
 import type { ResetAnswer, ResetScope } from "./reset";
 import type { ComputerResourcesView } from "./resources";
 import type { RunbookView } from "./runbooks";
+import type { SavedNames, SavedNamesPatch } from "./savedNames";
 import type { KeptOutsideData, OutsideDataDeleted } from "./savedOutsideData";
 import type { SavedResetResult, UseSavedResetOptions } from "./savedResets";
 import type { SecretBringAnswer, SecretBringInput } from "./secretBring";
@@ -1098,6 +1099,9 @@ export type FirstmateApi = {
     changeHooks: (change: HooksChange) => Promise<HooksView>;
     /** A file a listed hook names, by the hook's id and the file's fingerprint. */
     readHookFile: (id: string, sha256: string) => Promise<HookFileText>;
+    /** Optional names for the person, first mate and crew (docs/saved-names.md). */
+    getSavedNames: () => Promise<SavedNames>;
+    setSavedNames: (patch: SavedNamesPatch) => Promise<SavedNames>;
     /** Where long conversations summarize (Settings → Intelligence; INF-6693). */
     getSummaryPoint: () => Promise<SummaryPointView>;
     setSummaryPoint: (point: SummaryPoint) => Promise<SummaryPointView>;

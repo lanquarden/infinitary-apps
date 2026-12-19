@@ -129770,6 +129770,127 @@
         ]
       }
     },
+    "inf:settings:saved-names:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "captain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "firstMate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "crewmate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "crewTogether": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    "inf:settings:saved-names:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "captain": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "firstMate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "crewmate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "crewTogether": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "captain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "firstMate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "crewmate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "crewTogether": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      }
+    },
     "inf:settings:summary-point:get": {
       "effect": "read",
       "reach": "views",

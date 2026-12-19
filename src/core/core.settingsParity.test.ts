@@ -1669,4 +1669,93 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       devices.mockRestore();
     }
   });
+  // The captain's names plan (INA2-4, saved-names): controls and the first
+  // mate's explicit request both go through the one catalogued action and
+  // validated channel, with readback, permission, change records, partial
+  // edits, a refusal that keeps prior values, and Reset all clearing every role.
+  it("saves, edits, clears and resets optional names through the shared action and channel", async () => {
+    const get = () => core.dispatch("inf:settings:saved-names:get", []);
+    const all = {
+      captain: "Manolo",
+      firstMate: "Manolito",
+      crewmate: "Manolito",
+      crewTogether: "Manolitos",
+    };
+    try {
+      const saved = await asked("saved-names", all);
+      expect(saved.reply.current).toEqual(all);
+      expect(saved.lines).toHaveLength(1);
+      expect(saved.lines[0]).toContain("names: captain Manolo, first mate Manolito");
+      expect(await get()).toEqual(all);
+
+      const partial = await asked("saved-names", { firstMate: "  Leonor  " });
+      expect(partial.reply.current).toEqual({ ...all, firstMate: "Leonor" });
+      expect(partial.lines).toHaveLength(1);
+      expect(partial.lines[0]).toContain("names: captain Manolo, first mate Leonor");
+      expect(await get()).toEqual({ ...all, firstMate: "Leonor" });
+
+      // The captain's own Settings control sends the same channel and leaves one record.
+      const beforeClear = new Set(operations().map((task) => task.id));
+      expect(await core.dispatch("inf:settings:saved-names:set", [{ crewmate: null }])).toEqual({
+        captain: "Manolo",
+        firstMate: "Leonor",
+        crewTogether: "Manolitos",
+      });
+      expect(
+        operations()
+          .filter((task) => !beforeClear.has(task.id))
+          .map((task) => task.title),
+      ).toEqual(["names: one crewmate cleared"]);
+      expect(await get()).toEqual({
+        captain: "Manolo",
+        firstMate: "Leonor",
+        crewTogether: "Manolitos",
+      });
+
+      // An invalid ask is refused before writing or recording a change, and a
+      // first mate cannot bypass the catalogue entry on the channel.
+      const beforeRefusal = operations().length;
+      const refused = await tool("app_change").run({
+        action: "saved-names",
+        value: { captain: "Captain" },
+        evidence: "Please.",
+      });
+      expect(refused.text).toContain("is reserved for a role or tool");
+      expect(operations()).toHaveLength(beforeRefusal);
+      expect(await get()).toEqual({
+        captain: "Manolo",
+        firstMate: "Leonor",
+        crewTogether: "Manolitos",
+      });
+      await expect(
+        core.dispatch("inf:settings:saved-names:set", [{ captain: "Not allowed" }], {
+          kind: "firstmate",
+          wake: "captain",
+          evidence: "not catalogued",
+        }),
+      ).rejects.toThrow("outside its action catalog");
+      expect(await get()).toEqual({
+        captain: "Manolo",
+        firstMate: "Leonor",
+        crewTogether: "Manolitos",
+      });
+
+      const reset = await asked("saved-names", {
+        captain: null,
+        firstMate: null,
+        crewmate: null,
+        crewTogether: null,
+      });
+      expect(reset.reply.current).toEqual({});
+      expect(reset.lines).toEqual(["names cleared"]);
+      expect(await get()).toEqual({});
+    } finally {
+      await core
+        .dispatch("inf:settings:saved-names:set", [
+          { captain: null, firstMate: null, crewmate: null, crewTogether: null },
+        ])
+        .catch(() => {});
+    }
+  });
+
 });

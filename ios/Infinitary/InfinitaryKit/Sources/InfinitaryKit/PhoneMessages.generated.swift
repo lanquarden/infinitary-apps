@@ -6288,6 +6288,7 @@ public enum PhoneMessages {
     public static func `settingsPlaceWordsDictation`() -> String { PhoneWords.format("settingsPlaceWordsDictation", []) }
     public static func `settingsPlaceWordsInbox`() -> String { PhoneWords.format("settingsPlaceWordsInbox", []) }
     public static func `settingsPlaceWordsKeyboardPreset`() -> String { PhoneWords.format("settingsPlaceWordsKeyboardPreset", []) }
+    public static func `settingsPlaceWordsNames`() -> String { PhoneWords.format("settingsPlaceWordsNames", []) }
     public static func `settingsPlaceWordsNotifications`() -> String { PhoneWords.format("settingsPlaceWordsNotifications", []) }
     public static func `settingsPlaceWordsPurge`() -> String { PhoneWords.format("settingsPlaceWordsPurge", []) }
     public static func `settingsPlaceWordsReset`() -> String { PhoneWords.format("settingsPlaceWordsReset", []) }
@@ -6742,6 +6743,24 @@ public enum PhoneMessages {
     public static func `settingsSaveLoadFailed`() -> String { PhoneWords.format("settingsSaveLoadFailed", []) }
     public static func `settingsSaveRecoveryHint`() -> String { PhoneWords.format("settingsSaveRecoveryHint", []) }
     public static func `settingsSaveReloadFailed`(`hint`: String, `message`: String) -> String { PhoneWords.format("settingsSaveReloadFailed", [`hint`, `message`]) }
+    public static func `settingsSavedNamesClear`() -> String { PhoneWords.format("settingsSavedNamesClear", []) }
+    public static func `settingsSavedNamesClearField`(`field`: String) -> String { PhoneWords.format("settingsSavedNamesClearField", [`field`]) }
+    public static func `settingsSavedNamesCrewTogether`() -> String { PhoneWords.format("settingsSavedNamesCrewTogether", []) }
+    public static func `settingsSavedNamesCrewmate`() -> String { PhoneWords.format("settingsSavedNamesCrewmate", []) }
+    public static func `settingsSavedNamesDescription`() -> String { PhoneWords.format("settingsSavedNamesDescription", []) }
+    public static func `settingsSavedNamesErrorControl`(`field`: String) -> String { PhoneWords.format("settingsSavedNamesErrorControl", [`field`]) }
+    public static func `settingsSavedNamesErrorNothing`() -> String { PhoneWords.format("settingsSavedNamesErrorNothing", []) }
+    public static func `settingsSavedNamesErrorReserved`(`field`: String) -> String { PhoneWords.format("settingsSavedNamesErrorReserved", [`field`]) }
+    public static func `settingsSavedNamesErrorTooLong`(`field`: String, `max`: String) -> String { PhoneWords.format("settingsSavedNamesErrorTooLong", [`field`, `max`]) }
+    public static func `settingsSavedNamesFirstMate`() -> String { PhoneWords.format("settingsSavedNamesFirstMate", []) }
+    public static func `settingsSavedNamesPlaceholder`() -> String { PhoneWords.format("settingsSavedNamesPlaceholder", []) }
+    public static func `settingsSavedNamesPrivacy`() -> String { PhoneWords.format("settingsSavedNamesPrivacy", []) }
+    public static func `settingsSavedNamesPrivacyTitle`() -> String { PhoneWords.format("settingsSavedNamesPrivacyTitle", []) }
+    public static func `settingsSavedNamesResetAll`() -> String { PhoneWords.format("settingsSavedNamesResetAll", []) }
+    public static func `settingsSavedNamesSave`() -> String { PhoneWords.format("settingsSavedNamesSave", []) }
+    public static func `settingsSavedNamesSaveFailed`() -> String { PhoneWords.format("settingsSavedNamesSaveFailed", []) }
+    public static func `settingsSavedNamesTitle`() -> String { PhoneWords.format("settingsSavedNamesTitle", []) }
+    public static func `settingsSavedNamesYou`() -> String { PhoneWords.format("settingsSavedNamesYou", []) }
     public static func `settingsScreenSections`() -> String { PhoneWords.format("settingsScreenSections", []) }
     public static func `settingsSecretsAdd`() -> String { PhoneWords.format("settingsSecretsAdd", []) }
     public static func `settingsSecretsAddedWithProgram`() -> String { PhoneWords.format("settingsSecretsAddedWithProgram", []) }
@@ -14571,6 +14590,7 @@ extension PhoneWords {
         "settingsPlaceWordsDictation": [],
         "settingsPlaceWordsInbox": [],
         "settingsPlaceWordsKeyboardPreset": [],
+        "settingsPlaceWordsNames": [],
         "settingsPlaceWordsNotifications": [],
         "settingsPlaceWordsPurge": [],
         "settingsPlaceWordsReset": [],
@@ -15025,6 +15045,24 @@ extension PhoneWords {
         "settingsSaveLoadFailed": [],
         "settingsSaveRecoveryHint": [],
         "settingsSaveReloadFailed": ["hint", "message"],
+        "settingsSavedNamesClear": [],
+        "settingsSavedNamesClearField": ["field"],
+        "settingsSavedNamesCrewTogether": [],
+        "settingsSavedNamesCrewmate": [],
+        "settingsSavedNamesDescription": [],
+        "settingsSavedNamesErrorControl": ["field"],
+        "settingsSavedNamesErrorNothing": [],
+        "settingsSavedNamesErrorReserved": ["field"],
+        "settingsSavedNamesErrorTooLong": ["field", "max"],
+        "settingsSavedNamesFirstMate": [],
+        "settingsSavedNamesPlaceholder": [],
+        "settingsSavedNamesPrivacy": [],
+        "settingsSavedNamesPrivacyTitle": [],
+        "settingsSavedNamesResetAll": [],
+        "settingsSavedNamesSave": [],
+        "settingsSavedNamesSaveFailed": [],
+        "settingsSavedNamesTitle": [],
+        "settingsSavedNamesYou": [],
         "settingsScreenSections": [],
         "settingsSecretsAdd": [],
         "settingsSecretsAddedWithProgram": [],

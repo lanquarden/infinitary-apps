@@ -82,6 +82,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `translucent-window.md`: the translucent window and what stays opaque.
 - `fonts.md`: the font choice and how it reaches every view and frame.
 - `themes.md`: color themes, how six colors become every token with readability floors, and how a theme reaches the window and its frames.
+- `saved-names.md`: the optional names Settings keeps for you, the first mate, one crewmate and the crew together, how they are validated and shared, and what older views receive.
 - `ambient-music.md`: the ambient music, its composer and player.
 - `ui-plugins.md`: the UI plugin system and the app's own panels.
 - `personal-panels.md`: writing panels: the library, skills, lint, build loop and switch.

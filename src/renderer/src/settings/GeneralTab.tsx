@@ -25,6 +25,7 @@ import { HomeUpdateRow } from "./HomeUpdateRow";
 import { HooksRow } from "./HooksRow";
 import { KeptFilesRow } from "./KeptFilesRow";
 import { LocalSeatSection } from "./LocalSeatSection";
+import { NamesSection } from "./NamesSection";
 import { OffPanelList } from "./OffPanelList";
 import { OrganizationSection } from "./OrganizationSection";
 import { ResetRow } from "./ResetRow";
@@ -667,6 +668,7 @@ export function GeneralTab() {
           }
         />
         <CrewActionsRow />
+        <NamesSection />
         <HooksRow />
         {!remote && <DictationRow />}
         {!remote && <YourPanelsRow />}

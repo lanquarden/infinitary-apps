@@ -178,6 +178,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "side-by-side-views": { unreadable: "later" },
   "card-size": { unreadable: "later" },
   "crew-actions": { unreadable: "later" },
+  "saved-names": { unreadable: "later" },
   language: { unreadable: "later" },
   "usage-unit": { unreadable: "later" },
   "key-reminders": { unreadable: "later" },
