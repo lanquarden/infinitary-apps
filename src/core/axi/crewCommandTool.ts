@@ -8,11 +8,12 @@ import { SECRETS_COMMAND } from "../secrets/commandWords";
 import type { SessionSpec, TaskShell } from "../session/session";
 import { type BoundTool, boundTool, type ToolOutput } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../storage/sessionReader";
-import { AXI_ADDRESS_ENV, AXI_KEY_ENV } from "./channel";
 import { quoteArgument } from "./cli";
 import { NotPlainCommand, type PlainCommand, shellCommands } from "./commandLine";
 import {
   APP_COMMAND_TOOL_NAME,
+  AXI_ADDRESS_ENV,
+  AXI_KEY_ENV,
   ownTaskCommand,
   TASK_COMMAND_NAME,
   taskCommandShown,

@@ -23,6 +23,18 @@ export const CREW_SHELL_PROGRAM = "infinitary-crew-shell";
  */
 export const APP_COMMAND_TOOL_NAME = "app_command";
 
+/**
+ * The variables a task's shell carries (`resources/axi-bin/infinitary-axi`
+ * and its Windows `.cmd` launchers read them). They live here, not in
+ * `channel.ts`, because a Claude crewmate's command tool reads them and the
+ * Claude session imports that tool: `channel.ts` loads the Pi SDK, which a
+ * Claude-only process such as the kind scorer must never load.
+ */
+export const AXI_ADDRESS_ENV = "INFINITARY_AXI_ADDRESS";
+export const AXI_KEY_ENV = "INFINITARY_AXI_KEY";
+export const AXI_VERSION_ENV = "INFINITARY_AXI_VERSION";
+export const AXI_BASH_ENV = "INFINITARY_AXI_BASH";
+
 export function ownTaskCommand(name: string): string {
   return name.startsWith("fm-") ? `infinitary-${name.slice("fm-".length)}` : name;
 }
