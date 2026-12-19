@@ -25,11 +25,8 @@ function dispatchFor(store: SettingsStore): CoreDispatch {
   }) as CoreDispatch;
 }
 
-// docs/saved-names.md: one home's names are
-// optional device data shared with its connected desktop, iPhone, iPad and
-// Android reads; two homes keep different names; an older client is sent no
-// new field, cannot erase names by saving another setting, and a reconnect
-// still reads them.
+// docs/saved-names.md: a home's optional names are shared with its connected
+// desktop, iPhone, iPad and Android clients.
 describe("saved names across connected devices and homes", () => {
   it("keeps two homes independent, serves current desktop and phone reads, and survives older writes and reconnect", async () => {
     const dbA = openInMemoryDatabase();
@@ -63,8 +60,6 @@ describe("saved names across connected devices and homes", () => {
         ]),
       ).toEqual({ captain: "Ana", firstMate: "Leo" });
 
-      // Desktop, iPhone and iPad (iOS system) and Android clients that list the
-      // change each read the home's own names; the other home keeps its own.
       for (const system of ["macos", "ios", "ios", "android"]) {
         const client = await connectClient(grantA, {
           changes: ["saved-names"],
@@ -78,8 +73,7 @@ describe("saved names across connected devices and homes", () => {
         firstMate: "Leo",
       });
 
-      // An older desktop view and an older Android client save a setting they
-      // know. The names record is a separate row, so neither write erases it.
+      // Names are their own settings row, so an older client saving another setting cannot erase them.
       for (const system of ["macos", "android"]) {
         const before = storeA.getNotificationsEnabled();
         const older = await connectClient(grantA, {
@@ -91,8 +85,7 @@ describe("saved names across connected devices and homes", () => {
         expect(await older.invoke("inf:settings:notifications:get", [])).toBe(!before);
         await older.close();
       }
-      // A remote computer that runs work stays outside the names record: it
-      // cannot read or change it, and its connection leaves the saved names whole.
+      // A work remote stays outside the home's names record.
       const remote = await atA.join("work", "Remote Mac");
       const worker = await connectClient(remote, { system: { system: "linux" } });
       await expect(worker.invoke("inf:settings:saved-names:get", [])).rejects.toThrow(
@@ -104,7 +97,6 @@ describe("saved names across connected devices and homes", () => {
       await worker.close();
       expect(storeA.getSavedNames()).toEqual(savedA);
 
-      // Reconnecting reads the same names, and each home is still independent.
       await mac.close();
       await macOther.close();
       const back = await connectClient(grantA, {
@@ -138,7 +130,6 @@ describe("saved names across connected devices and homes", () => {
         captain: "Manolo",
       });
 
-      // Two views set different roles on the same home; neither partial patch erases the other.
       const [fromMac, fromPhone] = await Promise.all([
         mac.invoke("inf:settings:saved-names:set", [{ crewmate: "Leonor" }]),
         phone.invoke("inf:settings:saved-names:set", [{ firstMate: "Manolito" }]),
@@ -151,7 +142,6 @@ describe("saved names across connected devices and homes", () => {
         crewmate: "Leonor",
       });
 
-      // A refused save from one view leaves the same home's record untouched.
       await expect(
         mac.invoke("inf:settings:saved-names:set", [{ captain: "Captain" }]),
       ).rejects.toThrow(/reserved for a role or tool/);
@@ -161,7 +151,6 @@ describe("saved names across connected devices and homes", () => {
         crewmate: "Leonor",
       });
 
-      // One view clears a role while another edits a different role.
       const [cleared] = await Promise.all([
         phone.invoke("inf:settings:saved-names:set", [{ firstMate: null }]),
         mac.invoke("inf:settings:saved-names:set", [{ crewmate: "Lucía" }]),

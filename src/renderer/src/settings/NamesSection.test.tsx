@@ -1,6 +1,7 @@
 import { setCurrentLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
 import {
+  applySavedNamesPatch,
   SAVED_NAME_ROLES,
   type SavedNames,
   savedNameLabel,
@@ -13,6 +14,7 @@ import {
   NamesSectionView,
   namesDrafts,
   namesPatch,
+  rebaseNameEdits,
   withNameDraft,
   withoutNameDraft,
 } from "./NamesSection";
@@ -227,5 +229,25 @@ describe("Settings → General's Names controls", () => {
       crewTogether: "Manolitos",
     });
     expect(namesPatch(server, namesDrafts(server, edits))).toEqual({ crewmate: "Lucía" });
+  });
+
+  it("keeps a trailing space while typing but drops it across a readback so a remote rename survives", () => {
+    const prior: SavedNames = { captain: "Manolo", firstMate: "Manolito" };
+    let edits: NamesEdits = withNameDraft(prior, {}, "captain", "Manolo ");
+    edits = withNameDraft(prior, edits, "firstMate", "Leonor");
+    expect(edits).toEqual({ captain: "Manolo ", firstMate: "Leonor" });
+    expect(namesDrafts(prior, edits).captain).toBe("Manolo ");
+    expect(namesPatch(prior, namesDrafts(prior, edits))).toEqual({ firstMate: "Leonor" });
+
+    const remote: SavedNames = { captain: "Miguel", firstMate: "Manolito" };
+    const rebased = rebaseNameEdits(prior, edits);
+    expect(rebased).toEqual({ firstMate: "Leonor" });
+    expect(namesDrafts(remote, rebased).captain).toBe("Miguel");
+    const patch = namesPatch(remote, namesDrafts(remote, rebased));
+    expect(patch).toEqual({ firstMate: "Leonor" });
+    expect(applySavedNamesPatch(remote, patch).names).toEqual({
+      captain: "Miguel",
+      firstMate: "Leonor",
+    });
   });
 });

@@ -780,8 +780,6 @@ it("reads the first mate a waiting runbook change by its files, never their text
   }
 });
 
-// One catalogued action owns the shared names setting, with readback,
-// permission tier and change records.
 it("catalogues saved names as an asked general setting that reads and writes the shared record", () => {
   const action = ACTIONS["saved-names"];
   expect(action.area).toBe("general");

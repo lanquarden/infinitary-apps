@@ -45,6 +45,21 @@ export function withoutNameDraft(edits: NamesEdits, role: SavedNameRole): NamesE
   return next;
 }
 
+/**
+ * Drops drafts that the patch already treats as unchanged against `saved`.
+ * Keeping a trailing space while typing is fine, but after a readback
+ * replaces that saved record the draft must not turn into an edit back to it.
+ */
+export function rebaseNameEdits(saved: SavedNames | null, edits: NamesEdits): NamesEdits {
+  const next: NamesEdits = {};
+  for (const role of SAVED_NAME_ROLES) {
+    const value = edits[role];
+    if (value === undefined || value.trim() === (saved?.[role] ?? "")) continue;
+    next[role] = value;
+  }
+  return next;
+}
+
 /** Only the fields whose trimmed draft differs from the saved name, so another device's edit elsewhere survives. */
 export function namesPatch(saved: SavedNames | null, drafts: Drafts): SavedNamesPatch {
   const patch: SavedNamesPatch = {};
@@ -207,6 +222,8 @@ export function NamesSectionView({
   );
 }
 
+type DraftState = { base: SavedNames | null; edits: NamesEdits };
+
 /**
  * Settings → General's Names row: reads the home's one optional names record
  * and writes every change through the same validated set channel the
@@ -215,17 +232,24 @@ export function NamesSectionView({
  */
 export function NamesSection() {
   const save = useSettingSave(() => window.infinitary.settings.getSavedNames());
-  const [edits, setEdits] = useState<NamesEdits>({});
+  const [draft, setDraft] = useState<DraftState>({ base: null, edits: {} });
   const [refusal, setRefusal] = useState<string | null>(null);
   useEffect(() => {
     void save.refresh();
   }, [save.refresh]);
   const view = save.value;
+  const settledEdits = (current: DraftState) =>
+    current.base === view ? current.edits : rebaseNameEdits(current.base, current.edits);
+  const edits = settledEdits(draft);
   const shown = namesDrafts(view, edits);
+  const meaningfulEdits = (current: DraftState) => rebaseNameEdits(view, settledEdits(current));
 
   const onDraft = (role: SavedNameRole, value: string) => {
     setRefusal(null);
-    setEdits((current) => withNameDraft(view, current, role, value));
+    setDraft((current) => ({
+      base: view,
+      edits: withNameDraft(view, settledEdits(current), role, value),
+    }));
   };
   const onSave = () => {
     if (!view) return;
@@ -238,7 +262,7 @@ export function NamesSection() {
     setRefusal(null);
     void save.save(async () => {
       const next = await window.infinitary.settings.setSavedNames(patch);
-      setEdits({});
+      setDraft({ base: next, edits: {} });
       return next;
     });
   };
@@ -246,12 +270,18 @@ export function NamesSection() {
     if (!view) return;
     setRefusal(null);
     if (view[role] === undefined) {
-      setEdits((current) => withoutNameDraft(current, role));
+      setDraft((current) => ({
+        base: view,
+        edits: withoutNameDraft(meaningfulEdits(current), role),
+      }));
       return;
     }
     void save.save(async () => {
       const next = await window.infinitary.settings.setSavedNames({ [role]: null });
-      setEdits((current) => withoutNameDraft(current, role));
+      setDraft((current) => ({
+        base: next,
+        edits: withoutNameDraft(meaningfulEdits(current), role),
+      }));
       return next;
     });
   };
@@ -260,7 +290,7 @@ export function NamesSection() {
     setRefusal(null);
     const hadSaved = SAVED_NAME_ROLES.some((role) => view[role] !== undefined);
     if (!hadSaved) {
-      setEdits({});
+      setDraft({ base: view, edits: {} });
       return;
     }
     void save.save(async () => {
@@ -270,7 +300,7 @@ export function NamesSection() {
         crewmate: null,
         crewTogether: null,
       });
-      setEdits({});
+      setDraft({ base: next, edits: {} });
       return next;
     });
   };

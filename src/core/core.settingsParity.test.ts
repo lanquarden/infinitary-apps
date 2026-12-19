@@ -1669,10 +1669,6 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       devices.mockRestore();
     }
   });
-  // Controls and the first mate's explicit request both use the one
-  // catalogued action and validated channel, which read back saved names,
-  // record changes, keep partial edits, refuse invalid values without losing
-  // prior names, and clear every role on Reset all.
   it("saves, edits, clears and resets optional names through the shared action and channel", async () => {
     const get = () => core.dispatch("inf:settings:saved-names:get", []);
     const all = {
@@ -1694,7 +1690,6 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(partial.lines[0]).toContain("names: captain Manolo, first mate Leonor");
       expect(await get()).toEqual({ ...all, firstMate: "Leonor" });
 
-      // The captain's own Settings control sends the same channel and leaves one record.
       const beforeClear = new Set(operations().map((task) => task.id));
       expect(await core.dispatch("inf:settings:saved-names:set", [{ crewmate: null }])).toEqual({
         captain: "Manolo",
@@ -1712,8 +1707,6 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         crewTogether: "Manolitos",
       });
 
-      // An invalid ask is refused before writing or recording a change, and a
-      // first mate cannot bypass the catalogue entry on the channel.
       const beforeRefusal = operations().length;
       const refused = await tool("app_change").run({
         action: "saved-names",

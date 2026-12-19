@@ -4,11 +4,7 @@ import { launchApp } from "./launch";
 import { settingRow } from "./settings";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
-// docs/saved-names.md: Settings → General's Names
-// row is reachable from the keyboard, explains where names travel before
-// saving, saves all four optional names, keeps them across a reload, sends a
-// partial edit without clearing the others, clears one role and resets all,
-// and refuses a reserved word without losing the saved names.
+// docs/saved-names.md: live desktop Settings Names controls.
 test("saves, edits, clears and resets optional names from Settings with the keyboard", async () => {
   test.setTimeout(120_000);
   const launched = await launchApp({ withMockProvider: true });
@@ -28,7 +24,6 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
     const firstMate = row.getByRole("textbox", { name: labelFirstMate, exact: true });
     const crewmate = row.getByRole("textbox", { name: labelCrewmate, exact: true });
     const crewTogether = row.getByRole("textbox", { name: labelCrewTogether, exact: true });
-    // The disclosure sits before every names control in reading order.
     expect(
       await page.evaluate(() => {
         const note = document.querySelector('[data-setting="names"] [data-names-privacy]');
@@ -39,7 +34,6 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
       }),
     ).toBe(true);
 
-    // Tab reaches each field through its own Clear button, then Save and Reset all.
     const clearCaptain = row.getByRole("button", {
       name: m.settingsSavedNamesClearField({ field: labelCaptain }),
     });
@@ -95,7 +89,6 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
         crewTogether: "Manolitos",
       });
 
-    // A reload comes back to the saved names.
     await page.reload();
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await expect(captain).toHaveValue("Manolo");
@@ -103,7 +96,6 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
     await expect(crewmate).toHaveValue("Leonor");
     await expect(crewTogether).toHaveValue("Manolitos");
 
-    // Each Clear button clears only its own role while the other three stay saved.
     const allNames = {
       captain: "Manolo",
       firstMate: "Manolito",
@@ -133,7 +125,6 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
       await expect(input).toHaveValue(allNames[role]);
     }
 
-    // A partial edit changes one field and leaves the other three.
     await firstMate.fill("");
     await firstMate.type("Manolito II");
     await save.click();
@@ -146,14 +137,12 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
         crewTogether: "Manolitos",
       });
 
-    // Individual Clear returns one field to the default.
     await clearCrewmate.click();
     await expect(crewmate).toHaveValue("");
     await expect
       .poll(() => page.evaluate(() => window.infinitary.settings.getSavedNames()))
       .toEqual({ captain: "Manolo", firstMate: "Manolito II", crewTogether: "Manolitos" });
 
-    // A reserved word is refused with the local error and keeps the saved names.
     await captain.fill("Captain");
     await save.click();
     await expect(
@@ -165,7 +154,6 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
       crewTogether: "Manolitos",
     });
 
-    // Reset all clears every field and returns the defaults.
     await resetAll.click();
     await expect
       .poll(() => page.evaluate(() => window.infinitary.settings.getSavedNames()))
@@ -173,8 +161,8 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
     for (const input of [captain, firstMate, crewmate, crewTogether])
       await expect(input).toHaveValue("");
 
-    // A second writer changes the home while this form still holds the old
-    // readback; Clear adopts the newer record and keeps only the pending edit.
+    // A second writer changes the home while this form holds the old readback;
+    // Clear adopts it and keeps only the pending edit.
     await captain.fill("Manolo");
     await firstMate.fill("Manolito");
     await crewmate.fill("Leonor");
@@ -188,6 +176,8 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
         crewmate: "Leonor",
         crewTogether: "Manolitos",
       });
+    await captain.fill("Manolo ");
+    await expect(captain).toHaveValue("Manolo ");
     expect(
       await page.evaluate(() => window.infinitary.settings.setSavedNames({ captain: "Miguel" })),
     ).toEqual({
@@ -197,6 +187,7 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
       crewTogether: "Manolitos",
     });
     await crewmate.fill("Lucía");
+    await expect(captain).toHaveValue("Manolo ");
     await clearFirstMate.click();
     await expect
       .poll(() => page.evaluate(() => window.infinitary.settings.getSavedNames()))
@@ -207,7 +198,7 @@ test("saves, edits, clears and resets optional names from Settings with the keyb
     await expect(crewTogether).toHaveValue("Manolitos");
 
     // Another writer changes an untouched field before Save; only the edited
-    // crewmate is sent and the newer crew-together name survives.
+    // field is sent and the newer value survives.
     expect(
       await page.evaluate(() =>
         window.infinitary.settings.setSavedNames({ crewTogether: "Manolitos II" }),
