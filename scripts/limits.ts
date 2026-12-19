@@ -1381,6 +1381,17 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/shared/sshConnection.ts": {
     SSH_MESSAGE_MAX_BYTES: physical("a longer line ends the SSH session; the app's own lines stay short"),
   },
+  "src/shared/savedNames.ts": {
+    SAVED_NAME_MAX_LENGTH: physical(
+      "refused naming 40 and the field; the person or agent saves a shorter name",
+    ),
+    SAVED_NAME_INPUT_MAX: physical(
+      "a longer raw request is refused at the channel edge before trimming; a valid name is still bounded to 40 code points",
+    ),
+    SAVED_NAME_STORED_MAX: physical(
+      "a stored value past 80 UTF-16 units cannot come from a valid save and reads as the default; saving a valid name writes at most 80 units",
+    ),
+  },
   "src/shared/taskBrowser.ts": {
     TASK_BROWSER_PAGE_MIN: physical("the view's room is clamped up to it; the page lays out there"),
     TASK_BROWSER_PAGE_MAX: physical("the view's room is clamped down to it; the page lays out there"),

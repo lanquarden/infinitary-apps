@@ -121,7 +121,7 @@ export function NamesSectionView({
                   <label
                     htmlFor={`saved-name-${role}`}
                     style={{
-                      flex: "1 1 240px",
+                      flex: "1 1 calc(var(--space-9) * 2)",
                       minWidth: 0,
                       display: "flex",
                       flexDirection: "column",

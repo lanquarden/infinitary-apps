@@ -58,6 +58,7 @@ export type SavedNamesPatch = z.infer<typeof savedNamesPatchSchema>;
  * Compared after Unicode compatibility folding, case folding and whitespace
  * collapsing, so "First  Mate" and "Captain" collide too.
  */
+// i18n-exempt: reserved role and tool words matched against input, never shown to a person.
 const RESERVED_NAMES = new Set(
   [
     // Roles and model or app actors.
