@@ -3,7 +3,6 @@ import {
   SAVED_NAME_ROLES,
   type SavedNameRole,
   type SavedNames,
-  type SavedNamesPatch,
   savedNamesPatchSchema,
 } from "./savedNames";
 
