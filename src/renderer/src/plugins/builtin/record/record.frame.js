@@ -188,15 +188,6 @@
     });
   }
 
-  /** @param {number} at */
-  function ago(at) {
-    const minutes = Math.max(0, Math.floor((Date.now() - at) / 60_000));
-    if (minutes < 1) return word("recordAgeJustNow");
-    if (minutes < 60) return word("recordAgeMinutes", { count: minutes });
-    if (minutes < 1440) return word("recordAgeHours", { count: Math.floor(minutes / 60) });
-    return word("recordAgeDays", { count: Math.floor(minutes / 1440) });
-  }
-
   /** The activity gutter's short form, as the feed paints its ages. @param {number} at */
   function short(at) {
     return shortAge(Math.max(0, Math.floor((Date.now() - at) / 60_000)));

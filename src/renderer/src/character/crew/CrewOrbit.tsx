@@ -1551,7 +1551,10 @@ export function CrewOrbit({
           ref={nearRef}
           data-crew-layer="near"
           role="img"
-          aria-label={crewOrbitLabel(savedNames, { working: formatNumber(0), idle: formatNumber(0) })}
+          aria-label={crewOrbitLabel(savedNames, {
+            working: formatNumber(0),
+            idle: formatNumber(0),
+          })}
           style={layerStyle}
         />
         <fieldset

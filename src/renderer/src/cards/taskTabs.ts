@@ -1,4 +1,4 @@
-import { crewmateLabel } from "@shared/displayNames";
+import { crewmateLabel, type DisplayNames } from "@shared/displayNames";
 import * as m from "@shared/i18n/messages.generated";
 import {
   ACTIVITY_TAB_LABEL,
@@ -65,13 +65,6 @@ export const ACTIVITY_TAB: TaskTab = {
     return m.taskTabActivity();
   },
 };
-export const CREWMATE_TAB: TaskTab = {
-  kind: "crewmate",
-  get label() {
-    return crewmateLabel(savedNamesNow());
-  },
-};
-
 /** Whether a task has a Crewmate tab: a crewmate has started on it, so it has a session to read. */
 export const hasCrewmateTab = (task: Pick<TaskView, "startedAt">): boolean =>
   task.startedAt !== null;
@@ -116,13 +109,14 @@ export function taskTabFactsOf(
 export function taskTabsOf(
   browser: TaskBrowserFact | undefined | null,
   facts: TaskTabFacts = NO_TAB_FACTS,
+  names?: DisplayNames,
 ): TaskTab[] {
   const head: TaskTab[] = [INFO_TAB];
   if (facts.timeline) head.push(TIMELINE_TAB);
   if (facts.cards > 0) head.push({ kind: "cards", label: m.taskTabCards(), count: facts.cards });
   if (facts.files > 0) head.push({ kind: "files", label: m.taskTabFiles(), count: facts.files });
   if (facts.activity) head.push(ACTIVITY_TAB);
-  if (facts.crewmate) head.push(CREWMATE_TAB);
+  if (facts.crewmate) head.push({ kind: "crewmate", label: crewmateLabel(names ?? savedNamesNow()) });
   if (!browser) return head.length > 1 ? head : [];
   if (browser.state === "stopped")
     return [...head, { kind: "browser", label: m.cardBrowserWord(), page: 1 }];

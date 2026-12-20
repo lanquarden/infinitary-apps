@@ -1,5 +1,5 @@
 import { type Card, cardAnswerer } from "./cards";
-import { crewmateDisplayLabel, type DisplayNames, crewmateLabel } from "./displayNames";
+import { crewmateDisplayLabel, crewmateLabel, type DisplayNames } from "./displayNames";
 import { formatDate } from "./i18n/format";
 import * as m from "./i18n/messages.generated.ts";
 import { clockTime } from "./quota";

@@ -19,6 +19,7 @@ import {
   cardWord,
   onStage,
   type PastCard,
+  storedCrewmateContributorLabel,
   takesTaskFacts,
 } from "@shared/cards";
 import type { CrewResponse } from "@shared/crewResponses";
@@ -160,6 +161,7 @@ export class CardThreads {
     const shown = this.stack.shown(cardId);
     const messages = this.host.cardStore.messages(cardId);
     if (!shown?.offerId) return { cardId, messages };
+    const shownOfferId = shown.offerId;
     const offers = this.host.cardStore
       .observations(cardId)
       .filter(
@@ -178,7 +180,7 @@ export class CardThreads {
         return {
           ...message,
           revisionShown: {
-            offerId: shown.offerId!,
+            offerId: shownOfferId,
             targets: resolveRevisionTargets(revision.targets, versions),
           },
         };
@@ -737,7 +739,12 @@ export class CardThreads {
   contributorOf(caller: CardCaller): CardContributor {
     if (caller.actor === "firstmate") return { actor: "firstmate", label: "your first mate" };
     const key = this.host.tasks.get(caller.taskId)?.key || caller.taskId;
-    return { actor: "crewmate", taskId: caller.taskId, taskKey: key, label: `the crewmate on ${key}` };
+    return {
+      actor: "crewmate",
+      taskId: caller.taskId,
+      taskKey: key,
+      label: storedCrewmateContributorLabel(key),
+    };
   }
 
   /**

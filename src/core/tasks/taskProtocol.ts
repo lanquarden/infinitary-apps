@@ -536,9 +536,7 @@ export class TaskProtocol {
       if (isProvenanceOnly(event)) continue;
       const record = recordOf(event.taskId);
       if (!record) continue;
-      broadcastEvent(
-        taskEventOf(record, { ...event, text: tasks.capture.eventReceipt(event) }),
-      );
+      broadcastEvent(taskEventOf(record, { ...event, text: tasks.capture.eventReceipt(event) }));
     }
     const tiers = tiersOf(
       this.options,

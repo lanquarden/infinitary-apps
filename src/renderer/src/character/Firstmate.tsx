@@ -1,5 +1,4 @@
 import { crewFirstmateLabel } from "@shared/displayNames";
-import * as m from "@shared/i18n/messages.generated";
 import type { Theme } from "@shared/preferences";
 import type React from "react";
 import { useCallback, useEffect, useRef } from "react";

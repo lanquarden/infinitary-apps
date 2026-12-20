@@ -295,11 +295,7 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
  * computer's own words says so (`saidHere`), for a computer that controls
  * it to name that computer where the line says this computer.
  */
-export function recentFeed(
-  tasks: TaskService,
-  activity: ActivityStore,
-  limit: number,
-): FeedLine[] {
+export function recentFeed(tasks: TaskService, activity: ActivityStore, limit: number): FeedLine[] {
   const records = new Map<string, TaskRecord | undefined>();
   const shown = new Set<string>();
   // Newest first, so the first of a fold seen is the one that stays.

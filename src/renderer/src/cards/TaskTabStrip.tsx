@@ -1,9 +1,9 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { TaskBrowserFact } from "@shared/taskBrowser";
 import { useEffect, useMemo, useRef } from "react";
-import { useSavedNames } from "../app/savedNames";
 import { available } from "../app/focusRecovery";
 import { useCommandKeys } from "../app/keyHints";
+import { useSavedNames } from "../app/savedNames";
 import { useRestLabel } from "../design";
 import { focusWithRing } from "../design/focus";
 import { useStageRole } from "./SurfaceReveal";
@@ -61,8 +61,7 @@ export function TaskTabStrip({
   const names = useSavedNames();
   const { crewmate, cards, files, activity, timeline } = facts;
   const tabs = useMemo(
-    () => taskTabsOf(browser, { crewmate, cards, files, activity, timeline }),
-    // Saved names move the Crewmate tab label; recompute on a name change.
+    () => taskTabsOf(browser, { crewmate, cards, files, activity, timeline }, names),
     [names, browser, crewmate, cards, files, activity, timeline],
   );
   const selected = shownTabIndex(tabs, shown, browser);

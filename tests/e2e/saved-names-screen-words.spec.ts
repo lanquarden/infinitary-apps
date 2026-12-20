@@ -11,6 +11,7 @@ import {
   gateIntro,
 } from "../../src/renderer/src/app/firstRunGateWords";
 import { contributorWords } from "../../src/renderer/src/cards/threadWords";
+import { storedCrewmateContributorLabel } from "../../src/shared/cards";
 import {
   contributorLabel,
   crewFirstmateLabel,
@@ -403,7 +404,7 @@ test("saved names label card threads, closed contributors and search aliases wit
       actor: "crewmate",
       taskId: closed.id,
       taskKey: closed.key,
-      label: `the crewmate on ${closed.key}`,
+      label: storedCrewmateContributorLabel(closed.key),
     },
   });
   const closedKey = closed.key;
@@ -429,7 +430,7 @@ test("saved names label card threads, closed contributors and search aliases wit
     const contributor = thread.locator("[data-thread-contributor]");
     await expect(contributor).toContainText("lucía");
     await expect(contributor).toContainText(closedKey);
-    await expect(contributor).not.toContainText("the crewmate on");
+    await expect(contributor).not.toContainText(storedCrewmateContributorLabel(closed.key));
 
     // Search keeps the localized role word as an alias, and shows the saved label.
     await runFromSearch(app, page, "cards.go-to");
@@ -511,7 +512,7 @@ test("saved names label card threads, closed contributors and search aliases wit
     await expect(threadEs.locator("[data-thread-contributor]")).toContainText(longName);
     await expect(threadEs.locator("[data-thread-contributor]")).toContainText(closedKey);
     await expect(threadEs.locator("[data-thread-contributor]")).not.toContainText(
-      "the crewmate on",
+      storedCrewmateContributorLabel(closedKey),
     );
     await expect(
       threadEs.locator('[data-thread-message="crewmate"] [data-thread-who]').first(),

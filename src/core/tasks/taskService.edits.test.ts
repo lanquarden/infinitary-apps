@@ -356,12 +356,12 @@ describe("a task verdict's saved author", () => {
       tasks.updateFields("build", { verdict: "Revisado" }, "firstmate");
       const record = tasks.get("build");
       if (!record) throw new Error("build missing");
-      const verdicts = tasks
-        .timeline("build")
-        .filter((entry) => entry.data?.ledger === "verdict");
+      const verdicts = tasks.timeline("build").filter((entry) => entry.data?.ledger === "verdict");
       expect(verdicts).toHaveLength(2);
-      expect(taskFeedLine(record, verdicts[0]!)?.text).toBe("Manolo: Listo");
-      expect(taskFeedLine(record, verdicts[1]!)?.text).toBe("First mate: Revisado");
+      const [saved, cleared] = verdicts;
+      if (!saved || !cleared) throw new Error("verdict rows missing");
+      expect(taskFeedLine(record, saved)?.text).toBe("Manolo: Listo");
+      expect(taskFeedLine(record, cleared)?.text).toBe("First mate: Revisado");
     } finally {
       db.close();
     }

@@ -1,6 +1,6 @@
 import type { ChangeRecord } from "@shared/change";
-import type { DisplayNames } from "@shared/displayNames";
 import { type DecisionCards, decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
+import type { DisplayNames } from "@shared/displayNames";
 import type { OverridableHold } from "@shared/holds";
 import type { ReasoningChoice } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
