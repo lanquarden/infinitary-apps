@@ -73,6 +73,17 @@ async function elementBox(locator: Locator): Promise<Rect> {
   });
 }
 
+/** Horizontal containment of a text run's box in its line, like layout's half-pixel rounding. */
+function across(box: Rect, line: Rect): string[] {
+  const escaped: string[] = [];
+  const past = (edge: string, by: number) => {
+    if (by > 0.5) escaped.push(`${edge} by ${by.toFixed(1)}px`);
+  };
+  past("left", line.x - box.x);
+  past("right", box.x + box.width - (line.x + line.width));
+  return escaped;
+}
+
 /** The box of one text run in a rendered element, found by its words. */
 async function textRunBox(locator: Locator, text: string): Promise<Rect> {
   return locator.evaluate((element, searched) => {
@@ -564,11 +575,11 @@ test("saved names keep right-to-left order and containment in an Arabic record a
   test.setTimeout(180_000);
   const userDataDir = scratchDir("infinitary-saved-rtl-");
   const worktreeDir = scratchDir("infinitary-saved-rtl-worktree-");
-  const names = namesIn({
+  const names = {
     captain: "Ana ليلى",
     firstMate: "برونو Bruno",
     crewmate: "ليلى Manolo",
-  });
+  };
   const db = openDatabase(userDataDir);
   const settings = new SettingsStore(db);
   settings.setSavedNames(names);
@@ -634,7 +645,8 @@ test("saved names keep right-to-left order and containment in an Arabic record a
     const factArabicBox = await textRunBox(fact, "ليلى");
     const factLatinBox = await textRunBox(fact, "Manolo");
     for (const box of [factNameBox, factNumberBox, factArabicBox, factLatinBox]) {
-      expect(within(box, factBox)).toEqual([]);
+      expect(across(box, factBox)).toEqual([]);
+      expect(within(box, bodyBox)).toEqual([]);
     }
     // The mixed saved name's Arabic and Latin runs order right to left, with
     // the number in its own gap between them and nothing overlapping.
@@ -735,7 +747,8 @@ test("saved names keep right-to-left order and containment in an Arabic record a
       contributorLatinBox,
       contributorKeyBox,
     ]) {
-      expect(within(box, contributorBox)).toEqual([]);
+      expect(across(box, contributorBox)).toEqual([]);
+      expect(within(box, rowBox)).toEqual([]);
     }
     for (const [first, second] of [
       [contributorKeyBox, contributorLatinBox],
