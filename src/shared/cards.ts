@@ -916,11 +916,6 @@ export const cardContributorSchema = z.strictObject({
 });
 export type CardContributor = z.infer<typeof cardContributorSchema>;
 
-/** The stored phrase an older host wrote for a crewmate's contributor row, before localized labels. */
-export function storedCrewmateContributorLabel(key: string): string {
-  return `the crewmate on ${key}`;
-}
-
 /**
  * What one write on a shared card did (docs/card-threads.md, "Shared
  * cards"), as the tool text, the record and the answer count all read it:

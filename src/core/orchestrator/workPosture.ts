@@ -275,7 +275,7 @@ export class WorkPostures {
       // hold takes the plan-reset words, never the usage-credits ones a model
       // hold carries (threadWait.ts, heldWords).
       ...(cutOff.model && cutOff.limit === undefined ? { model: cutOff.model } : {}),
-      ...(place ? { where: place.where } : {}),
+      ...(place ? { where: place.where, whereSaid: place.whereSaid } : {}),
     };
   }
 }

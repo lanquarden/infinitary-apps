@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { inLanguage, setCurrentLanguage } from "./i18n/current";
+import { formatTime } from "./i18n/format";
 import * as m from "./i18n/messages.generated";
 import { type ThreadWait, threadWait, threadWaitWords } from "./threadWait";
 import type { WorkPosture } from "./workPosture";
@@ -63,7 +64,7 @@ describe("the waiting line's words", () => {
       hold: { class: "no_headroom", provider: "Claude", resetsAt: AT_1_10 },
     });
     expect(spent).toBe(
-      "Saved, not sent yet: your Claude plan's allowance is used up and resets 1:10pm. It goes to Crewmate 7 then, on its own. To go on sooner, ask your first mate to move the work to another model.",
+      "Saved, not sent yet: your Claude plan's allowance is used up and resets 1:10 PM. It goes to Crewmate 7 then, on its own. To go on sooner, ask your first mate to move the work to another model.",
     );
     expect(words({ on: "account", hold: { class: "signed_out", provider: "Claude" } })).toContain(
       "Claude needs you to sign in again. Sign in from Settings, under Intelligence, and it goes to Crewmate 7.",
@@ -85,7 +86,7 @@ describe("the waiting line's words", () => {
         on: "account",
         hold: { class: "no_headroom", provider: "Claude", resetsAt: AT_1_10, where },
       }),
-    ).toContain("your Claude plan's allowance on Mac mini is used up and resets 1:10pm.");
+    ).toContain("your Claude plan's allowance on Mac mini is used up and resets 1:10 PM.");
     expect(
       words({ on: "account", hold: { class: "refused", provider: "Claude", where: "as Builder" } }),
     ).toContain(
@@ -129,8 +130,54 @@ describe("the waiting line's words", () => {
         "crewmate 7",
         NOW,
       );
-      expect(held).toContain("se restablece a las 1:10pm");
+      expect(held).toContain(
+        m.cardThreadWaitResetsAt({
+          time: formatTime(AT_1_10, { hour: "numeric", minute: "2-digit" }),
+        }),
+      );
       expect(held).not.toContain("resets ");
+    });
+  });
+
+  it("words a remote hold's place in Spanish and keeps an older home's English words as fallback", () => {
+    inLanguage("es", () => {
+      const mini = { m: "placeOn", a: { computer: "Mac mini" } } as const;
+      const signedOut = threadWaitWords(
+        {
+          on: "account",
+          hold: { class: "signed_out", provider: "Claude", where: "on Mac mini", whereSaid: mini },
+        },
+        "crewmate 7",
+        NOW,
+      );
+      expect(signedOut).toContain(m.placeOn({ computer: "Mac mini" }));
+      expect(signedOut).not.toContain("on Mac mini");
+
+      const refused = threadWaitWords(
+        {
+          on: "account",
+          hold: {
+            class: "refused",
+            provider: "Claude",
+            where: "as Builder",
+            whereSaid: { m: "placeAs", a: { user: "Builder" } },
+          },
+        },
+        "crewmate 7",
+        NOW,
+      );
+      expect(refused).toContain(m.placeAs({ user: "Builder" }));
+      expect(refused).not.toContain("as Builder");
+
+      const legacy = threadWaitWords(
+        {
+          on: "account",
+          hold: { class: "signed_out", provider: "Claude", where: "on Mac mini" },
+        },
+        "crewmate 7",
+        NOW,
+      );
+      expect(legacy).toContain(" on Mac mini");
     });
   });
 });

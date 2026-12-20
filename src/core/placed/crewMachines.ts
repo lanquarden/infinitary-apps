@@ -1,7 +1,7 @@
 import type { CutOffClass } from "@shared/authFailure";
 import type { InvokeRequest, InvokeResponse } from "@shared/ipc";
 import type { BrowserRuleValues } from "@shared/managedPolicy";
-import type { ComputerSignIns, signInPlace } from "@shared/signIns";
+import type { ComputerSignIns, PlaceFact, signInPlace } from "@shared/signIns";
 import type { placedTaskFolders, WorkingCopyBase, WorkOrderResponse } from "@shared/work";
 import type { CheckedOut, Unpushed } from "@shared/workCopies";
 import { type ContractChangeName, contractChange } from "../connection/contractChanges";
@@ -594,8 +594,10 @@ export type CrewMachines = {
    * true for a key of this Mac's own.
    */
   knows(account: string): boolean;
-  /** The account's provider and where it is ("on Mac mini"), for a key `accountOf` made. */
-  accountPlace(account: string): { provider: string; where: string } | undefined;
+  /** The account's provider and where it is ("on Mac mini", and typed place words), for a key `accountOf` made. */
+  accountPlace(
+    account: string,
+  ): { provider: string; where: string; whereSaid: PlaceFact } | undefined;
   /**
    * The computer's own sign-in a cut-off alone keeps from serving a task
    * there, as it last said, when nothing else there serves: a task for it

@@ -3,15 +3,16 @@ import { useSyncExternalStore } from "react";
 
 /**
  * The home's saved names as the window labels with them (docs/saved-names.md):
- * read once at boot and followed on every push, so every surface words its
- * role labels in the current names without a reload. Names are display
- * labels; the saved record and history keep what they stored.
+ * read at boot and again when the window reconnects, and followed on every
+ * push, so every surface words its role labels in the current names without
+ * a reload. Names are display labels; the saved record and history keep what
+ * they stored.
  */
 let current: SavedNames = {};
 const listeners = new Set<() => void>();
-/** Every applied push or read advances the revision, so an older read cannot overwrite a newer push. */
+/** Every push advances the revision, so a read started before it cannot overwrite the push. */
 let revision = 0;
-/** The newest refresh started; an earlier one's answer is ignored when a later read has begun. */
+/** The newest refresh started; an older read's answer is ignored once a later refresh begins. */
 let readTicket = 0;
 
 function sameNames(a: SavedNames, b: SavedNames): boolean {
@@ -49,7 +50,11 @@ export function useSavedNames(): SavedNames {
   return useSyncExternalStore(subscribeSavedNames, savedNamesNow, savedNamesNow);
 }
 
-/** Read the home's saved names again; a push arriving first wins over this read's older answer. */
+/**
+ * Read the home's saved names again on boot and reconnect. A push arriving
+ * first wins over this read's older answer, and a later refresh supersedes
+ * an earlier one still in flight.
+ */
 export function refreshSavedNames(): Promise<void> {
   const settings = window.infinitary?.settings;
   if (typeof settings?.getSavedNames !== "function") return Promise.resolve();

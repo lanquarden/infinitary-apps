@@ -530,6 +530,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       expect(placed.accountPlace("acct_codex_there@mini")).toEqual({
         provider: "Codex",
         where: "on the other computer",
+        whereSaid: { m: "placeOnOther" },
       });
       expect(placed.signInWait("mini")).toBeUndefined();
       detach();

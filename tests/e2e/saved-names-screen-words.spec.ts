@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { storedCrewmateContributorLabel } from "../../src/core/orchestrator/cardThreads";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
@@ -11,7 +12,6 @@ import {
   gateIntro,
 } from "../../src/renderer/src/app/firstRunGateWords";
 import { contributorWords } from "../../src/renderer/src/cards/threadWords";
-import { storedCrewmateContributorLabel } from "../../src/shared/cards";
 import {
   contributorLabel,
   crewFirstmateLabel,

@@ -19,7 +19,6 @@ import {
   cardWord,
   onStage,
   type PastCard,
-  storedCrewmateContributorLabel,
   takesTaskFacts,
 } from "@shared/cards";
 import type { CrewResponse } from "@shared/crewResponses";
@@ -67,6 +66,11 @@ import { type StackHold, stackHold, stackHoldWords } from "./stackHold";
  * than the card's author. Every line still goes through the stack's one
  * writer (`CardService.addMessage`), which holds the card for its answer.
  */
+
+/** The stored phrase an older host wrote for a crewmate's contributor row, before localized labels. */
+export function storedCrewmateContributorLabel(key: string): string {
+  return `the crewmate on ${key}`;
+}
 
 /**
  * Who is writing on a card (docs/card-threads.md, "Shared cards"): the

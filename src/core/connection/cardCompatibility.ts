@@ -88,6 +88,12 @@ export const COMPUTER_AWAKE = contractChange("computer-awake");
 export const WORK_JOINS_HOME = contractChange("work-joins-home");
 /** A device's own name beside the name the person chose for it (`device-saved-names.md`). */
 export const DEVICE_SAVED_NAMES = contractChange("device-saved-names");
+/**
+ * Saved names in labels (`saved-names.md`): a view that lists it reads a
+ * contributor's typed task key, and an older strict contributor reader gets
+ * the line without it.
+ */
+export const SAVED_NAMES = contractChange("saved-names");
 /** Built-in Tailscale device support (`computer-tailnet.md`). */
 export const COMPUTER_TAILNET = contractChange("computer-tailnet");
 /** Addresses a window gave its home, and Remove on one (`home-added-addresses.md`). */
@@ -287,6 +293,14 @@ export const CARD_ANSWERED_BY_CREWMATE = contractChange("card-answered-by-crewma
 /** A card's origin line naming a reply's source card and carrying `cardId` (`card-asked-replied.md`). */
 export const CARD_ASKED_REPLIED = contractChange("card-asked-replied");
 
+/** A contributor without the typed task key an older strict reader refuses (`SAVED_NAMES`). */
+function contributorFor(contributor: unknown, savedNames: boolean | undefined): unknown {
+  if (savedNames || !contributor || typeof contributor !== "object" || Array.isArray(contributor))
+    return contributor;
+  const { taskKey: _taskKey, ...rest } = contributor as Record<string, unknown>;
+  return rest;
+}
+
 /** Strict older desktops need fields removed; readers without annotations keep a readable note. */
 export function threadLinesFor(
   value: unknown,
@@ -298,6 +312,7 @@ export function threadLinesFor(
     places?: boolean;
     sent?: boolean;
     sentFiles?: boolean;
+    savedNames?: boolean;
   },
 ): unknown {
   if (Array.isArray(value)) return value.map((entry) => threadLinesFor(entry, reads));
@@ -345,7 +360,13 @@ export function threadLinesFor(
         ...(reads.sent && sent ? { sent } : {}),
         ...(reads.sentFiles && files ? { files } : {}),
         ...(reads.sentFiles && words !== undefined ? { words } : {}),
-        ...(reads.sharing ? { contributor, answersMessage, clarification } : {}),
+        ...(reads.sharing
+          ? {
+              contributor: contributorFor(contributor, reads.savedNames),
+              answersMessage,
+              clarification,
+            }
+          : {}),
         ...(reads.annotations
           ? notes
             ? reads.places === false && Array.isArray(notes)
@@ -631,6 +652,8 @@ export type CardReads = {
   /** Whether the view reads `kind: "replied"` and `cardId` on `Card.asked` (`CARD_ASKED_REPLIED`). */
   askedReplied?: boolean;
   modelEffort?: boolean;
+  /** Whether the view reads a contributor's typed task key (`SAVED_NAMES`). */
+  savedNames?: boolean;
 };
 
 function askedFor(asked: unknown, readsAskedReplied: boolean): unknown {
@@ -732,7 +755,8 @@ function readsEveryLineField(reads: CardReads, sharedCards: boolean): boolean {
     reads.skipped &&
     reads.places &&
     reads.sent &&
-    reads.sentFiles === true
+    reads.sentFiles === true &&
+    reads.savedNames === true
   );
 }
 
@@ -752,6 +776,7 @@ export function threadAnswerFor(
     places: reads.places,
     sent: reads.sent,
     sentFiles: reads.sentFiles === true,
+    savedNames: reads.savedNames === true,
   });
 }
 

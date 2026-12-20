@@ -182,6 +182,8 @@
         : entry;
     if (typeof template !== "string") return name;
     return template.replace(/\{(\w+)\}/g, (whole, key) => {
+      // Only own fills substitute: a saved label such as "Ana {constructor}" is literal data.
+      if (!Object.hasOwn(fills, key)) return whole;
       const fill = fills[key];
       if (fill === undefined) return whole;
       return typeof fill === "number" ? fill.toLocaleString(wordsLocale) : fill;

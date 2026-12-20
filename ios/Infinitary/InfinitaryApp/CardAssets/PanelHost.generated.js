@@ -286124,7 +286124,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * runs on that computer's own sign-in ("on Mac mini", "as Builder");
      * absent for this Mac's own.
      */
-    where: string().optional()
+    where: string().optional(),
+    /**
+     * Where the account is as typed place words ("on Mac mini", "as Builder"),
+     * which a view words in its own language; `where` keeps the English words
+     * for an older view. Absent from an older home.
+     */
+    whereSaid: saidPartSchema.optional()
   });
   const workPostureSchema = object({
     state: _enum(["active", "idle", "paused", "unknown"]),

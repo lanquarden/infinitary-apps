@@ -1,8 +1,8 @@
 import { type Card, cardAnswerer } from "./cards";
 import { crewmateDisplayLabel, crewmateLabel, type DisplayNames } from "./displayNames";
-import { formatDate } from "./i18n/format";
+import { formatDate, formatTime } from "./i18n/format";
 import * as m from "./i18n/messages.generated.ts";
-import { clockTime } from "./quota";
+import { wordSaid } from "./i18n/said";
 import type { AccountHold, WorkPosture } from "./workPosture";
 
 /**
@@ -74,7 +74,9 @@ function resetWords(resetsAtMs: number, now: number): string | undefined {
   const reset = new Date(resetsAtMs);
   const nowDate = new Date(now);
   return reset.toDateString() === nowDate.toDateString()
-    ? m.cardThreadWaitResetsAt({ time: clockTime(resetsAtMs) })
+    ? m.cardThreadWaitResetsAt({
+        time: formatTime(resetsAtMs, { hour: "numeric", minute: "2-digit" }),
+      })
     : m.cardThreadWaitResetsDay({ day: formatDate(resetsAtMs, { weekday: "short" }) });
 }
 
@@ -126,8 +128,11 @@ function heldWords(hold: AccountHold | undefined, who: string, now: number): str
   if (!hold) return m.cardThreadWaitHeld({ who, sooner });
   const provider = hold.provider;
   // A task on another Mac waits on that Mac's own sign-in, which is where
-  // the captain signs in again.
-  const where = hold.where ? ` ${hold.where}` : "";
+  // the captain signs in again: typed place words word it in the viewer's
+  // language, and an older home's English words stay as they are.
+  const place = hold.whereSaid ? wordSaid(hold.whereSaid) : undefined;
+  const whereWords = place ?? hold.where;
+  const where = whereWords ? ` ${whereWords}` : "";
   switch (hold.class) {
     case "no_headroom": {
       if (hold.model) return `${m.cardThreadWaitModelCredits({ provider, who })} ${sooner}`;
