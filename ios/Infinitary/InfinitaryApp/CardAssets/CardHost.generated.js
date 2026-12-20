@@ -47384,6 +47384,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No comment`;
   }
+  function cardThreadPutAsideWayOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضع البطاقة جانبًا للمتابعة؛ ستعود إليك عند وصول الرد.`;
+      case "de":
+        return `Lege die Karte beiseite, um weiterzumachen; sie kommt zurück, sobald die Antwort da ist.`;
+      case "es":
+        return `Deja la tarjeta a un lado para seguir; vuelve cuando llegue la respuesta.`;
+      case "fr":
+        return `Mettez la carte de côté pour continuer ; elle revient quand la réponse arrive.`;
+      case "ja":
+        return `カードを横に置いて続けられます。回答が届くと自動で戻ります。`;
+      case "ko":
+        return `카드를 옆으로 치워 두고 계속하세요. 답변이 도착하면 다시 돌아와요.`;
+      case "pl":
+        return `Odłóż kartę na bok, aby kontynuować; wróci, gdy odpowiedź dotrze.`;
+      case "pt-BR":
+        return `Deixe o cartão de lado para seguir; ele volta quando a resposta chegar.`;
+      case "ru":
+        return `Отложите карточку, чтобы продолжить; она вернётся, когда придёт ответ.`;
+      case "vi":
+        return `Đặt thẻ sang một bên để tiếp tục; thẻ sẽ quay lại khi câu trả lời đến.`;
+      case "zh-Hans":
+        return `把卡片放到一边即可继续；回答到达后它会回来。`;
+      case "zh-Hant":
+        return `把卡片放到一旁即可繼續；回答抵達後它會回來。`;
+      case "en-XA":
+        return `[Þûţ ţĥé çáŕð ášîðé ţö ĝö öñ; îţ çöɱéš ƀáçķ ŵĥéñ ţĥé áñšŵéŕ ļáñðš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put the card aside to go on; it comes back when the answer lands.‬`;
+    }
+    return `Put the card aside to go on; it comes back when the answer lands.`;
+  }
   function cardThreadReplyField() {
     switch (currentLanguage()) {
       case "ar":
@@ -47739,6 +47772,256 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Settings sent with your reply at ${time2}`;
   }
+  function cardThreadWaitAuthor(input2) {
+    const wayOn = input2.wayOn;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ. لم يُجب ${who} بعد. ${wayOn}`;
+      case "de":
+        return `Gespeichert. ${who} hat noch nicht geantwortet. ${wayOn}`;
+      case "es":
+        return `Guardado. ${who} todavía no ha respondido. ${wayOn}`;
+      case "fr":
+        return `Enregistré. ${who} n’a pas encore répondu. ${wayOn}`;
+      case "ja":
+        return `保存しました。${who} はまだ回答していません。${wayOn}`;
+      case "ko":
+        return `저장했어요. ${who}이(가) 아직 답변하지 않았어요. ${wayOn}`;
+      case "pl":
+        return `Zapisano. ${who} jeszcze nie odpowiedział. ${wayOn}`;
+      case "pt-BR":
+        return `Salvo. ${who} ainda não respondeu. ${wayOn}`;
+      case "ru":
+        return `Сохранено. ${who} ещё не ответил. ${wayOn}`;
+      case "vi":
+        return `Đã lưu. ${who} chưa trả lời. ${wayOn}`;
+      case "zh-Hans":
+        return `已保存。${who} 还没有回答。${wayOn}`;
+      case "zh-Hant":
+        return `已儲存。${who} 還沒有回答。${wayOn}`;
+      case "en-XA":
+        return `[Šáṽéð. ${who} ĥáš ñöţ áñšŵéŕéð ýéţ. ${wayOn} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. ‬${who}‮ has not answered yet. ‬${wayOn}`;
+    }
+    return `Saved. ${who} has not answered yet. ${wayOn}`;
+  }
+  function cardThreadWaitBackground(input2) {
+    const wayOn = input2.wayOn;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ. ينتظر ${who} انتهاء عمله في الخلفية ثم يجيب. ${wayOn}`;
+      case "de":
+        return `Gespeichert. ${who} wartet auf das Ende seiner Hintergrundarbeit und antwortet dann. ${wayOn}`;
+      case "es":
+        return `Guardado. ${who} está esperando a que termine su trabajo en segundo plano y luego responde. ${wayOn}`;
+      case "fr":
+        return `Enregistré. ${who} attend la fin de son travail en arrière-plan, puis répond. ${wayOn}`;
+      case "ja":
+        return `保存しました。${who} はバックグラウンド作業の完了を待ち、それから回答します。${wayOn}`;
+      case "ko":
+        return `저장했어요. ${who}이(가) 백그라운드 작업이 끝나기를 기다린 뒤 답변해요. ${wayOn}`;
+      case "pl":
+        return `Zapisano. ${who} czeka na zakończenie pracy w tle, a potem odpowie. ${wayOn}`;
+      case "pt-BR":
+        return `Salvo. ${who} está esperando o trabalho em segundo plano terminar e depois responde. ${wayOn}`;
+      case "ru":
+        return `Сохранено. ${who} ждёт завершения фоновой работы, а затем ответит. ${wayOn}`;
+      case "vi":
+        return `Đã lưu. ${who} đang đợi công việc nền hoàn tất rồi sẽ trả lời. ${wayOn}`;
+      case "zh-Hans":
+        return `已保存。${who} 正在等待后台工作结束，之后会回答。${wayOn}`;
+      case "zh-Hant":
+        return `已儲存。${who} 正在等待背景工作結束，之後會回答。${wayOn}`;
+      case "en-XA":
+        return `[Šáṽéð. ${who} îš ŵáîţîñĝ ƒöŕ îţš ƀáçķĝŕöûñð ŵöŕķ ţö ƒîñîšĥ, ţĥéñ áñšŵéŕš. ${wayOn} ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. ‬${who}‮ is waiting for its background work to finish, then answers. ‬${wayOn}`;
+    }
+    return `Saved. ${who} is waiting for its background work to finish, then answers. ${wayOn}`;
+  }
+  function cardThreadWaitChecks(input2) {
+    const wayOn = input2.wayOn;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ. ينتظر ${who} انتهاء الفحوصات ثم يجيب. ${wayOn}`;
+      case "de":
+        return `Gespeichert. ${who} wartet auf das Ende der Überprüfungen und antwortet dann. ${wayOn}`;
+      case "es":
+        return `Guardado. ${who} está esperando a que terminen las comprobaciones y luego responde. ${wayOn}`;
+      case "fr":
+        return `Enregistré. ${who} attend la fin des vérifications, puis répond. ${wayOn}`;
+      case "ja":
+        return `保存しました。${who} はチェックの完了を待ち、それから回答します。${wayOn}`;
+      case "ko":
+        return `저장했어요. ${who}이(가) 검사가 끝나기를 기다린 뒤 답변해요. ${wayOn}`;
+      case "pl":
+        return `Zapisano. ${who} czeka na zakończenie kontroli, a potem odpowie. ${wayOn}`;
+      case "pt-BR":
+        return `Salvo. ${who} está esperando as verificações terminarem e depois responde. ${wayOn}`;
+      case "ru":
+        return `Сохранено. ${who} ждёт завершения проверок, а затем ответит. ${wayOn}`;
+      case "vi":
+        return `Đã lưu. ${who} đang đợi các kiểm tra hoàn tất rồi sẽ trả lời. ${wayOn}`;
+      case "zh-Hans":
+        return `已保存。${who} 正在等待检查结束，之后会回答。${wayOn}`;
+      case "zh-Hant":
+        return `已儲存。${who} 正在等待檢查結束，之後會回答。${wayOn}`;
+      case "en-XA":
+        return `[Šáṽéð. ${who} îš ŵáîţîñĝ ƒöŕ ţĥé çĥéçķš ţö ƒîñîšĥ, ţĥéñ áñšŵéŕš. ${wayOn} ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. ‬${who}‮ is waiting for the checks to finish, then answers. ‬${wayOn}`;
+    }
+    return `Saved. ${who} is waiting for the checks to finish, then answers. ${wayOn}`;
+  }
+  function cardThreadWaitFinishing(input2) {
+    const wayOn = input2.wayOn;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ. يُنهي ${who} المهمة ثم يجيب. ${wayOn}`;
+      case "de":
+        return `Gespeichert. ${who} schließt die Aufgabe gerade ab und antwortet dann. ${wayOn}`;
+      case "es":
+        return `Guardado. ${who} está terminando la tarea y luego responde. ${wayOn}`;
+      case "fr":
+        return `Enregistré. ${who} termine la tâche, puis répond. ${wayOn}`;
+      case "ja":
+        return `保存しました。${who} はタスクを終えてから回答します。${wayOn}`;
+      case "ko":
+        return `저장했어요. ${who}이(가) 작업을 마친 뒤 답변해요. ${wayOn}`;
+      case "pl":
+        return `Zapisano. ${who} kończy zadanie, a potem odpowie. ${wayOn}`;
+      case "pt-BR":
+        return `Salvo. ${who} está concluindo a tarefa e depois responde. ${wayOn}`;
+      case "ru":
+        return `Сохранено. ${who} завершает задачу, а затем ответит. ${wayOn}`;
+      case "vi":
+        return `Đã lưu. ${who} đang hoàn tất tác vụ rồi sẽ trả lời. ${wayOn}`;
+      case "zh-Hans":
+        return `已保存。${who} 正在完成任务，之后会回答。${wayOn}`;
+      case "zh-Hant":
+        return `已儲存。${who} 正在完成任務，之後會回答。${wayOn}`;
+      case "en-XA":
+        return `[Šáṽéð. ${who} îš ƒîñîšĥîñĝ ţĥé ţášķ, ţĥéñ áñšŵéŕš. ${wayOn} ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. ‬${who}‮ is finishing the task, then answers. ‬${wayOn}`;
+    }
+    return `Saved. ${who} is finishing the task, then answers. ${wayOn}`;
+  }
+  function cardThreadWaitHeadroomNoReset(input2) {
+    const provider = input2.provider;
+    const sooner = input2.sooner;
+    const where = input2.where;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ ولم يُرسَل بعد: نفدت حصة باقتك ${provider}${where}. سيصل إلى ${who} فور إعادتها تلقائيًا. ${sooner}`;
+      case "de":
+        return `Gespeichert, noch nicht gesendet: Das Kontingent deines ${provider}-Tarifs${where} ist aufgebraucht. Es geht an ${who}, sobald es zurückgesetzt wird, von selbst. ${sooner}`;
+      case "es":
+        return `Guardado, aún sin enviar: la asignación de tu plan de ${provider}${where} está agotada. Le llegará a ${who} en cuanto se restablezca, por sí solo. ${sooner}`;
+      case "fr":
+        return `Enregistré, pas encore envoyé : l’allocation de votre forfait ${provider}${where} est épuisée. Il partira vers ${who} dès qu’elle se rétablit, tout seul. ${sooner}`;
+      case "ja":
+        return `保存しました（まだ送信していません）。${provider} プランの割り当て${where}が使い切りました。リセット後に自動で ${who} に届きます。${sooner}`;
+      case "ko":
+        return `저장했어요. 아직 보내지 않았어요. ${provider} 요금제의 할당량${where}이 모두 사용됐어요. 초기화되면 ${who}에게 자동으로 전달돼요. ${sooner}`;
+      case "pl":
+        return `Zapisano, jeszcze nie wysłano: limit twojego planu ${provider}${where} się wyczerpał. Sama trafi do ${who}, gdy się odnowi. ${sooner}`;
+      case "pt-BR":
+        return `Salvo, ainda não enviado: a cota do seu plano ${provider}${where} acabou. Vai para ${who} assim que for renovada, sozinho. ${sooner}`;
+      case "ru":
+        return `Сохранено, ещё не отправлено: лимит вашего тарифа ${provider}${where} исчерпан. Сообщение само уйдёт ${who}, когда лимит сбросится. ${sooner}`;
+      case "vi":
+        return `Đã lưu, chưa gửi: hạn mức trong gói ${provider} của bạn${where} đã hết. Tin nhắn sẽ tự gửi tới ${who} khi hạn mức được đặt lại. ${sooner}`;
+      case "zh-Hans":
+        return `已保存，尚未发送：你 ${provider} 套餐的额度${where}已用完。额度重置后会自动发给 ${who}。${sooner}`;
+      case "zh-Hant":
+        return `已儲存，尚未傳送：你 ${provider} 方案的額度${where}已用完。額度重設後會自動傳給 ${who}。${sooner}`;
+      case "en-XA":
+        return `[Šáṽéð, ñöţ šéñţ ýéţ: ýöûŕ ${provider} þļáñ'š áļļöŵáñçé${where} îš ûšéð ûþ. Îţ ĝöéš ţö ${who} öñçé îţ ŕéšéţš, öñ îţš öŵñ. ${sooner} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved, not sent yet: your ‬${provider}‮ plan's allowance‬${where}‮ is used up. It goes to ‬${who}‮ once it resets, on its own. ‬${sooner}`;
+    }
+    return `Saved, not sent yet: your ${provider} plan's allowance${where} is used up. It goes to ${who} once it resets, on its own. ${sooner}`;
+  }
+  function cardThreadWaitHeadroomReset(input2) {
+    const provider = input2.provider;
+    const reset = input2.reset;
+    const sooner = input2.sooner;
+    const where = input2.where;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ ولم يُرسَل بعد: نفدت حصة باقتك ${provider}${where} و${reset}. سيصل إلى ${who} عندئذ تلقائيًا. ${sooner}`;
+      case "de":
+        return `Gespeichert, noch nicht gesendet: Das Kontingent deines ${provider}-Tarifs${where} ist aufgebraucht und ${reset}. Es geht dann von selbst an ${who}. ${sooner}`;
+      case "es":
+        return `Guardado, aún sin enviar: la asignación de tu plan de ${provider}${where} está agotada y ${reset}. Le llegará a ${who} entonces, por sí solo. ${sooner}`;
+      case "fr":
+        return `Enregistré, pas encore envoyé : l’allocation de votre forfait ${provider}${where} est épuisée et ${reset}. Il partira alors vers ${who}, tout seul. ${sooner}`;
+      case "ja":
+        return `保存しました（まだ送信していません）。${provider} プランの割り当て${where}が使い切り、${reset}。その後、自動で ${who} に届きます。${sooner}`;
+      case "ko":
+        return `저장했어요. 아직 보내지 않았어요. ${provider} 요금제의 할당량${where}이 모두 사용되어 ${reset}. 그러면 ${who}에게 자동으로 전달돼요. ${sooner}`;
+      case "pl":
+        return `Zapisano, jeszcze nie wysłano: limit twojego planu ${provider}${where} się wyczerpał i ${reset}. Wtedy sama trafi do ${who}. ${sooner}`;
+      case "pt-BR":
+        return `Salvo, ainda não enviado: a cota do seu plano ${provider}${where} acabou e ${reset}. Vai para ${who} então, sozinho. ${sooner}`;
+      case "ru":
+        return `Сохранено, ещё не отправлено: лимит вашего тарифа ${provider}${where} исчерпан, ${reset}. Тогда сообщение само уйдёт ${who}. ${sooner}`;
+      case "vi":
+        return `Đã lưu, chưa gửi: hạn mức trong gói ${provider} của bạn${where} đã hết và ${reset}. Khi đó tin nhắn sẽ tự gửi tới ${who}. ${sooner}`;
+      case "zh-Hans":
+        return `已保存，尚未发送：你 ${provider} 套餐的额度${where}已用完，${reset}。届时会自动发给 ${who}。${sooner}`;
+      case "zh-Hant":
+        return `已儲存，尚未傳送：你 ${provider} 方案的額度${where}已用完，${reset}。屆時會自動傳給 ${who}。${sooner}`;
+      case "en-XA":
+        return `[Šáṽéð, ñöţ šéñţ ýéţ: ýöûŕ ${provider} þļáñ'š áļļöŵáñçé${where} îš ûšéð ûþ áñð ${reset}. Îţ ĝöéš ţö ${who} ţĥéñ, öñ îţš öŵñ. ${sooner} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved, not sent yet: your ‬${provider}‮ plan's allowance‬${where}‮ is used up and ‬${reset}‮. It goes to ‬${who}‮ then, on its own. ‬${sooner}`;
+    }
+    return `Saved, not sent yet: your ${provider} plan's allowance${where} is used up and ${reset}. It goes to ${who} then, on its own. ${sooner}`;
+  }
+  function cardThreadWaitHeld(input2) {
+    const sooner = input2.sooner;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ ولم يُرسَل بعد: العمل متوقف مؤقتًا حتى تُعاد حصة باقته. سيصل إلى ${who} عندئذ تلقائيًا. ${sooner}`;
+      case "de":
+        return `Gespeichert, noch nicht gesendet: Die Arbeit pausiert, bis das Kontingent ihres Tarifs zurückgesetzt wird. Sie geht dann von selbst an ${who}. ${sooner}`;
+      case "es":
+        return `Guardado, aún sin enviar: el trabajo está en pausa hasta que se restablezca la asignación de su plan. Le llegará a ${who} entonces, por sí solo. ${sooner}`;
+      case "fr":
+        return `Enregistré, pas encore envoyé : le travail est en pause jusqu’au rétablissement de l’allocation de son forfait. Il partira alors vers ${who}, tout seul. ${sooner}`;
+      case "ja":
+        return `保存しました（まだ送信していません）。作業はプランの割り当てがリセットされるまで一時停止しています。リセット後、自動で ${who} に届きます。${sooner}`;
+      case "ko":
+        return `저장했어요. 아직 보내지 않았어요. 요금제의 할당량이 초기화될 때까지 작업이 일시중지됐어요. 초기화되면 ${who}에게 자동으로 전달돼요. ${sooner}`;
+      case "pl":
+        return `Zapisano, jeszcze nie wysłano: praca jest wstrzymana do odnowienia limitu planu. Wtedy sama trafi do ${who}. ${sooner}`;
+      case "pt-BR":
+        return `Salvo, ainda não enviado: o trabalho está pausado até a cota do plano ser renovada. Vai para ${who} então, sozinho. ${sooner}`;
+      case "ru":
+        return `Сохранено, ещё не отправлено: работа на паузе, пока не сбросится лимит тарифа. Тогда сообщение само уйдёт ${who}. ${sooner}`;
+      case "vi":
+        return `Đã lưu, chưa gửi: công việc tạm dừng cho đến khi hạn mức của gói được đặt lại. Khi đó tin nhắn sẽ tự gửi tới ${who}. ${sooner}`;
+      case "zh-Hans":
+        return `已保存，尚未发送：工作会暂停到它套餐的额度重置。届时会自动发给 ${who}。${sooner}`;
+      case "zh-Hant":
+        return `已儲存，尚未傳送：工作會暫停到它方案的額度重設。屆時會自動傳給 ${who}。${sooner}`;
+      case "en-XA":
+        return `[Šáṽéð, ñöţ šéñţ ýéţ: ţĥé ŵöŕķ îš þáûšéð ûñţîļ îţš þļáñ'š áļļöŵáñçé ŕéšéţš. Îţ ĝöéš ţö ${who} ţĥéñ, öñ îţš öŵñ. ${sooner} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved, not sent yet: the work is paused until its plan's allowance resets. It goes to ‬${who}‮ then, on its own. ‬${sooner}`;
+    }
+    return `Saved, not sent yet: the work is paused until its plan's allowance resets. It goes to ${who} then, on its own. ${sooner}`;
+  }
   function cardThreadWaitModelCredits(input2) {
     const provider = input2.provider;
     const who = input2.who;
@@ -47773,6 +48056,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Saved, not sent yet: this task's model needs extra usage on your ‬${provider}‮ plan, and it is used up. It goes to ‬${who}‮ on its own once extra usage has room again or the plan resets.‬`;
     }
     return `Saved, not sent yet: this task's model needs extra usage on your ${provider} plan, and it is used up. It goes to ${who} on its own once extra usage has room again or the plan resets.`;
+  }
+  function cardThreadWaitRefused(input2) {
+    const provider = input2.provider;
+    const sooner = input2.sooner;
+    const where = input2.where;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ ولم يُرسَل بعد: يرفض ${provider} تسجيل الدخول هذا${where}. سيصل إلى ${who} فور تسجيل دخولك إلى حساب ${provider} آخر${where} أو تحديث ${provider}. ${sooner}`;
+      case "de":
+        return `Gespeichert, noch nicht gesendet: ${provider} lehnt diese Anmeldung ab${where}. Es geht an ${who}, sobald du dich bei einem anderen ${provider}-Konto${where} anmeldest oder ${provider} aktualisierst. ${sooner}`;
+      case "es":
+        return `Guardado, aún sin enviar: ${provider} está rechazando este inicio de sesión${where}. Le llegará a ${who} en cuanto inicies sesión en otra cuenta de ${provider}${where} o actualices ${provider}. ${sooner}`;
+      case "fr":
+        return `Enregistré, pas encore envoyé : ${provider} refuse cette connexion${where}. Il partira vers ${who} dès que vous vous connectez à un autre compte ${provider}${where} ou mettez ${provider} à jour. ${sooner}`;
+      case "ja":
+        return `保存しました（まだ送信していません）。${provider} がこのサインインを拒否しています${where}。別の ${provider} アカウントにサインインするか${where} ${provider} を更新すると、${who} に届きます。${sooner}`;
+      case "ko":
+        return `저장했어요. 아직 보내지 않았어요. ${provider}이(가) 이 로그인을 거부하고 있어요${where}. 다른 ${provider} 계정으로 로그인하거나${where} ${provider}을(를) 업데이트하면 ${who}에게 전달돼요. ${sooner}`;
+      case "pl":
+        return `Zapisano, jeszcze nie wysłano: ${provider} odrzuca to logowanie${where}. Wiadomość trafi do ${who}, gdy zalogujesz się na inne konto ${provider}${where} lub zaktualizujesz ${provider}. ${sooner}`;
+      case "pt-BR":
+        return `Salvo, ainda não enviado: ${provider} está recusando este login${where}. Vai para ${who} assim que você entrar em outra conta ${provider}${where} ou atualizar ${provider}. ${sooner}`;
+      case "ru":
+        return `Сохранено, ещё не отправлено: ${provider} отклоняет этот вход${where}. Сообщение уйдёт ${who}, когда вы войдёте в другой аккаунт ${provider}${where} или обновите ${provider}. ${sooner}`;
+      case "vi":
+        return `Đã lưu, chưa gửi: ${provider} đang từ chối lần đăng nhập này${where}. Tin nhắn sẽ tới ${who} khi bạn đăng nhập vào tài khoản ${provider} khác${where} hoặc cập nhật ${provider}. ${sooner}`;
+      case "zh-Hans":
+        return `已保存，尚未发送：${provider} 拒绝了这次登录${where}。你登录另一个 ${provider} 账号${where}或更新 ${provider} 后，就会发给 ${who}。${sooner}`;
+      case "zh-Hant":
+        return `已儲存，尚未傳送：${provider} 拒絕了這次登入${where}。你登入另一個 ${provider} 帳號${where}或更新 ${provider} 後，就會傳給 ${who}。${sooner}`;
+      case "en-XA":
+        return `[Šáṽéð, ñöţ šéñţ ýéţ: ${provider} îš ŕéƒûšîñĝ ţĥîš šîĝñ-îñ${where}. Îţ ĝöéš ţö ${who} öñçé ýöû šîĝñ îñ ţö áñöţĥéŕ ${provider} áççöûñţ${where} öŕ ûþðáţé ${provider}. ${sooner} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved, not sent yet: ‬${provider}‮ is refusing this sign-in‬${where}‮. It goes to ‬${who}‮ once you sign in to another ‬${provider}‮ account‬${where}‮ or update ‬${provider}‮. ‬${sooner}`;
+    }
+    return `Saved, not sent yet: ${provider} is refusing this sign-in${where}. It goes to ${who} once you sign in to another ${provider} account${where} or update ${provider}. ${sooner}`;
+  }
+  function cardThreadWaitResetsAt(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُعاد إلى ${time2}`;
+      case "de":
+        return `wird um ${time2} zurückgesetzt`;
+      case "es":
+        return `se restablece a las ${time2}`;
+      case "fr":
+        return `se rétablit à ${time2}`;
+      case "ja":
+        return `${time2}にリセットされます`;
+      case "ko":
+        return `${time2}에 초기화돼요`;
+      case "pl":
+        return `odnowi się o ${time2}`;
+      case "pt-BR":
+        return `é renovada às ${time2}`;
+      case "ru":
+        return `сбрасывается в ${time2}`;
+      case "vi":
+        return `đặt lại lúc ${time2}`;
+      case "zh-Hans":
+        return `将在 ${time2} 重置`;
+      case "zh-Hant":
+        return `將在 ${time2} 重設`;
+      case "en-XA":
+        return `[ŕéšéţš ${time2} ~~~]`;
+      case "ar-XB":
+        return `‮resets ‬${time2}`;
+    }
+    return `resets ${time2}`;
+  }
+  function cardThreadWaitResetsDay(input2) {
+    const day = input2.day;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُعاد ${day}`;
+      case "de":
+        return `wird ${day} zurückgesetzt`;
+      case "es":
+        return `se restablece el ${day}`;
+      case "fr":
+        return `se rétablit ${day}`;
+      case "ja":
+        return `${day}にリセットされます`;
+      case "ko":
+        return `${day}에 초기화돼요`;
+      case "pl":
+        return `odnowi się ${day}`;
+      case "pt-BR":
+        return `é renovada ${day}`;
+      case "ru":
+        return `сбрасывается ${day}`;
+      case "vi":
+        return `đặt lại vào ${day}`;
+      case "zh-Hans":
+        return `将在 ${day} 重置`;
+      case "zh-Hant":
+        return `將在 ${day} 重設`;
+      case "en-XA":
+        return `[ŕéšéţš ${day} ~~~]`;
+      case "ar-XB":
+        return `‮resets ‬${day}`;
+    }
+    return `resets ${day}`;
   }
   function cardThreadWaitReworkAuthor(input2) {
     const who = input2.who;
@@ -47840,6 +48228,75 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Answered. Checks are running on the new version, and this card comes back to you when they finish.‬`;
     }
     return `Answered. Checks are running on the new version, and this card comes back to you when they finish.`;
+  }
+  function cardThreadWaitSignedOut(input2) {
+    const provider = input2.provider;
+    const where = input2.where;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ ولم يُرسَل بعد: يحتاج ${provider} منك تسجيل الدخول مجددًا${where}. سجّل الدخول من الإعدادات، ضمن الذكاء، وسيصل إلى ${who}.`;
+      case "de":
+        return `Gespeichert, noch nicht gesendet: ${provider} verlangt, dass du dich erneut anmeldest${where}. Melde dich in den Einstellungen unter Intelligenz an, dann geht es an ${who}.`;
+      case "es":
+        return `Guardado, aún sin enviar: ${provider} necesita que vuelvas a iniciar sesión${where}. Inicia sesión en Configuración, en Inteligencia, y le llegará a ${who}.`;
+      case "fr":
+        return `Enregistré, pas encore envoyé : ${provider} vous demande de vous reconnecter${where}. Connectez-vous dans Réglages, sous Intelligence, et il partira vers ${who}.`;
+      case "ja":
+        return `保存しました（まだ送信していません）。${provider} に再度サインインする必要があります${where}。設定の「インテリジェンス」からサインインすると、${who} に届きます。`;
+      case "ko":
+        return `저장했어요. 아직 보내지 않았어요. ${provider}에 다시 로그인해야 해요${where}. 설정의 지능에서 로그인하면 ${who}에게 전달돼요.`;
+      case "pl":
+        return `Zapisano, jeszcze nie wysłano: ${provider} wymaga ponownego zalogowania${where}. Zaloguj się w ustawieniach, w sekcji Inteligencja, a wiadomość trafi do ${who}.`;
+      case "pt-BR":
+        return `Salvo, ainda não enviado: ${provider} precisa que você entre de novo na conta${where}. Entre em Ajustes, em Inteligência, e a mensagem vai para ${who}.`;
+      case "ru":
+        return `Сохранено, ещё не отправлено: ${provider} просит снова войти в аккаунт${where}. Войдите в Настройках, в разделе «Интеллект», и сообщение уйдёт ${who}.`;
+      case "vi":
+        return `Đã lưu, chưa gửi: ${provider} cần bạn đăng nhập lại${where}. Hãy đăng nhập trong Cài đặt, mục Trí tuệ, và tin nhắn sẽ tới ${who}.`;
+      case "zh-Hans":
+        return `已保存，尚未发送：${provider} 需要你重新登录${where}。请在设置中的“智能”里登录，之后会发给 ${who}。`;
+      case "zh-Hant":
+        return `已儲存，尚未傳送：${provider} 需要你重新登入${where}。請在設定中的「智慧」裡登入，之後會傳給 ${who}。`;
+      case "en-XA":
+        return `[Šáṽéð, ñöţ šéñţ ýéţ: ${provider} ñééðš ýöû ţö šîĝñ îñ áĝáîñ${where}. Šîĝñ îñ ƒŕöɱ Šéţţîñĝš, ûñðéŕ Îñţéļļîĝéñçé, áñð îţ ĝöéš ţö ${who}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved, not sent yet: ‬${provider}‮ needs you to sign in again‬${where}‮. Sign in from Settings, under Intelligence, and it goes to ‬${who}‮.‬`;
+    }
+    return `Saved, not sent yet: ${provider} needs you to sign in again${where}. Sign in from Settings, under Intelligence, and it goes to ${who}.`;
+  }
+  function cardThreadWaitSooner() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للمتابعة أبكر، اطلب من نائب القبطان نقل العمل إلى نموذج آخر.`;
+      case "de":
+        return `Um schneller weiterzumachen, bitte deinen ersten Offizier, die Arbeit auf ein anderes Modell zu verschieben.`;
+      case "es":
+        return `Para seguir antes, pide a tu primer oficial que cambie el trabajo a otro modelo.`;
+      case "fr":
+        return `Pour continuer plus tôt, demandez à votre second de déplacer le travail sur un autre modèle.`;
+      case "ja":
+        return `今すぐ進めるには、一等航海士に依頼して作業を別のモデルへ移してください。`;
+      case "ko":
+        return `더 빨리 진행하려면 일등항해사에게 다른 모델로 작업을 옮겨 달라고 요청하세요.`;
+      case "pl":
+        return `Aby kontynuować wcześniej, poproś pierwszego oficera o przeniesienie pracy na inny model.`;
+      case "pt-BR":
+        return `Para seguir antes, peça ao seu imediato para mudar o trabalho para outro modelo.`;
+      case "ru":
+        return `Чтобы продолжить раньше, попросите старпома перевести работу на другую модель.`;
+      case "vi":
+        return `Để tiếp tục sớm hơn, hãy nhờ thuyền phó chuyển công việc sang mô hình khác.`;
+      case "zh-Hans":
+        return `想更快继续，请让大副把工作换到另一个模型。`;
+      case "zh-Hant":
+        return `想更快繼續，請讓大副把工作換到另一個模型。`;
+      case "en-XA":
+        return `[Ţö ĝö öñ šööñéŕ, ášķ ýöûŕ ƒîŕšţ ɱáţé ţö ɱöṽé ţĥé ŵöŕķ ţö áñöţĥéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To go on sooner, ask your first mate to move the work to another model.‬`;
+    }
+    return `To go on sooner, ask your first mate to move the work to another model.`;
   }
   function cardThreadWhoCaptain() {
     switch (currentLanguage()) {
@@ -101381,72 +101838,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       default:
         return `${count} more offered models sit at no level`;
     }
-  }
-  function namesCaptain() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `القبطان`;
-      case "de":
-        return `Kapitän`;
-      case "es":
-        return `Capitán`;
-      case "fr":
-        return `Capitaine`;
-      case "ja":
-        return `船長`;
-      case "ko":
-        return `선장`;
-      case "pl":
-        return `Kapitan`;
-      case "pt-BR":
-        return `Capitão`;
-      case "ru":
-        return `Капитан`;
-      case "vi":
-        return `Thuyền trưởng`;
-      case "zh-Hans":
-        return `船长`;
-      case "zh-Hant":
-        return `船長`;
-      case "en-XA":
-        return `[Çáþţáîñ ~~~]`;
-      case "ar-XB":
-        return `‮Captain‬`;
-    }
-    return `Captain`;
-  }
-  function namesCrewTogether() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الطاقم`;
-      case "de":
-        return `Crew`;
-      case "es":
-        return `Tripulación`;
-      case "fr":
-        return `Équipage`;
-      case "ja":
-        return `乗組員`;
-      case "ko":
-        return `선원들`;
-      case "pl":
-        return `Załoga`;
-      case "pt-BR":
-        return `Tripulação`;
-      case "ru":
-        return `Экипаж`;
-      case "vi":
-        return `Thủy thủ đoàn`;
-      case "zh-Hans":
-        return `船员`;
-      case "zh-Hant":
-        return `船員`;
-      case "en-XA":
-        return `[Çŕéŵ ~~]`;
-      case "ar-XB":
-        return `‮Crew‬`;
-    }
-    return `Crew`;
   }
   function namesCrewmate() {
     switch (currentLanguage()) {
@@ -257782,6 +258173,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardThreadNewCount,
     cardThreadNoAnswer,
     cardThreadNoComment,
+    cardThreadPutAsideWayOn,
     cardThreadReplyField,
     cardThreadRevisedBy,
     cardThreadRevisedByAfterClose,
@@ -257790,9 +258182,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardThreadSettingsCount,
     cardThreadSettingsNote,
     cardThreadSettingsSent,
+    cardThreadWaitAuthor,
+    cardThreadWaitBackground,
+    cardThreadWaitChecks,
+    cardThreadWaitFinishing,
+    cardThreadWaitHeadroomNoReset,
+    cardThreadWaitHeadroomReset,
+    cardThreadWaitHeld,
     cardThreadWaitModelCredits,
+    cardThreadWaitRefused,
+    cardThreadWaitResetsAt,
+    cardThreadWaitResetsDay,
     cardThreadWaitReworkAuthor,
     cardThreadWaitReworkChecks,
+    cardThreadWaitSignedOut,
+    cardThreadWaitSooner,
     cardThreadWhoCaptain,
     cardThreadWhoCrewmate,
     cardThreadWhoFirstmate,
@@ -259323,8 +259727,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     modelWhyStepKind,
     modelWhyStepModel,
     modelWhyUnplaced,
-    namesCaptain,
-    namesCrewTogether,
     namesCrewmate,
     namesCrewmateNumbered,
     namesFirstMate,
@@ -264721,6 +265123,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardThreadNewCount": ["count"],
     "cardThreadNoAnswer": [],
     "cardThreadNoComment": [],
+    "cardThreadPutAsideWayOn": [],
     "cardThreadReplyField": [],
     "cardThreadRevisedBy": ["label"],
     "cardThreadRevisedByAfterClose": ["label"],
@@ -264729,9 +265132,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardThreadSettingsCount": ["count"],
     "cardThreadSettingsNote": [],
     "cardThreadSettingsSent": ["time"],
+    "cardThreadWaitAuthor": ["wayOn", "who"],
+    "cardThreadWaitBackground": ["wayOn", "who"],
+    "cardThreadWaitChecks": ["wayOn", "who"],
+    "cardThreadWaitFinishing": ["wayOn", "who"],
+    "cardThreadWaitHeadroomNoReset": ["provider", "sooner", "where", "who"],
+    "cardThreadWaitHeadroomReset": ["provider", "reset", "sooner", "where", "who"],
+    "cardThreadWaitHeld": ["sooner", "who"],
     "cardThreadWaitModelCredits": ["provider", "who"],
+    "cardThreadWaitRefused": ["provider", "sooner", "where", "who"],
+    "cardThreadWaitResetsAt": ["time"],
+    "cardThreadWaitResetsDay": ["day"],
     "cardThreadWaitReworkAuthor": ["who"],
     "cardThreadWaitReworkChecks": [],
+    "cardThreadWaitSignedOut": ["provider", "where", "who"],
+    "cardThreadWaitSooner": [],
     "cardThreadWhoCaptain": [],
     "cardThreadWhoCrewmate": [],
     "cardThreadWhoFirstmate": [],
@@ -266262,8 +266677,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "modelWhyStepKind": [],
     "modelWhyStepModel": [],
     "modelWhyUnplaced": ["count"],
-    "namesCaptain": [],
-    "namesCrewTogether": [],
     "namesCrewmate": [],
     "namesCrewmateNumbered": ["name", "number"],
     "namesFirstMate": [],
@@ -272119,6 +272532,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const cardContributorSchema = strictObject({
     actor: _enum(["crewmate", "firstmate"]),
     taskId: string().min(1).max(64).optional(),
+    /** The task's typed key, saved with the line so closed work still words its contributor. */
+    taskKey: string().min(1).max(64).optional(),
     label: string().min(1).max(160)
   });
   const CARD_MUTATION_EFFECTS = [

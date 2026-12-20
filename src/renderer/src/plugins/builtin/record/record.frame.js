@@ -913,11 +913,14 @@
   function assigneeLabel(assignee) {
     if (assignee === "firstmate") return word("recordFirstMateLabel");
     if (assignee === "crewmate") return word("recordCrewmateLabel");
-    const match = /^crewmate (\d+)$/.exec(assignee);
-    if (match)
+    // The shared rule (`src/shared/displayNames.ts`): only a canonical positive
+    // safe integer is numbered; legacy strings such as `crewmate 01` stay as stored.
+    const match = /^crewmate ([1-9]\d*)$/.exec(assignee);
+    const number = match ? Number(match[1]) : Number.NaN;
+    if (match && Number.isSafeInteger(number))
       return word("recordCrewmateNumbered", {
         name: word("recordCrewmateLabel"),
-        number: Number(match[1]),
+        number,
       });
     return assignee;
   }

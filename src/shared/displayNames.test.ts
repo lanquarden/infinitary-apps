@@ -8,7 +8,6 @@ import {
   crewmateNumber,
   crewmateSurfaceLabel,
   crewOrbitLabel,
-  crewTogetherLabel,
   filingVerdictLabel,
   firstMateLabel,
   numberedCrewmateLabel,
@@ -28,7 +27,6 @@ describe("saved display names in labels", () => {
   it("falls back to the localized role words when no name is saved", () => {
     expect(crewmateLabel(undefined)).toBe("Crewmate");
     expect(firstMateLabel(null)).toBe("First mate");
-    expect(crewTogetherLabel({})).toBe("Crew");
     expect(threadWhoLabel(undefined, "captain")).toBe("you");
     expect(threadWhoLabel({}, "host")).toBe("app");
     expect(crewOrbitLabel(undefined, { working: "3", idle: "1" })).toBe("Crew - 3 working, 1 idle");

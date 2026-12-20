@@ -153,13 +153,13 @@ struct PhoneTaskRecord: View {
                 let current = item.id == shown
                 Button { tab = item.id } label: {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Text(item.label).lineLimit(1)
+                        Text(item.label(names: session.savedNames)).lineLimit(1)
                         if let count = item.count { Text("\(count)").font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted) }
                     }.fixedSize().font(PhoneFont.callout).foregroundStyle(current ? PhoneTheme.text : PhoneTheme.secondary)
                         .frame(minHeight: 44)
                         .overlay(alignment: .bottom) { if current { Rectangle().fill(PhoneTheme.accent).frame(height: 2) } }
                         .contentShape(Rectangle())
-                }.buttonStyle(.plain).accessibilityLabel(item.label)
+                }.buttonStyle(.plain).accessibilityLabel(item.label(names: session.savedNames))
                     .accessibilityValue(item.count.map { "\($0)" } ?? "")
                     .accessibilityAddTraits(current ? .isSelected : []).accessibilityIdentifier("record-tab-\(item.id)")
                     .id(item.id)

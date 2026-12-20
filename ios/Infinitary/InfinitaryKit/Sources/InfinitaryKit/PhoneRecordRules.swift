@@ -209,16 +209,18 @@ public enum PhoneRecord {
 
     public enum Tab: Hashable, Sendable {
         case info, timeline, cards(Int), files(Int), activity, crewmate
-        public var label: String {
+        /// The tab's word; the Crewmate tab takes the saved singular name when set.
+        public func label(names: PhoneSavedNames) -> String {
             switch self {
             case .info: PhoneRecordWords.info
             case .timeline: PhoneMessages.taskTabTimeline()
             case .cards: PhoneRecordWords.cards
             case .files: PhoneMessages.taskTabFiles()
             case .activity: PhoneRecordWords.activity
-            case .crewmate: PhoneRecordWords.crewmate
+            case .crewmate: names.crewmateWord
             }
         }
+        public var label: String { label(names: PhoneSavedNames()) }
         public var id: String {
             switch self {
             case .info: "info"

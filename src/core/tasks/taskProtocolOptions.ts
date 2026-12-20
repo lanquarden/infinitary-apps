@@ -6,7 +6,6 @@ import type {
   CrewTranscript,
   CrewTranscriptTail,
 } from "@shared/crewTranscript";
-import type { DisplayNames } from "@shared/displayNames";
 import type { FmEvent } from "@shared/events";
 import type { ValidationEvidence } from "@shared/liveValidation";
 import type { ModelChoice } from "@shared/modelChoice";
@@ -33,8 +32,6 @@ import type { TaskWaitFacts } from "./taskWaits";
  */
 export type TaskProtocolOptions = {
   tasks: TaskService;
-  /** The names saved at authoring time, for new feed lines that label a role. */
-  names?: () => DisplayNames;
   timeline?: Pick<TaskTimeline, "history">;
   validationEvidence?: (taskId: string, evidence: ValidationEvidence[]) => ValidationEvidence[];
   /** Repo facts the views denormalize; absent repos read as none. */

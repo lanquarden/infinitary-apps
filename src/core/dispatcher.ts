@@ -1043,11 +1043,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     // The feed is a view (task-system P3): the record's own feed-worthy
     // timeline events merged with the few task-less activity lines.
-    "inf:feed:recent": (read) =>
-      namedFor(
-        read,
-        recentFeed(services.tasks, services.activity, 200, services.settings.getSavedNames()),
-      ),
+    "inf:feed:recent": (read) => namedFor(read, recentFeed(services.tasks, services.activity, 200)),
 
     "inf:crew:counts": () => services.supervisor.facts.crewCounts(),
 

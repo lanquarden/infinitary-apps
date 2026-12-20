@@ -1394,6 +1394,7 @@
     <string name="cardThreadNewCount">%1$s 則新訊息</string>
     <string name="cardThreadNoAnswer">沒有回答</string>
     <string name="cardThreadNoComment">沒有留言</string>
+    <string name="cardThreadPutAsideWayOn">把卡片放到一旁即可繼續；回答抵達後它會回來。</string>
     <string name="cardThreadReplyField">回覆這張卡片</string>
     <string name="cardThreadRevisedBy">由 %1$s 修改</string>
     <string name="cardThreadRevisedByAfterClose">由 %1$s 修改，於卡片關閉後</string>
@@ -1404,9 +1405,21 @@
     </plurals>
     <string name="cardThreadSettingsNote">已作為背景資訊送給作者。回覆絕不代表核准建置。</string>
     <string name="cardThreadSettingsSent">設定已在 %1$s 隨你的回覆送出</string>
+    <string name="cardThreadWaitAuthor">已儲存。%2$s 還沒有回答。%1$s</string>
+    <string name="cardThreadWaitBackground">已儲存。%2$s 正在等待背景工作結束，之後會回答。%1$s</string>
+    <string name="cardThreadWaitChecks">已儲存。%2$s 正在等待檢查結束，之後會回答。%1$s</string>
+    <string name="cardThreadWaitFinishing">已儲存。%2$s 正在完成任務，之後會回答。%1$s</string>
+    <string name="cardThreadWaitHeadroomNoReset">已儲存，尚未傳送：你 %1$s 方案的額度%3$s已用完。額度重設後會自動傳給 %4$s。%2$s</string>
+    <string name="cardThreadWaitHeadroomReset">已儲存，尚未傳送：你 %1$s 方案的額度%4$s已用完，%2$s。屆時會自動傳給 %5$s。%3$s</string>
+    <string name="cardThreadWaitHeld">已儲存，尚未傳送：工作會暫停到它方案的額度重設。屆時會自動傳給 %2$s。%1$s</string>
     <string name="cardThreadWaitModelCredits">已儲存，尚未傳送：這個任務的模型需要你 %1$s 方案的額外用量，而它已用完。額外用量重新有餘裕或方案重置後，它會自動傳給 %2$s。</string>
+    <string name="cardThreadWaitRefused">已儲存，尚未傳送：%1$s 拒絕了這次登入%3$s。你登入另一個 %1$s 帳號%3$s或更新 %1$s 後，就會傳給 %4$s。%2$s</string>
+    <string name="cardThreadWaitResetsAt">將在 %1$s 重設</string>
+    <string name="cardThreadWaitResetsDay">將在 %1$s 重設</string>
     <string name="cardThreadWaitReworkAuthor">已回答。%1$s 仍在為新版本更新這張卡片，完成後它會回到你面前。</string>
     <string name="cardThreadWaitReworkChecks">已回答。新版本的檢查執行中，檢查結束後這張卡片會回到你面前。</string>
+    <string name="cardThreadWaitSignedOut">已儲存，尚未傳送：%1$s 需要你重新登入%2$s。請在設定中的「智慧」裡登入，之後會傳給 %3$s。</string>
+    <string name="cardThreadWaitSooner">想更快繼續，請讓大副把工作換到另一個模型。</string>
     <string name="cardThreadWhoCaptain">你</string>
     <string name="cardThreadWhoCrewmate">船員</string>
     <string name="cardThreadWhoFirstmate">大副</string>
@@ -3253,8 +3266,6 @@
     <plurals name="modelWhyUnplaced">
         <item quantity="other">另有 %1$s 個提供的模型沒有等級</item>
     </plurals>
-    <string name="namesCaptain">船長</string>
-    <string name="namesCrewTogether">船員</string>
     <string name="namesCrewmate">船員</string>
     <string name="namesCrewmateNumbered">%1$s %2$s</string>
     <string name="namesFirstMate">大副</string>

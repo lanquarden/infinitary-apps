@@ -737,7 +737,7 @@ export class CardThreads {
   contributorOf(caller: CardCaller): CardContributor {
     if (caller.actor === "firstmate") return { actor: "firstmate", label: "your first mate" };
     const key = this.host.tasks.get(caller.taskId)?.key || caller.taskId;
-    return { actor: "crewmate", taskId: caller.taskId, label: `the crewmate on ${key}` };
+    return { actor: "crewmate", taskId: caller.taskId, taskKey: key, label: `the crewmate on ${key}` };
   }
 
   /**
@@ -1170,6 +1170,7 @@ export class CardThreads {
           by: {
             actor: contributor.actor,
             ...(contributor.taskId ? { taskId: contributor.taskId } : {}),
+            ...(contributor.taskKey ? { taskKey: contributor.taskKey } : {}),
             label: contributor.label,
           },
           presented: shown !== undefined,

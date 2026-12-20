@@ -36,14 +36,6 @@ export type EventSeam = {
   listen: (hear: (event: FmEvent) => void) => () => void;
 };
 
-/** The event seam with new feed lines reading the names saved in `settings` at authoring time. */
-export function eventSeamFor(
-  settings: { getSavedNames: () => DisplayNames },
-  options: Omit<Parameters<typeof createEventSeam>[0], "names">,
-): EventSeam {
-  return createEventSeam({ ...options, names: () => settings.getSavedNames() });
-}
-
 export function createEventSeam(options: {
   tasks: Pick<TaskService, "get" | "note">;
   activity: Pick<ActivityStore, "record" | "rewrite" | "withdraw">;
@@ -82,7 +74,8 @@ export function createEventSeam(options: {
     // Crew changes only; streaming deltas must not scan the task table, and
     // a task write asks through its own change (`WorkPresentation`).
     hearPresentation(event);
-    const line = feedLineFrom(event, names?.());
+    // Feed lines read the saved names lazily, only when their words name a role.
+    const line = feedLineFrom(event, names);
     const run = feedRunOf(event);
     if (run && runLine?.id === run.id) {
       if (run.withdrawn) {

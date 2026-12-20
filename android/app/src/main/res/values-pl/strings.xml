@@ -1610,6 +1610,7 @@
     <string name="cardThreadNewCount">nowe: %1$s</string>
     <string name="cardThreadNoAnswer">brak odpowiedzi</string>
     <string name="cardThreadNoComment">Bez komentarza</string>
+    <string name="cardThreadPutAsideWayOn">Odłóż kartę na bok, aby kontynuować; wróci, gdy odpowiedź dotrze.</string>
     <string name="cardThreadReplyField">Odpowiedz na tę kartę</string>
     <string name="cardThreadRevisedBy">Autor zmian: %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Autor zmian: %1$s, po zamknięciu karty</string>
@@ -1623,9 +1624,21 @@
     </plurals>
     <string name="cardThreadSettingsNote">Wysłane autorowi jako kontekst. Odpowiedź nigdy nie zatwierdza budowania.</string>
     <string name="cardThreadSettingsSent">Ustawienia wysłane z twoją odpowiedzią o %1$s</string>
+    <string name="cardThreadWaitAuthor">Zapisano. %2$s jeszcze nie odpowiedział. %1$s</string>
+    <string name="cardThreadWaitBackground">Zapisano. %2$s czeka na zakończenie pracy w tle, a potem odpowie. %1$s</string>
+    <string name="cardThreadWaitChecks">Zapisano. %2$s czeka na zakończenie kontroli, a potem odpowie. %1$s</string>
+    <string name="cardThreadWaitFinishing">Zapisano. %2$s kończy zadanie, a potem odpowie. %1$s</string>
+    <string name="cardThreadWaitHeadroomNoReset">Zapisano, jeszcze nie wysłano: limit twojego planu %1$s%3$s się wyczerpał. Sama trafi do %4$s, gdy się odnowi. %2$s</string>
+    <string name="cardThreadWaitHeadroomReset">Zapisano, jeszcze nie wysłano: limit twojego planu %1$s%4$s się wyczerpał i %2$s. Wtedy sama trafi do %5$s. %3$s</string>
+    <string name="cardThreadWaitHeld">Zapisano, jeszcze nie wysłano: praca jest wstrzymana do odnowienia limitu planu. Wtedy sama trafi do %2$s. %1$s</string>
     <string name="cardThreadWaitModelCredits">Zapisano, jeszcze nie wysłano: model tego zadania wymaga dodatkowego użycia w twoim planie %1$s, a jest ono wyczerpane. %2$s dostanie wiadomość automatycznie, gdy dodatkowe użycie znów będzie dostępne albo plan się zresetuje.</string>
+    <string name="cardThreadWaitRefused">Zapisano, jeszcze nie wysłano: %1$s odrzuca to logowanie%3$s. Wiadomość trafi do %4$s, gdy zalogujesz się na inne konto %1$s%3$s lub zaktualizujesz %1$s. %2$s</string>
+    <string name="cardThreadWaitResetsAt">odnowi się o %1$s</string>
+    <string name="cardThreadWaitResetsDay">odnowi się %1$s</string>
     <string name="cardThreadWaitReworkAuthor">Odpowiedź wysłana. %1$s nadal aktualizuje tę kartę do nowej wersji – karta wróci do ciebie, gdy to się skończy.</string>
     <string name="cardThreadWaitReworkChecks">Odpowiedź wysłana. Kontrole nowej wersji trwają – karta wróci do ciebie, gdy się zakończą.</string>
+    <string name="cardThreadWaitSignedOut">Zapisano, jeszcze nie wysłano: %1$s wymaga ponownego zalogowania%2$s. Zaloguj się w ustawieniach, w sekcji Inteligencja, a wiadomość trafi do %3$s.</string>
+    <string name="cardThreadWaitSooner">Aby kontynuować wcześniej, poproś pierwszego oficera o przeniesienie pracy na inny model.</string>
     <string name="cardThreadWhoCaptain">ty</string>
     <string name="cardThreadWhoCrewmate">załoga</string>
     <string name="cardThreadWhoFirstmate">oficer</string>
@@ -3595,8 +3608,6 @@
         <item quantity="many">Jeszcze %1$s oferowanych modeli nie jest na żadnym poziomie</item>
         <item quantity="other">Jeszcze %1$s oferowanego modelu nie jest na żadnym poziomie</item>
     </plurals>
-    <string name="namesCaptain">Kapitan</string>
-    <string name="namesCrewTogether">Załoga</string>
     <string name="namesCrewmate">Członek załogi</string>
     <string name="namesCrewmateNumbered">%1$s %2$s</string>
     <string name="namesFirstMate">Pierwszy oficer</string>

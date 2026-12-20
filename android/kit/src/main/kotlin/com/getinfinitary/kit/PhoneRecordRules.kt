@@ -239,15 +239,16 @@ object PhoneRecord {
         data object activity : Tab
         data object crewmate : Tab
 
-        val label: String
-            get() = when (this) {
-                info -> PhoneRecordWords.info
-                timeline -> PhoneMessages.taskTabTimeline()
-                is cards -> PhoneRecordWords.cards
-                is files -> PhoneMessages.taskTabFiles()
-                activity -> PhoneRecordWords.activity
-                crewmate -> PhoneRecordWords.crewmate
-            }
+        /** The tab's word; the Crewmate tab takes the saved singular name when set. */
+        fun labelFor(names: PhoneSavedNames): String = when (this) {
+            info -> PhoneRecordWords.info
+            timeline -> PhoneMessages.taskTabTimeline()
+            is cards -> PhoneRecordWords.cards
+            is files -> PhoneMessages.taskTabFiles()
+            activity -> PhoneRecordWords.activity
+            crewmate -> names.crewmateWord
+        }
+        val label: String get() = labelFor(PhoneSavedNames())
         val id: String
             get() = when (this) {
                 info -> "info"

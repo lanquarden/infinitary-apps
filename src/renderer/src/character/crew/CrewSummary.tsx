@@ -2,7 +2,7 @@ import { firstMateLabel } from "@shared/displayNames";
 import * as m from "@shared/i18n/messages.generated";
 import { PINNED_MARK_LABEL } from "@shared/taskPin";
 import { taskStatusLabel } from "@shared/taskPresentation";
-import { savedNamesNow } from "../../app/savedNames";
+import { useSavedNames } from "../../app/savedNames";
 import { PinGlyph } from "../../design/core/PinGlyph";
 import { TaskFactRows } from "../../design/core/TaskFacts";
 import { TaskStatusMark } from "../../design/core/TaskStatusMark";
@@ -114,11 +114,12 @@ function SummaryTags({ names }: { names: readonly string[] }) {
  * Tasks row stays one line and the status says only that it waits for Start.
  */
 function FilingVerdict({ verdict }: { verdict: string | undefined }) {
+  const names = useSavedNames();
   if (!verdict) return null;
   return (
     <div className="row">
       <div className="label" data-task-fact-label="">
-        {firstMateLabel(savedNamesNow())}
+        {firstMateLabel(names)}
       </div>
       <div className="title" data-task-fact="filing-verdict">
         {verdict}

@@ -1394,6 +1394,7 @@
     <string name="cardThreadNewCount">%1$s件の新着</string>
     <string name="cardThreadNoAnswer">回答なし</string>
     <string name="cardThreadNoComment">コメントなし</string>
+    <string name="cardThreadPutAsideWayOn">カードを横に置いて続けられます。回答が届くと自動で戻ります。</string>
     <string name="cardThreadReplyField">このカードに返信</string>
     <string name="cardThreadRevisedBy">%1$s が改訂</string>
     <string name="cardThreadRevisedByAfterClose">%1$s が改訂（カードを閉じた後）</string>
@@ -1404,9 +1405,21 @@
     </plurals>
     <string name="cardThreadSettingsNote">参考として作成者に送られます。返信で作成が承認されることはありません。</string>
     <string name="cardThreadSettingsSent">%1$s に返信と一緒に設定を送信</string>
+    <string name="cardThreadWaitAuthor">保存しました。%2$s はまだ回答していません。%1$s</string>
+    <string name="cardThreadWaitBackground">保存しました。%2$s はバックグラウンド作業の完了を待ち、それから回答します。%1$s</string>
+    <string name="cardThreadWaitChecks">保存しました。%2$s はチェックの完了を待ち、それから回答します。%1$s</string>
+    <string name="cardThreadWaitFinishing">保存しました。%2$s はタスクを終えてから回答します。%1$s</string>
+    <string name="cardThreadWaitHeadroomNoReset">保存しました（まだ送信していません）。%1$s プランの割り当て%3$sが使い切りました。リセット後に自動で %4$s に届きます。%2$s</string>
+    <string name="cardThreadWaitHeadroomReset">保存しました（まだ送信していません）。%1$s プランの割り当て%4$sが使い切り、%2$s。その後、自動で %5$s に届きます。%3$s</string>
+    <string name="cardThreadWaitHeld">保存しました（まだ送信していません）。作業はプランの割り当てがリセットされるまで一時停止しています。リセット後、自動で %2$s に届きます。%1$s</string>
     <string name="cardThreadWaitModelCredits">保存しました（まだ送信していません）。このタスクのモデルには %1$s プランの追加使用量が必要ですが、使い切っています。追加使用量に余裕が戻るか、プランがリセットされると、自動で %2$s に届きます。</string>
+    <string name="cardThreadWaitRefused">保存しました（まだ送信していません）。%1$s がこのサインインを拒否しています%3$s。別の %1$s アカウントにサインインするか%3$s %1$s を更新すると、%4$s に届きます。%2$s</string>
+    <string name="cardThreadWaitResetsAt">%1$sにリセットされます</string>
+    <string name="cardThreadWaitResetsDay">%1$sにリセットされます</string>
     <string name="cardThreadWaitReworkAuthor">回答済みです。%1$s が新しいバージョンに合わせてこのカードを更新中で、終わるとあなたのもとに戻ります。</string>
     <string name="cardThreadWaitReworkChecks">回答済みです。新しいバージョンのチェックが実行中で、終わるとこのカードがあなたのもとに戻ります。</string>
+    <string name="cardThreadWaitSignedOut">保存しました（まだ送信していません）。%1$s に再度サインインする必要があります%2$s。設定の「インテリジェンス」からサインインすると、%3$s に届きます。</string>
+    <string name="cardThreadWaitSooner">今すぐ進めるには、一等航海士に依頼して作業を別のモデルへ移してください。</string>
     <string name="cardThreadWhoCaptain">あなた</string>
     <string name="cardThreadWhoCrewmate">乗組員</string>
     <string name="cardThreadWhoFirstmate">航海士</string>
@@ -3253,8 +3266,6 @@
     <plurals name="modelWhyUnplaced">
         <item quantity="other">ほかに提供されたモデル%1$s個にはレベルがありません</item>
     </plurals>
-    <string name="namesCaptain">船長</string>
-    <string name="namesCrewTogether">乗組員</string>
     <string name="namesCrewmate">乗組員</string>
     <string name="namesCrewmateNumbered">%1$s %2$s</string>
     <string name="namesFirstMate">一等航海士</string>

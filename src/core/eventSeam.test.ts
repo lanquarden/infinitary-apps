@@ -1,3 +1,4 @@
+import type { DisplayNames } from "@shared/displayNames";
 import type { FmEvent } from "@shared/events";
 import { describe, expect, it } from "vitest";
 import { createEventSeam } from "./eventSeam";
@@ -16,7 +17,7 @@ import { TaskService } from "./tasks/taskService";
  * booted core.
  */
 
-function seam() {
+function seam(names?: () => DisplayNames) {
   const db = openInMemoryDatabase();
   const activity = new ActivityStore(db, () => 1_000);
   const tasks = new TaskService({ db, now: () => 1_000 });
@@ -29,6 +30,7 @@ function seam() {
     activity,
     sharing: { record: (event) => void recorded.push(event.name) },
     crewLive: { apply: (event) => void live.push(event) },
+    ...(names ? { names } : {}),
     emit: (channel, payload) => {
       if (channel === "inf:event") emitted.push(payload as FmEvent);
     },
@@ -111,6 +113,19 @@ describe("createEventSeam", () => {
       crewmate: "worker",
     });
     expect(started).toEqual(["task-1"]);
+  });
+
+  it("reads saved names only for a feed line whose words name a role", () => {
+    let reads = 0;
+    const { broadcastEvent } = seam(() => {
+      reads += 1;
+      return { firstMate: "Manolito" };
+    });
+    broadcastEvent({ type: "assistant_delta", taskId: "task-1", text: "streaming" });
+    broadcastEvent({ type: "device_left", deviceId: "d1", name: "mini", kind: "work" });
+    expect(reads).toBe(0);
+    broadcastEvent({ type: "memory_noted", text: "Pass its checks." });
+    expect(reads).toBe(1);
   });
 
   it("takes a run's line away when the run came back where it started", () => {

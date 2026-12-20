@@ -7,6 +7,12 @@ import type { RequiredAction } from "@shared/requiredActions";
 import { APPROVAL_CHOICES, approvalQuestion } from "./googleMcpStandIn";
 import { raiseLateFontCards } from "./phoneLateFontCards";
 import { revisingCardCommand } from "./phoneRevisingCard";
+import {
+  clearSavedNames,
+  longSpanishSavedNames,
+  raiseSavedNames,
+  renameSavedNames,
+} from "./phoneSavedNames";
 import { phoneSwipeCommand } from "./phoneSwipeFixture";
 import { raiseTaskFiles } from "./phoneTaskFiles";
 
@@ -317,6 +323,10 @@ export const CREW_CARD_FIXTURES: Record<string, (core: Core) => Promise<unknown>
   "preview-settings-card": raiseSurveyPreviewSettings,
   "batch-setup-card": raiseBatchSetupCard,
   "task-files-fixture": (core) => raiseTaskFiles(core, clearPhoneCards),
+  "saved-names-fixture": (core) => raiseSavedNames(core),
+  "saved-names-rename": renameSavedNames,
+  "saved-names-clear": clearSavedNames,
+  "saved-names-long-spanish": longSpanishSavedNames,
   "late-font-cards": (core) => raiseLateFontCards(core, clearPhoneCards),
 };
 

@@ -39347,6 +39347,11 @@
                           "minLength": 1,
                           "maxLength": 64
                         },
+                        "taskKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
                         "label": {
                           "type": "string",
                           "minLength": 1,
@@ -40175,6 +40180,11 @@
                       ]
                     },
                     "taskId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "taskKey": {
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 64
@@ -43493,6 +43503,11 @@
                           "minLength": 1,
                           "maxLength": 64
                         },
+                        "taskKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
                         "label": {
                           "type": "string",
                           "minLength": 1,
@@ -45434,6 +45449,11 @@
                       "minLength": 1,
                       "maxLength": 64
                     },
+                    "taskKey": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
                     "label": {
                       "type": "string",
                       "minLength": 1,
@@ -46640,6 +46660,11 @@
                       ]
                     },
                     "taskId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "taskKey": {
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 64
@@ -137326,6 +137351,11 @@
                             "minLength": 1,
                             "maxLength": 64
                           },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
                           "label": {
                             "type": "string",
                             "minLength": 1,
@@ -151833,6 +151863,11 @@
                         ]
                       },
                       "taskId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "taskKey": {
                         "type": "string",
                         "minLength": 1,
                         "maxLength": 64
@@ -174666,6 +174701,11 @@
                       ]
                     },
                     "taskId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "taskKey": {
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 64

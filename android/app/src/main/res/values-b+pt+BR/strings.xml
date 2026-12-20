@@ -1538,6 +1538,7 @@
     <string name="cardThreadNewCount">%1$s novas</string>
     <string name="cardThreadNoAnswer">sem resposta</string>
     <string name="cardThreadNoComment">Sem comentário</string>
+    <string name="cardThreadPutAsideWayOn">Deixe o cartão de lado para seguir; ele volta quando a resposta chegar.</string>
     <string name="cardThreadReplyField">Responder a este cartão</string>
     <string name="cardThreadRevisedBy">Revisado por %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Revisado por %1$s, depois que o cartão foi fechado</string>
@@ -1550,9 +1551,21 @@
     </plurals>
     <string name="cardThreadSettingsNote">Enviado ao autor como contexto. Uma resposta nunca aprova a construção.</string>
     <string name="cardThreadSettingsSent">Ajustes enviados com sua resposta às %1$s</string>
+    <string name="cardThreadWaitAuthor">Salvo. %2$s ainda não respondeu. %1$s</string>
+    <string name="cardThreadWaitBackground">Salvo. %2$s está esperando o trabalho em segundo plano terminar e depois responde. %1$s</string>
+    <string name="cardThreadWaitChecks">Salvo. %2$s está esperando as verificações terminarem e depois responde. %1$s</string>
+    <string name="cardThreadWaitFinishing">Salvo. %2$s está concluindo a tarefa e depois responde. %1$s</string>
+    <string name="cardThreadWaitHeadroomNoReset">Salvo, ainda não enviado: a cota do seu plano %1$s%3$s acabou. Vai para %4$s assim que for renovada, sozinho. %2$s</string>
+    <string name="cardThreadWaitHeadroomReset">Salvo, ainda não enviado: a cota do seu plano %1$s%4$s acabou e %2$s. Vai para %5$s então, sozinho. %3$s</string>
+    <string name="cardThreadWaitHeld">Salvo, ainda não enviado: o trabalho está pausado até a cota do plano ser renovada. Vai para %2$s então, sozinho. %1$s</string>
     <string name="cardThreadWaitModelCredits">Salvo, ainda não enviado: o modelo desta tarefa precisa de uso extra no seu plano %1$s, e ele acabou. Vai para %2$s sozinho assim que o uso extra tiver espaço de novo ou o plano for renovado.</string>
+    <string name="cardThreadWaitRefused">Salvo, ainda não enviado: %1$s está recusando este login%3$s. Vai para %4$s assim que você entrar em outra conta %1$s%3$s ou atualizar %1$s. %2$s</string>
+    <string name="cardThreadWaitResetsAt">é renovada às %1$s</string>
+    <string name="cardThreadWaitResetsDay">é renovada %1$s</string>
     <string name="cardThreadWaitReworkAuthor">Respondido. %1$s ainda está atualizando este cartão para a nova versão, e ele volta para você quando terminar.</string>
     <string name="cardThreadWaitReworkChecks">Respondido. As verificações estão em execução na nova versão, e este cartão volta para você quando terminarem.</string>
+    <string name="cardThreadWaitSignedOut">Salvo, ainda não enviado: %1$s precisa que você entre de novo na conta%2$s. Entre em Ajustes, em Inteligência, e a mensagem vai para %3$s.</string>
+    <string name="cardThreadWaitSooner">Para seguir antes, peça ao seu imediato para mudar o trabalho para outro modelo.</string>
     <string name="cardThreadWhoCaptain">você</string>
     <string name="cardThreadWhoCrewmate">tripulante</string>
     <string name="cardThreadWhoFirstmate">imediato</string>
@@ -3481,8 +3494,6 @@
         <item quantity="many">Mais %1$s modelos oferecidos não têm nível</item>
         <item quantity="other">Mais %1$s modelos oferecidos não têm nível</item>
     </plurals>
-    <string name="namesCaptain">Capitão</string>
-    <string name="namesCrewTogether">Tripulação</string>
     <string name="namesCrewmate">Tripulante</string>
     <string name="namesCrewmateNumbered">%1$s %2$s</string>
     <string name="namesFirstMate">Imediato</string>

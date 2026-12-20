@@ -37,7 +37,7 @@ import { keepWordsByFirstMate } from "./firstMateWords";
 import { followOverlayLending } from "./lendDraft";
 import { conversationFocus, projectFocus } from "./projectFocus";
 import { mirrorCardAnswers } from "./savedCardAnswers";
-import { startSavedNames } from "./savedNames";
+import { refreshSavedNames, startSavedNames } from "./savedNames";
 import { shownEntry, withoutKey } from "./stack";
 import { openNotifiedCard, type StackSlice, stackSlice } from "./stackActions";
 import { STRIP_ROUNDS } from "./strip";
@@ -367,6 +367,7 @@ function loadCards(
 }
 
 function readOnceAgain(): void {
+  void refreshSavedNames();
   void readReleaseNotes();
   readDevicesShown();
   readSecretsShown();
@@ -526,7 +527,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     reads.push(readReleaseNotes());
     // A turn that ended while this Mac was away said so to nobody here.
     set({ firstmateBusy: false, firstmateFolding: false, firstmateWriting: null });
-    reads.push(readBoard(), get().loadFirstRun(), get().loadLastTurn());
+    reads.push(readBoard(), get().loadFirstRun(), get().loadLastTurn(), refreshSavedNames());
     resyncReads();
     await Promise.allSettled(reads);
   },

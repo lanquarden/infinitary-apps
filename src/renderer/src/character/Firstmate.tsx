@@ -4,7 +4,7 @@ import type { Theme } from "@shared/preferences";
 import type React from "react";
 import { useCallback, useEffect, useRef } from "react";
 import { useThemeColorsDrawn } from "../app/colorTheme";
-import { savedNamesNow, useSavedNames } from "../app/savedNames";
+import { useSavedNames } from "../app/savedNames";
 import { readLiveVoiceLevel } from "../voice/liveVoiceLevel";
 import { crewMeteors } from "./crew/meteors";
 import { crewRush } from "./crew/rush";
@@ -289,7 +289,7 @@ export function Firstmate({
       drawnRef.current = drawn;
       // The state name stays current while nothing can be seen: it is the
       // signal, not the paint.
-      const label = crewFirstmateLabel(savedNamesNow(), snap.state);
+      const label = crewFirstmateLabel(names, snap.state);
       if (canvas.getAttribute("aria-label") !== label) canvas.setAttribute("aria-label", label);
       if (!paint) {
         // A stopped loop steps again where the state changes on its own, such
@@ -313,7 +313,7 @@ export function Firstmate({
       );
       pictureRef.current = true;
     },
-    size,
+    `${size}:${names.captain ?? ""}:${names.firstMate ?? ""}:${names.crewmate ?? ""}:${names.crewTogether ?? ""}`,
     { followsCards: true },
   );
 

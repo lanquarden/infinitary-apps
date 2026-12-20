@@ -12,21 +12,12 @@ import type { SavedNames } from "./savedNames";
  */
 export type DisplayNames = SavedNames | null | undefined;
 
-/** The saved name for a role, or the catalog's localized role word. */
-export function captainLabel(names: DisplayNames): string {
-  return names?.captain ?? m.namesCaptain();
-}
-
 export function firstMateLabel(names: DisplayNames): string {
   return names?.firstMate ?? m.namesFirstMate();
 }
 
 export function crewmateLabel(names: DisplayNames): string {
   return names?.crewmate ?? m.namesCrewmate();
-}
-
-export function crewTogetherLabel(names: DisplayNames): string {
-  return names?.crewTogether ?? m.namesCrewTogether();
 }
 
 /** The crewmate number in a stored assignee ("crewmate 7"), or null for any other value. */

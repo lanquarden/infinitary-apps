@@ -7,7 +7,6 @@ import {
   type CrewTranscriptRead,
   emptyTranscript,
 } from "@shared/crewTranscript";
-import type { DisplayNames } from "@shared/displayNames";
 import type { FmEvent } from "@shared/events";
 import { foldForSearch } from "@shared/searchText";
 import {
@@ -538,11 +537,7 @@ export class TaskProtocol {
       const record = recordOf(event.taskId);
       if (!record) continue;
       broadcastEvent(
-        taskEventOf(
-          record,
-          { ...event, text: tasks.capture.eventReceipt(event) },
-          this.options.names?.(),
-        ),
+        taskEventOf(record, { ...event, text: tasks.capture.eventReceipt(event) }),
       );
     }
     const tiers = tiersOf(
@@ -792,8 +787,8 @@ type Warming = {
  * event is feed-worthy (so a client never authors one), else the timeline
  * line as recorded.
  */
-export function taskEventOf(record: TaskRecord, event: TaskEvent, names?: DisplayNames): FmEvent {
-  const line = taskFeedLine(record, event, names);
+export function taskEventOf(record: TaskRecord, event: TaskEvent): FmEvent {
+  const line = taskFeedLine(record, event);
   return {
     type: "task_event",
     taskId: record.id,

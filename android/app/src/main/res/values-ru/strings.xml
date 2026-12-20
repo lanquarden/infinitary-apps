@@ -1610,6 +1610,7 @@
     <string name="cardThreadNewCount">новых: %1$s</string>
     <string name="cardThreadNoAnswer">нет ответа</string>
     <string name="cardThreadNoComment">Без комментария</string>
+    <string name="cardThreadPutAsideWayOn">Отложите карточку, чтобы продолжить; она вернётся, когда придёт ответ.</string>
     <string name="cardThreadReplyField">Ответить на эту карточку</string>
     <string name="cardThreadRevisedBy">Изменено: %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Изменено: %1$s, после закрытия карточки</string>
@@ -1623,9 +1624,21 @@
     </plurals>
     <string name="cardThreadSettingsNote">Отправлено автору как контекст. Ответ никогда не одобряет начало работы.</string>
     <string name="cardThreadSettingsSent">Настройки, отправленные с вашим ответом в %1$s</string>
+    <string name="cardThreadWaitAuthor">Сохранено. %2$s ещё не ответил. %1$s</string>
+    <string name="cardThreadWaitBackground">Сохранено. %2$s ждёт завершения фоновой работы, а затем ответит. %1$s</string>
+    <string name="cardThreadWaitChecks">Сохранено. %2$s ждёт завершения проверок, а затем ответит. %1$s</string>
+    <string name="cardThreadWaitFinishing">Сохранено. %2$s завершает задачу, а затем ответит. %1$s</string>
+    <string name="cardThreadWaitHeadroomNoReset">Сохранено, ещё не отправлено: лимит вашего тарифа %1$s%3$s исчерпан. Сообщение само уйдёт %4$s, когда лимит сбросится. %2$s</string>
+    <string name="cardThreadWaitHeadroomReset">Сохранено, ещё не отправлено: лимит вашего тарифа %1$s%4$s исчерпан, %2$s. Тогда сообщение само уйдёт %5$s. %3$s</string>
+    <string name="cardThreadWaitHeld">Сохранено, ещё не отправлено: работа на паузе, пока не сбросится лимит тарифа. Тогда сообщение само уйдёт %2$s. %1$s</string>
     <string name="cardThreadWaitModelCredits">Сохранено, ещё не отправлено: модели этой задачи нужно дополнительное использование по вашему тарифу %1$s, а оно исчерпано. Сообщение уйдёт само, как только в дополнительном использовании снова появится место или тариф сбросится, — его получит %2$s.</string>
+    <string name="cardThreadWaitRefused">Сохранено, ещё не отправлено: %1$s отклоняет этот вход%3$s. Сообщение уйдёт %4$s, когда вы войдёте в другой аккаунт %1$s%3$s или обновите %1$s. %2$s</string>
+    <string name="cardThreadWaitResetsAt">сбрасывается в %1$s</string>
+    <string name="cardThreadWaitResetsDay">сбрасывается %1$s</string>
     <string name="cardThreadWaitReworkAuthor">Ответ получен. %1$s ещё обновляет эту карточку под новую версию, и она вернётся к вам, когда это будет сделано.</string>
     <string name="cardThreadWaitReworkChecks">Ответ получен. На новой версии выполняются проверки, и эта карточка вернётся к вам, когда они закончатся.</string>
+    <string name="cardThreadWaitSignedOut">Сохранено, ещё не отправлено: %1$s просит снова войти в аккаунт%2$s. Войдите в Настройках, в разделе «Интеллект», и сообщение уйдёт %3$s.</string>
+    <string name="cardThreadWaitSooner">Чтобы продолжить раньше, попросите старпома перевести работу на другую модель.</string>
     <string name="cardThreadWhoCaptain">Вы</string>
     <string name="cardThreadWhoCrewmate">Экипаж</string>
     <string name="cardThreadWhoFirstmate">Старпом</string>
@@ -3595,8 +3608,6 @@
         <item quantity="many">Ещё %1$s предложенных моделей без уровня</item>
         <item quantity="other">Ещё %1$s предложенные модели без уровня</item>
     </plurals>
-    <string name="namesCaptain">Капитан</string>
-    <string name="namesCrewTogether">Экипаж</string>
     <string name="namesCrewmate">Член экипажа</string>
     <string name="namesCrewmateNumbered">%1$s %2$s</string>
     <string name="namesFirstMate">Старпом</string>

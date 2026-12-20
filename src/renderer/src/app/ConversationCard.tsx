@@ -38,7 +38,7 @@ import {
 import { MateMark } from "./LastTurn";
 import { conversationHeading } from "./lastTurnWords";
 import { conversationFocus, focusHoldsBack, useProjectFocus } from "./projectFocus";
-import { savedNamesNow } from "./savedNames";
+import { useSavedNames } from "./savedNames";
 import type { ConversationEntry, ConversationView } from "./stack";
 import { useShellStore } from "./store";
 import { replyText } from "./takeBack";
@@ -252,12 +252,13 @@ function Mate({
   working?: boolean;
   who?: "firstmate" | "crewmate";
 }) {
+  const names = useSavedNames();
   return (
     <div className="conversation-mate" data-conversation-mate={who}>
       {who === "firstmate" ? (
         <MateMark working={working} />
       ) : (
-        <span className="conversation-crew">{crewmateLabel(savedNamesNow())}</span>
+        <span className="conversation-crew">{crewmateLabel(names)}</span>
       )}
       <div
         className="conversation-words"

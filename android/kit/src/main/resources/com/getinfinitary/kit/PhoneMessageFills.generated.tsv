@@ -1246,6 +1246,7 @@ cardThreadMessageCount	count	count
 cardThreadNewCount	count	
 cardThreadNoAnswer		
 cardThreadNoComment		
+cardThreadPutAsideWayOn		
 cardThreadReplyField		
 cardThreadRevisedBy	label	
 cardThreadRevisedByAfterClose	label	
@@ -1254,9 +1255,21 @@ cardThreadSettingChanged
 cardThreadSettingsCount	count	count
 cardThreadSettingsNote		
 cardThreadSettingsSent	time	
+cardThreadWaitAuthor	wayOn,who	
+cardThreadWaitBackground	wayOn,who	
+cardThreadWaitChecks	wayOn,who	
+cardThreadWaitFinishing	wayOn,who	
+cardThreadWaitHeadroomNoReset	provider,sooner,where,who	
+cardThreadWaitHeadroomReset	provider,reset,sooner,where,who	
+cardThreadWaitHeld	sooner,who	
 cardThreadWaitModelCredits	provider,who	
+cardThreadWaitRefused	provider,sooner,where,who	
+cardThreadWaitResetsAt	time	
+cardThreadWaitResetsDay	day	
 cardThreadWaitReworkAuthor	who	
 cardThreadWaitReworkChecks		
+cardThreadWaitSignedOut	provider,where,who	
+cardThreadWaitSooner		
 cardThreadWhoCaptain		
 cardThreadWhoCrewmate		
 cardThreadWhoFirstmate		
@@ -3021,8 +3034,6 @@ modelWhyStepDifficulty
 modelWhyStepKind		
 modelWhyStepModel		
 modelWhyUnplaced	count	count
-namesCaptain		
-namesCrewTogether		
 namesCrewmate		
 namesCrewmateNumbered	name,number	
 namesFirstMate		

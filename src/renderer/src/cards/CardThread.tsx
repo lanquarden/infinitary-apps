@@ -115,9 +115,11 @@ const THREAD_WHOS: readonly CardMessageWho[] = ["captain", "crewmate", "firstmat
  * A thread row's two columns. The who column is as wide as the longest who
  * in the window's language, at least 34px, and the same on every row so the
  * words line up: "tripulante" in Spanish is ten mono characters, twice the
- * 34px English fits.
+ * 34px English fits. A saved name wraps inside 88px so a long one never
+ * leaves the message column without room.
  */
 const ROW_COLUMNS = "minmax(34px, max-content) minmax(0,1fr)";
+const WHO_MAX_PX = 88;
 
 /**
  * A row's who, carrying every who of the language in a hidden `::after`
@@ -126,13 +128,23 @@ const ROW_COLUMNS = "minmax(34px, max-content) minmax(0,1fr)";
  */
 function WhoCell({ who, color }: { who: CardMessageWho; color: string }) {
   const names = useSavedNames();
+  const label = threadWhoLabel(names, who);
   return (
     <span
+      title={label}
       data-thread-who=""
       data-thread-who-sizes={THREAD_WHOS.map((each) => threadWhoLabel(names, each)).join("\n")}
-      style={{ fontFamily: "var(--font-mono)", fontSize: "var(--text-xs)", color, paddingTop: 1 }}
+      style={{
+        fontFamily: "var(--font-mono)",
+        fontSize: "var(--text-xs)",
+        color,
+        paddingTop: 1,
+        minWidth: 0,
+        maxWidth: WHO_MAX_PX,
+        overflowWrap: "anywhere",
+      }}
     >
-      {threadWhoLabel(names, who)}
+      {label}
     </span>
   );
 }
@@ -809,16 +821,22 @@ export function LatestLine({
   const waitingText = working ? doing : waiting?.text;
   const who = WHO[last.who];
   const count = messageCountWords(messages.length);
+  const whoLabel = threadWhoLabel(currentNames, last.who);
+  const cue = threadCueLabel(count, working);
   return (
     <button
       type="button"
       data-thread-cue={cardId}
-      aria-label={threadCueLabel(count, working)}
+      aria-label={waitingText === undefined ? `${cue}, ${whoLabel}` : cue}
       aria-keyshortcuts={keyShortcuts}
       onClick={(event) => onOpen(byKey(event))}
     >
-      <span data-thread-cue-who="" style={{ color: who.color }}>
-        {waitingText === undefined ? threadWhoLabel(currentNames, last.who) : ""}
+      <span
+        title={waitingText === undefined ? whoLabel : undefined}
+        data-thread-cue-who=""
+        style={{ color: who.color }}
+      >
+        {waitingText === undefined ? whoLabel : ""}
       </span>
       <span
         data-thread-cue-said=""
@@ -1116,7 +1134,8 @@ export function MessageList({
             key={message.id}
             message={message}
             taskKey={
-              message.contributor?.taskId ? taskKeys.get(message.contributor.taskId) : undefined
+              message.contributor?.taskKey ??
+              (message.contributor?.taskId ? taskKeys.get(message.contributor.taskId) : undefined)
             }
           />
         ))}
@@ -1126,7 +1145,8 @@ export function MessageList({
             key={message.id}
             message={message}
             taskKey={
-              message.contributor?.taskId ? taskKeys.get(message.contributor.taskId) : undefined
+              message.contributor?.taskKey ??
+              (message.contributor?.taskId ? taskKeys.get(message.contributor.taskId) : undefined)
             }
           />
         ))}

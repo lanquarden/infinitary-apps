@@ -1252,6 +1252,7 @@ public enum PhoneMessages {
     public static func `cardThreadNewCount`(`count`: String) -> String { PhoneWords.format("cardThreadNewCount", [`count`]) }
     public static func `cardThreadNoAnswer`() -> String { PhoneWords.format("cardThreadNoAnswer", []) }
     public static func `cardThreadNoComment`() -> String { PhoneWords.format("cardThreadNoComment", []) }
+    public static func `cardThreadPutAsideWayOn`() -> String { PhoneWords.format("cardThreadPutAsideWayOn", []) }
     public static func `cardThreadReplyField`() -> String { PhoneWords.format("cardThreadReplyField", []) }
     public static func `cardThreadRevisedBy`(`label`: String) -> String { PhoneWords.format("cardThreadRevisedBy", [`label`]) }
     public static func `cardThreadRevisedByAfterClose`(`label`: String) -> String { PhoneWords.format("cardThreadRevisedByAfterClose", [`label`]) }
@@ -1260,9 +1261,21 @@ public enum PhoneMessages {
     public static func `cardThreadSettingsCount`(`count`: Int) -> String { PhoneWords.format("cardThreadSettingsCount", [`count`]) }
     public static func `cardThreadSettingsNote`() -> String { PhoneWords.format("cardThreadSettingsNote", []) }
     public static func `cardThreadSettingsSent`(`time`: String) -> String { PhoneWords.format("cardThreadSettingsSent", [`time`]) }
+    public static func `cardThreadWaitAuthor`(`wayOn`: String, `who`: String) -> String { PhoneWords.format("cardThreadWaitAuthor", [`wayOn`, `who`]) }
+    public static func `cardThreadWaitBackground`(`wayOn`: String, `who`: String) -> String { PhoneWords.format("cardThreadWaitBackground", [`wayOn`, `who`]) }
+    public static func `cardThreadWaitChecks`(`wayOn`: String, `who`: String) -> String { PhoneWords.format("cardThreadWaitChecks", [`wayOn`, `who`]) }
+    public static func `cardThreadWaitFinishing`(`wayOn`: String, `who`: String) -> String { PhoneWords.format("cardThreadWaitFinishing", [`wayOn`, `who`]) }
+    public static func `cardThreadWaitHeadroomNoReset`(`provider`: String, `sooner`: String, `where`: String, `who`: String) -> String { PhoneWords.format("cardThreadWaitHeadroomNoReset", [`provider`, `sooner`, `where`, `who`]) }
+    public static func `cardThreadWaitHeadroomReset`(`provider`: String, `reset`: String, `sooner`: String, `where`: String, `who`: String) -> String { PhoneWords.format("cardThreadWaitHeadroomReset", [`provider`, `reset`, `sooner`, `where`, `who`]) }
+    public static func `cardThreadWaitHeld`(`sooner`: String, `who`: String) -> String { PhoneWords.format("cardThreadWaitHeld", [`sooner`, `who`]) }
     public static func `cardThreadWaitModelCredits`(`provider`: String, `who`: String) -> String { PhoneWords.format("cardThreadWaitModelCredits", [`provider`, `who`]) }
+    public static func `cardThreadWaitRefused`(`provider`: String, `sooner`: String, `where`: String, `who`: String) -> String { PhoneWords.format("cardThreadWaitRefused", [`provider`, `sooner`, `where`, `who`]) }
+    public static func `cardThreadWaitResetsAt`(`time`: String) -> String { PhoneWords.format("cardThreadWaitResetsAt", [`time`]) }
+    public static func `cardThreadWaitResetsDay`(`day`: String) -> String { PhoneWords.format("cardThreadWaitResetsDay", [`day`]) }
     public static func `cardThreadWaitReworkAuthor`(`who`: String) -> String { PhoneWords.format("cardThreadWaitReworkAuthor", [`who`]) }
     public static func `cardThreadWaitReworkChecks`() -> String { PhoneWords.format("cardThreadWaitReworkChecks", []) }
+    public static func `cardThreadWaitSignedOut`(`provider`: String, `where`: String, `who`: String) -> String { PhoneWords.format("cardThreadWaitSignedOut", [`provider`, `where`, `who`]) }
+    public static func `cardThreadWaitSooner`() -> String { PhoneWords.format("cardThreadWaitSooner", []) }
     public static func `cardThreadWhoCaptain`() -> String { PhoneWords.format("cardThreadWhoCaptain", []) }
     public static func `cardThreadWhoCrewmate`() -> String { PhoneWords.format("cardThreadWhoCrewmate", []) }
     public static func `cardThreadWhoFirstmate`() -> String { PhoneWords.format("cardThreadWhoFirstmate", []) }
@@ -3027,8 +3040,6 @@ public enum PhoneMessages {
     public static func `modelWhyStepKind`() -> String { PhoneWords.format("modelWhyStepKind", []) }
     public static func `modelWhyStepModel`() -> String { PhoneWords.format("modelWhyStepModel", []) }
     public static func `modelWhyUnplaced`(`count`: Int) -> String { PhoneWords.format("modelWhyUnplaced", [`count`]) }
-    public static func `namesCaptain`() -> String { PhoneWords.format("namesCaptain", []) }
-    public static func `namesCrewTogether`() -> String { PhoneWords.format("namesCrewTogether", []) }
     public static func `namesCrewmate`() -> String { PhoneWords.format("namesCrewmate", []) }
     public static func `namesCrewmateNumbered`(`name`: String, `number`: String) -> String { PhoneWords.format("namesCrewmateNumbered", [`name`, `number`]) }
     public static func `namesFirstMate`() -> String { PhoneWords.format("namesFirstMate", []) }
@@ -9582,6 +9593,7 @@ extension PhoneWords {
         "cardThreadNewCount": ["count"],
         "cardThreadNoAnswer": [],
         "cardThreadNoComment": [],
+        "cardThreadPutAsideWayOn": [],
         "cardThreadReplyField": [],
         "cardThreadRevisedBy": ["label"],
         "cardThreadRevisedByAfterClose": ["label"],
@@ -9590,9 +9602,21 @@ extension PhoneWords {
         "cardThreadSettingsCount": ["count"],
         "cardThreadSettingsNote": [],
         "cardThreadSettingsSent": ["time"],
+        "cardThreadWaitAuthor": ["wayOn", "who"],
+        "cardThreadWaitBackground": ["wayOn", "who"],
+        "cardThreadWaitChecks": ["wayOn", "who"],
+        "cardThreadWaitFinishing": ["wayOn", "who"],
+        "cardThreadWaitHeadroomNoReset": ["provider", "sooner", "where", "who"],
+        "cardThreadWaitHeadroomReset": ["provider", "reset", "sooner", "where", "who"],
+        "cardThreadWaitHeld": ["sooner", "who"],
         "cardThreadWaitModelCredits": ["provider", "who"],
+        "cardThreadWaitRefused": ["provider", "sooner", "where", "who"],
+        "cardThreadWaitResetsAt": ["time"],
+        "cardThreadWaitResetsDay": ["day"],
         "cardThreadWaitReworkAuthor": ["who"],
         "cardThreadWaitReworkChecks": [],
+        "cardThreadWaitSignedOut": ["provider", "where", "who"],
+        "cardThreadWaitSooner": [],
         "cardThreadWhoCaptain": [],
         "cardThreadWhoCrewmate": [],
         "cardThreadWhoFirstmate": [],
@@ -11357,8 +11381,6 @@ extension PhoneWords {
         "modelWhyStepKind": [],
         "modelWhyStepModel": [],
         "modelWhyUnplaced": ["count"],
-        "namesCaptain": [],
-        "namesCrewTogether": [],
         "namesCrewmate": [],
         "namesCrewmateNumbered": ["name", "number"],
         "namesFirstMate": [],

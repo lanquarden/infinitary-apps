@@ -46,11 +46,18 @@ public struct PhoneSavedNames: Sendable, Equatable {
     }
 
     /// A stored assignee's label, keeping crew sessions' number (`crewmate 3`).
+    /// Only a canonical positive safe integer (`crewmate 7`, never `crewmate 01`)
+    /// is numbered, with the phone locale's grouping, matching the Mac's rule.
     public func assigneeLabel(_ assignee: String) -> String {
         if assignee == "firstmate" { return firstMate ?? PhoneMessages.namesFirstMate() }
         if assignee == "crewmate" { return crewmateWord }
-        if assignee.hasPrefix("crewmate "), let number = Int(assignee.dropFirst("crewmate ".count)) {
-            return PhoneMessages.namesCrewmateNumbered(name: crewmateWord, number: String(number))
+        let prefix = "crewmate "
+        if assignee.hasPrefix(prefix) {
+            let rest = String(assignee.dropFirst(prefix.count))
+            if let number = Int(rest), number > 0, number <= 9_007_199_254_740_991, String(number) == rest {
+                let formatted = number.formatted(.number.locale(PhoneFormats.locale))
+                return PhoneMessages.namesCrewmateNumbered(name: crewmateWord, number: formatted)
+            }
         }
         return assignee
     }
@@ -58,18 +65,6 @@ public struct PhoneSavedNames: Sendable, Equatable {
     /// The crew scene's accessibility label, named for the crew together when saved.
     public func sceneLabel() -> String {
         crewTogether.map { PhoneMessages.phoneSceneLabelNamed(name: $0) } ?? PhoneMessages.phoneSceneLabel()
-    }
-
-    /// The orbit's state label, named for the crew together when saved.
-    public func orbitLabel(working: String, idle: String) -> String {
-        crewTogether.map { PhoneMessages.crewOrbitLabelNamed(idle: idle, name: $0, working: working) }
-            ?? PhoneMessages.crewOrbitLabel(idle: idle, working: working)
-    }
-
-    /// The first mate's state label, named for the first mate when saved.
-    public func firstmateLabel(state: String) -> String {
-        firstMate.map { PhoneMessages.crewFirstmateLabelNamed(name: $0, state: state) }
-            ?? PhoneMessages.crewFirstmateLabel(state: state)
     }
 
     /// A contributor line on a shared card's thread: the saved name when set, else

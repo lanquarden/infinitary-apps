@@ -1,4 +1,3 @@
-import type { DisplayNames } from "@shared/displayNames";
 import { type FeedLine, reportSummary, taskFeedKind } from "@shared/feed";
 import { formatNumber } from "@shared/i18n/format";
 import { englishOf, type Said, said, saidLine, saidPart, saidSchema } from "@shared/i18n/said";
@@ -90,11 +89,7 @@ function text(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value : undefined;
 }
 
-export function taskFeedLine(
-  record: FeedSubject,
-  event: TaskEvent,
-  names?: DisplayNames,
-): FeedLine | null {
+export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | null {
   if (!event.feed) return null;
   const data = event.data ?? {};
   const status = text(data.status);
@@ -228,9 +223,7 @@ export function taskFeedLine(
       // with the fact its writer saved beside it, if any.
       const why = text(data.why);
       if (text(data.ledger) === "verdict")
-        fact = names?.firstMate
-          ? said("feedFirstMateSaidNamed", { name: names.firstMate, text: event.text })
-          : said("feedFirstMateSaid", { text: event.text });
+        fact = savedSaid(data.said) ?? said("feedFirstMateSaid", { text: event.text });
       else if (typeof data.undelivered === "number" && why) fact = said("feedUndelivered", { why });
       else if (text(data.servedModel) || data.feedLine === true) {
         fact = savedSaid(data.said);
@@ -306,7 +299,6 @@ export function recentFeed(
   tasks: TaskService,
   activity: ActivityStore,
   limit: number,
-  names?: DisplayNames,
 ): FeedLine[] {
   const records = new Map<string, TaskRecord | undefined>();
   const shown = new Set<string>();
@@ -355,7 +347,7 @@ export function recentFeed(
         },
       ];
     }
-    const line = taskFeedLine(record, event, names);
+    const line = taskFeedLine(record, event);
     return line ? [line] : [];
   });
   // Every task-less line but the captain's own turn is the first mate's

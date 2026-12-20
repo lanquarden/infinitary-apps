@@ -33,6 +33,7 @@ import { useCrewGroupingShown } from "./crewGroupingShown";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
 import { useProjectFocus } from "./projectFocus";
 import { type SettingSearchRow, settingSearchRows } from "./settingSearchRows";
+import { useSavedNames } from "./savedNames";
 import { closeCommandSearch, runWindowCommand, windowCommandRefusal } from "./shellCommands";
 import { useShellStore } from "./store";
 
@@ -91,6 +92,7 @@ function SearchPanel({
   // The window as it would stand once search closes: every row is read
   // again whenever the shell changes, so a reason never goes stale.
   const shell = useShellStore();
+  const names = useSavedNames();
   // Reveal can change New's availability without changing the shell selection.
   useSyncExternalStore(subscribeCardStage, cardStageUnreadSnapshot);
   const { bindings, panels, saved } = useInstalledKeymap();
@@ -142,10 +144,15 @@ function SearchPanel({
           : {},
       );
   const cards = includeCards
-    ? cardSearchRows(shell, query, (card) => {
-        const task = cardTaskOf(card);
-        return task ? { project: projectNames.get(task.projectId), key: task.key } : {};
-      })
+    ? cardSearchRows(
+        shell,
+        query,
+        (card) => {
+          const task = cardTaskOf(card);
+          return task ? { project: projectNames.get(task.projectId), key: task.key } : {};
+        },
+        names,
+      )
     : [];
   // Each kept first mate by its computer's name, after the window's commands.
   const firstMates = only ? [] : firstMateSearchRows(shell.firstMates, query);

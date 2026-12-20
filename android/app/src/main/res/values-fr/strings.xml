@@ -1538,6 +1538,7 @@
     <string name="cardThreadNewCount">%1$s nouveaux</string>
     <string name="cardThreadNoAnswer">aucune réponse</string>
     <string name="cardThreadNoComment">Aucun commentaire</string>
+    <string name="cardThreadPutAsideWayOn">Mettez la carte de côté pour continuer ; elle revient quand la réponse arrive.</string>
     <string name="cardThreadReplyField">Répondre à cette carte</string>
     <string name="cardThreadRevisedBy">Révisée par %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Révisée par %1$s, après la fermeture de la carte</string>
@@ -1550,9 +1551,21 @@
     </plurals>
     <string name="cardThreadSettingsNote">Envoyés à l’auteur comme contexte. Une réponse n’autorise jamais à construire.</string>
     <string name="cardThreadSettingsSent">Réglages envoyés avec votre réponse à %1$s</string>
+    <string name="cardThreadWaitAuthor">Enregistré. %2$s n’a pas encore répondu. %1$s</string>
+    <string name="cardThreadWaitBackground">Enregistré. %2$s attend la fin de son travail en arrière-plan, puis répond. %1$s</string>
+    <string name="cardThreadWaitChecks">Enregistré. %2$s attend la fin des vérifications, puis répond. %1$s</string>
+    <string name="cardThreadWaitFinishing">Enregistré. %2$s termine la tâche, puis répond. %1$s</string>
+    <string name="cardThreadWaitHeadroomNoReset">Enregistré, pas encore envoyé : l’allocation de votre forfait %1$s%3$s est épuisée. Il partira vers %4$s dès qu’elle se rétablit, tout seul. %2$s</string>
+    <string name="cardThreadWaitHeadroomReset">Enregistré, pas encore envoyé : l’allocation de votre forfait %1$s%4$s est épuisée et %2$s. Il partira alors vers %5$s, tout seul. %3$s</string>
+    <string name="cardThreadWaitHeld">Enregistré, pas encore envoyé : le travail est en pause jusqu’au rétablissement de l’allocation de son forfait. Il partira alors vers %2$s, tout seul. %1$s</string>
     <string name="cardThreadWaitModelCredits">Enregistré, pas encore envoyé : le modèle de cette tâche a besoin d’utilisation supplémentaire sur votre forfait %1$s, et elle est épuisée. Le message part tout seul vers %2$s dès que l’utilisation supplémentaire a de nouveau de la marge ou que le forfait se réinitialise.</string>
+    <string name="cardThreadWaitRefused">Enregistré, pas encore envoyé : %1$s refuse cette connexion%3$s. Il partira vers %4$s dès que vous vous connectez à un autre compte %1$s%3$s ou mettez %1$s à jour. %2$s</string>
+    <string name="cardThreadWaitResetsAt">se rétablit à %1$s</string>
+    <string name="cardThreadWaitResetsDay">se rétablit %1$s</string>
     <string name="cardThreadWaitReworkAuthor">Réponse donnée. %1$s met encore cette carte à jour pour la nouvelle version, et elle vous revient quand c’est fait.</string>
     <string name="cardThreadWaitReworkChecks">Réponse donnée. Les vérifications sont en cours sur la nouvelle version, et cette carte vous revient quand elles se terminent.</string>
+    <string name="cardThreadWaitSignedOut">Enregistré, pas encore envoyé : %1$s vous demande de vous reconnecter%2$s. Connectez-vous dans Réglages, sous Intelligence, et il partira vers %3$s.</string>
+    <string name="cardThreadWaitSooner">Pour continuer plus tôt, demandez à votre second de déplacer le travail sur un autre modèle.</string>
     <string name="cardThreadWhoCaptain">vous</string>
     <string name="cardThreadWhoCrewmate">équipier</string>
     <string name="cardThreadWhoFirstmate">second</string>
@@ -3481,8 +3494,6 @@
         <item quantity="many">%1$s autres modèles proposés n’ont aucun niveau</item>
         <item quantity="other">%1$s autres modèles proposés n’ont aucun niveau</item>
     </plurals>
-    <string name="namesCaptain">Capitaine</string>
-    <string name="namesCrewTogether">Équipage</string>
     <string name="namesCrewmate">Équipier</string>
     <string name="namesCrewmateNumbered">%1$s %2$s</string>
     <string name="namesFirstMate">Second</string>

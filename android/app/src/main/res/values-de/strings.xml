@@ -1466,6 +1466,7 @@
     <string name="cardThreadNewCount">%1$s neu</string>
     <string name="cardThreadNoAnswer">keine Antwort</string>
     <string name="cardThreadNoComment">Kein Kommentar</string>
+    <string name="cardThreadPutAsideWayOn">Lege die Karte beiseite, um weiterzumachen; sie kommt zurück, sobald die Antwort da ist.</string>
     <string name="cardThreadReplyField">Auf diese Karte antworten</string>
     <string name="cardThreadRevisedBy">Überarbeitet von %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Überarbeitet von %1$s, nachdem die Karte geschlossen wurde</string>
@@ -1477,9 +1478,21 @@
     </plurals>
     <string name="cardThreadSettingsNote">Als Kontext an den Verfasser gesendet. Eine Antwort gibt nie das Bauen frei.</string>
     <string name="cardThreadSettingsSent">Einstellungen um %1$s mit deiner Antwort gesendet</string>
+    <string name="cardThreadWaitAuthor">Gespeichert. %2$s hat noch nicht geantwortet. %1$s</string>
+    <string name="cardThreadWaitBackground">Gespeichert. %2$s wartet auf das Ende seiner Hintergrundarbeit und antwortet dann. %1$s</string>
+    <string name="cardThreadWaitChecks">Gespeichert. %2$s wartet auf das Ende der Überprüfungen und antwortet dann. %1$s</string>
+    <string name="cardThreadWaitFinishing">Gespeichert. %2$s schließt die Aufgabe gerade ab und antwortet dann. %1$s</string>
+    <string name="cardThreadWaitHeadroomNoReset">Gespeichert, noch nicht gesendet: Das Kontingent deines %1$s-Tarifs%3$s ist aufgebraucht. Es geht an %4$s, sobald es zurückgesetzt wird, von selbst. %2$s</string>
+    <string name="cardThreadWaitHeadroomReset">Gespeichert, noch nicht gesendet: Das Kontingent deines %1$s-Tarifs%4$s ist aufgebraucht und %2$s. Es geht dann von selbst an %5$s. %3$s</string>
+    <string name="cardThreadWaitHeld">Gespeichert, noch nicht gesendet: Die Arbeit pausiert, bis das Kontingent ihres Tarifs zurückgesetzt wird. Sie geht dann von selbst an %2$s. %1$s</string>
     <string name="cardThreadWaitModelCredits">Gespeichert, noch nicht gesendet: Das Modell dieser Aufgabe braucht zusätzliche Nutzung in deinem %1$s-Tarif, und die ist aufgebraucht. Es geht von selbst an %2$s, sobald die zusätzliche Nutzung wieder Raum hat oder der Tarif zurückgesetzt wird.</string>
+    <string name="cardThreadWaitRefused">Gespeichert, noch nicht gesendet: %1$s lehnt diese Anmeldung ab%3$s. Es geht an %4$s, sobald du dich bei einem anderen %1$s-Konto%3$s anmeldest oder %1$s aktualisierst. %2$s</string>
+    <string name="cardThreadWaitResetsAt">wird um %1$s zurückgesetzt</string>
+    <string name="cardThreadWaitResetsDay">wird %1$s zurückgesetzt</string>
     <string name="cardThreadWaitReworkAuthor">Beantwortet. %1$s aktualisiert diese Karte noch für die neue Version, und sie kommt zu dir zurück, sobald das erledigt ist.</string>
     <string name="cardThreadWaitReworkChecks">Beantwortet. Die Überprüfungen laufen für die neue Version, und diese Karte kommt zu dir zurück, sobald sie fertig sind.</string>
+    <string name="cardThreadWaitSignedOut">Gespeichert, noch nicht gesendet: %1$s verlangt, dass du dich erneut anmeldest%2$s. Melde dich in den Einstellungen unter Intelligenz an, dann geht es an %3$s.</string>
+    <string name="cardThreadWaitSooner">Um schneller weiterzumachen, bitte deinen ersten Offizier, die Arbeit auf ein anderes Modell zu verschieben.</string>
     <string name="cardThreadWhoCaptain">du</string>
     <string name="cardThreadWhoCrewmate">Crew</string>
     <string name="cardThreadWhoFirstmate">Offizier</string>
@@ -3367,8 +3380,6 @@
         <item quantity="one">%1$s weiteres angebotenes Modell hat keine Stufe</item>
         <item quantity="other">%1$s weitere angebotene Modelle haben keine Stufe</item>
     </plurals>
-    <string name="namesCaptain">Kapitän</string>
-    <string name="namesCrewTogether">Crew</string>
     <string name="namesCrewmate">Crewmitglied</string>
     <string name="namesCrewmateNumbered">%1$s %2$s</string>
     <string name="namesFirstMate">Erster Offizier</string>

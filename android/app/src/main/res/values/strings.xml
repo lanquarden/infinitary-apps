@@ -1466,6 +1466,7 @@
     <string name="cardThreadNewCount">%1$s new</string>
     <string name="cardThreadNoAnswer">no answer</string>
     <string name="cardThreadNoComment">No comment</string>
+    <string name="cardThreadPutAsideWayOn">Put the card aside to go on; it comes back when the answer lands.</string>
     <string name="cardThreadReplyField">Reply to this card</string>
     <string name="cardThreadRevisedBy">Revised by %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Revised by %1$s, after the card closed</string>
@@ -1477,9 +1478,21 @@
     </plurals>
     <string name="cardThreadSettingsNote">Sent to the author as context. A reply never approves building.</string>
     <string name="cardThreadSettingsSent">Settings sent with your reply at %1$s</string>
+    <string name="cardThreadWaitAuthor">Saved. %2$s has not answered yet. %1$s</string>
+    <string name="cardThreadWaitBackground">Saved. %2$s is waiting for its background work to finish, then answers. %1$s</string>
+    <string name="cardThreadWaitChecks">Saved. %2$s is waiting for the checks to finish, then answers. %1$s</string>
+    <string name="cardThreadWaitFinishing">Saved. %2$s is finishing the task, then answers. %1$s</string>
+    <string name="cardThreadWaitHeadroomNoReset">Saved, not sent yet: your %1$s plan\'s allowance%3$s is used up. It goes to %4$s once it resets, on its own. %2$s</string>
+    <string name="cardThreadWaitHeadroomReset">Saved, not sent yet: your %1$s plan\'s allowance%4$s is used up and %2$s. It goes to %5$s then, on its own. %3$s</string>
+    <string name="cardThreadWaitHeld">Saved, not sent yet: the work is paused until its plan\'s allowance resets. It goes to %2$s then, on its own. %1$s</string>
     <string name="cardThreadWaitModelCredits">Saved, not sent yet: this task\'s model needs extra usage on your %1$s plan, and it is used up. It goes to %2$s on its own once extra usage has room again or the plan resets.</string>
+    <string name="cardThreadWaitRefused">Saved, not sent yet: %1$s is refusing this sign-in%3$s. It goes to %4$s once you sign in to another %1$s account%3$s or update %1$s. %2$s</string>
+    <string name="cardThreadWaitResetsAt">resets %1$s</string>
+    <string name="cardThreadWaitResetsDay">resets %1$s</string>
     <string name="cardThreadWaitReworkAuthor">Answered. %1$s is still updating this card for the new version, and it comes back to you when that is done.</string>
     <string name="cardThreadWaitReworkChecks">Answered. Checks are running on the new version, and this card comes back to you when they finish.</string>
+    <string name="cardThreadWaitSignedOut">Saved, not sent yet: %1$s needs you to sign in again%2$s. Sign in from Settings, under Intelligence, and it goes to %3$s.</string>
+    <string name="cardThreadWaitSooner">To go on sooner, ask your first mate to move the work to another model.</string>
     <string name="cardThreadWhoCaptain">you</string>
     <string name="cardThreadWhoCrewmate">crew</string>
     <string name="cardThreadWhoFirstmate">mate</string>
@@ -3367,8 +3380,6 @@
         <item quantity="one">%1$s more offered model sits at no level</item>
         <item quantity="other">%1$s more offered models sit at no level</item>
     </plurals>
-    <string name="namesCaptain">Captain</string>
-    <string name="namesCrewTogether">Crew</string>
     <string name="namesCrewmate">Crewmate</string>
     <string name="namesCrewmateNumbered">%1$s %2$s</string>
     <string name="namesFirstMate">First mate</string>

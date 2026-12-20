@@ -422,7 +422,7 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (sus
             host = who == "host",
             label = names.contributor(
                 actor = rawContributor["actor"].text,
-                taskKey = rawContributor["taskId"].text?.let { taskKeys[it] },
+                taskKey = rawContributor["taskKey"].text ?: rawContributor["taskId"].text?.let { taskKeys[it] },
                 fallback = rawContributor["label"].text,
             ),
             clarification = message["clarification"].flag,

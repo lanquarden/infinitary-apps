@@ -1,5 +1,6 @@
 package com.getinfinitary.kit
 
+import java.text.NumberFormat
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 
@@ -34,13 +35,22 @@ data class PhoneSavedNames(
         firstMate?.let { PhoneMessages.phoneRecordFirstMateVerdictNamed(name = it, verdict = verdict) }
             ?: PhoneMessages.phoneRecordFirstMateVerdict(verdict = verdict)
 
-    /** A stored assignee's label, keeping crew sessions' number (`crewmate 3`). */
+    /**
+     * A stored assignee's label, keeping crew sessions' number (`crewmate 3`).
+     * Only a canonical positive safe integer (`crewmate 7`, never `crewmate 01`)
+     * is numbered, with the phone locale's grouping, matching the Mac's rule.
+     */
     fun assigneeLabel(assignee: String): String {
         if (assignee == "firstmate") return firstMate ?: PhoneMessages.namesFirstMate()
         if (assignee == "crewmate") return crewmateWord
-        val match = Regex("^crewmate (\\d+)$").matchEntire(assignee)
-        if (match != null) {
-            return PhoneMessages.namesCrewmateNumbered(crewmateWord, match.groupValues[1])
+        val prefix = "crewmate "
+        if (assignee.startsWith(prefix)) {
+            val rest = assignee.substring(prefix.length)
+            val number = rest.toLongOrNull()
+            if (number != null && number > 0 && number <= 9_007_199_254_740_991L && number.toString() == rest) {
+                val formatted = NumberFormat.getIntegerInstance(PhoneFormats.locale).format(number)
+                return PhoneMessages.namesCrewmateNumbered(crewmateWord, formatted)
+            }
         }
         return assignee
     }
@@ -48,16 +58,6 @@ data class PhoneSavedNames(
     /** The crew scene's accessibility label, named for the crew together when saved. */
     fun sceneLabel(): String =
         crewTogether?.let { PhoneMessages.phoneSceneLabelNamed(it) } ?: PhoneMessages.phoneSceneLabel()
-
-    /** The orbit's state label, named for the crew together when saved. */
-    fun orbitLabel(working: String, idle: String): String =
-        crewTogether?.let { PhoneMessages.crewOrbitLabelNamed(idle = idle, name = it, working = working) }
-            ?: PhoneMessages.crewOrbitLabel(idle = idle, working = working)
-
-    /** The first mate's state label, named for the first mate when saved. */
-    fun firstmateLabel(state: String): String =
-        firstMate?.let { PhoneMessages.crewFirstmateLabelNamed(name = it, state = state) }
-            ?: PhoneMessages.crewFirstmateLabel(state = state)
 
     /** A contributor line on a shared card's thread: the saved name when set, else the localized words. */
     fun contributor(actor: String?, taskKey: String?, fallback: String?): String? {

@@ -223,8 +223,14 @@ function writesFeedLine(event: FeedEvent): boolean {
   }
 }
 
-export function feedLineFrom(event: FmEvent, names?: DisplayNames): Omit<FeedLine, "at"> | null {
+export function feedLineFrom(
+  event: FmEvent,
+  names?: DisplayNames | (() => DisplayNames),
+): Omit<FeedLine, "at"> | null {
   if (!isFeedEvent(event) || !writesFeedLine(event)) return null;
+  // Resolve saved names only in the branches whose line labels a person, so a
+  // streaming delta or an event with no role label never touches settings.
+  const readNames = () => (typeof names === "function" ? names() : names);
   switch (event.type) {
     case "task_event":
       return {
@@ -243,51 +249,57 @@ export function feedLineFrom(event: FmEvent, names?: DisplayNames): Omit<FeedLin
         text: event.text,
         ...(event.said ? { said: event.said } : {}),
       };
-    case "memory_noted":
+    case "memory_noted": {
+      const current = readNames();
       return line(
         "info",
-        names?.firstMate
-          ? said("feedRememberedNamed", { name: names.firstMate, text: event.text })
+        current?.firstMate
+          ? said("feedRememberedNamed", { name: current.firstMate, text: event.text })
           : said("feedRemembered", { text: event.text }),
       );
-    case "personalized":
+    }
+    case "personalized": {
       if (event.said) return line("info", event.said);
+      const current = readNames();
       // Tier A of talk-to-personalize: the change is the line, no card.
       return line(
         "info",
         event.actor === "captain"
           ? event.panel
-            ? names?.captain
+            ? current?.captain
               ? said("feedCaptainSetInPanelNamed", {
-                  name: names.captain,
+                  name: current.captain,
                   text: event.text,
                   panel: event.panel,
                 })
               : said("feedCaptainSetInPanel", { text: event.text, panel: event.panel })
-            : names?.captain
-              ? said("feedCaptainSetNamed", { name: names.captain, text: event.text })
+            : current?.captain
+              ? said("feedCaptainSetNamed", { name: current.captain, text: event.text })
               : said("feedCaptainSet", { text: event.text })
           : event.actor
-            ? names?.firstMate
-              ? said("feedFirstMateSetNamed", { name: names.firstMate, text: event.text })
+            ? current?.firstMate
+              ? said("feedFirstMateSetNamed", { name: current.firstMate, text: event.text })
               : said("feedFirstMateSet", { text: event.text })
-            : names?.firstMate
-              ? said("feedPersonalizedNamed", { name: names.firstMate, text: event.text })
+            : current?.firstMate
+              ? said("feedPersonalizedNamed", { name: current.firstMate, text: event.text })
               : said("feedPersonalized", { text: event.text }),
       );
+    }
     case "user_turn": {
       const preview = reportSummary(event.text);
-      if (names?.captain)
+      const current = readNames();
+      if (current?.captain)
         return line(
           "you",
           preview
-            ? said("feedCaptainSaidNamed", { name: names.captain, preview })
-            : said("feedCaptainImageNamed", { name: names.captain }),
+            ? said("feedCaptainSaidNamed", { name: current.captain, preview })
+            : said("feedCaptainImageNamed", { name: current.captain }),
         );
       return line("you", preview ? said("feedCaptainSaid", { preview }) : said("feedCaptainImage"));
     }
     case "repo_setup": {
-      const fills = { who: byWho(event.actor, undefined, names), name: event.name };
+      const current = readNames();
+      const fills = { who: byWho(event.actor, undefined, current), name: event.name };
       if (event.project)
         return line(
           "info",
@@ -307,12 +319,13 @@ export function feedLineFrom(event: FmEvent, names?: DisplayNames): Omit<FeedLin
       // (delivery rigor phase 3); a derived rigor is the default and says
       // nothing here.
       if (event.panel && (event.said || event.description))
-        return inPanel(event.panel, event.description ?? "", event.said, event.actor, names);
+        return inPanel(event.panel, event.description ?? "", event.said, event.actor, readNames());
       if (event.said)
         return { kind: "info", text: event.description ?? englishOf(event.said), said: event.said };
       if (event.description) return { kind: "info", text: event.description };
+      const current = readNames();
       const fills = {
-        who: byWho(event.actor, event.panel, names),
+        who: byWho(event.actor, event.panel, current),
         name: event.name,
         delivery: DELIVERY_SAID[event.delivery] ?? event.delivery,
         merging: event.autonomy ? saidPart("feedMergesOnItsOwn") : saidPart("feedAsksFirst"),
@@ -328,13 +341,19 @@ export function feedLineFrom(event: FmEvent, names?: DisplayNames): Omit<FeedLin
       );
     }
     case "repo_runs_on":
-      if (event.panel) return inPanel(event.panel, event.text, event.said, event.actor, names);
+      if (event.panel)
+        return inPanel(event.panel, event.text, event.said, event.actor, readNames());
       return { kind: "info", text: event.text, ...(event.said ? { said: event.said } : {}) };
-    case "repo_unregistered":
+    case "repo_unregistered": {
+      const current = readNames();
       return line(
         "info",
-        said("feedProjectRemoved", { who: byWho(event.actor, undefined, names), name: event.name }),
+        said("feedProjectRemoved", {
+          who: byWho(event.actor, undefined, current),
+          name: event.name,
+        }),
       );
+    }
     case "device_joined":
       if (event.can && !event.again)
         return line("info", deviceJoinedOnlySaid({ ...event, can: event.can }));
@@ -363,10 +382,11 @@ export function feedLineFrom(event: FmEvent, names?: DisplayNames): Omit<FeedLin
       // The raw error stays on the Firstmate's failure card and in Observe;
       // the feed says what it means (the vocabulary's error row).
       const problem = plainProblem(event.error);
+      const current = readNames();
       return line(
         "danger",
-        names?.firstMate
-          ? said("feedFirstMateProblemNamed", { name: names.firstMate, problem })
+        current?.firstMate
+          ? said("feedFirstMateProblemNamed", { name: current.firstMate, problem })
           : said("feedFirstMateProblem", { problem }),
       );
     }
@@ -377,7 +397,6 @@ export function feedLineFrom(event: FmEvent, names?: DisplayNames): Omit<FeedLin
     }
   }
 }
-
 /**
  * The run of lines an event's line belongs to, when it declares one
  * (`feedRunSchema`): the captain's settled run on one setting

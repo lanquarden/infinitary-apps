@@ -249,4 +249,16 @@ struct PhoneRecordRulesTests {
         #expect(PhoneRecord.browserLineRead(taken) != PhoneRecord.browserLineRead(answering))
         #expect(PhoneRecord.browserLineRead(taken) == PhoneRecord.browserLineRead(try task(["updatedAt": updated + 60_000])))
     }
+    /// Saved names replace display labels only: the Crewmate tab's word and accessible label follow the
+    /// saved singular name while its id stays `crewmate`, and only a canonical positive safe integer is numbered.
+    @Test func aSavedCrewmateNamesTheTabAndOnlyCanonicalNumbersAreNumbered() {
+        let names = PhoneSavedNames(crewmate: "Manolito")
+        #expect(PhoneRecord.Tab.crewmate.label(names: names) == "Manolito")
+        #expect(PhoneRecord.Tab.crewmate.id == "crewmate")
+        #expect(names.assigneeLabel("crewmate 21") == PhoneMessages.namesCrewmateNumbered(name: "Manolito", number: "21"))
+        for kept in ["crewmate 01", "crewmate 0", "crewmate -3", "crewmate 7.5", "crewmate 9007199254740992", "lead 21"] {
+            #expect(names.assigneeLabel(kept) == kept)
+        }
+    }
+
 }

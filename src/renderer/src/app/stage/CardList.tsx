@@ -1,6 +1,6 @@
 import { CARD_LEAVE, wordedNoteDone } from "@shared/cardLeave";
 import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
-import { crewmateLabel, firstMateLabel } from "@shared/displayNames";
+import { crewmateLabel, type DisplayNames, firstMateLabel } from "@shared/displayNames";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { type KeyboardEvent, useId, useLayoutEffect, useRef, useState } from "react";
@@ -15,7 +15,7 @@ import { StatusDot } from "../../design/core/StatusDot";
 import { TaskPriorityMark } from "../../design/core/TaskPriorityMark";
 import { TaskKeyText } from "../../design/panel/TaskKey";
 import type { CommandKeys } from "../keyHints";
-import { savedNamesNow } from "../savedNames";
+import { useSavedNames } from "../savedNames";
 import { isHeldEntry, pagedIndex, type StackEntry } from "../stack";
 import "./cardList.css";
 
@@ -72,7 +72,7 @@ function arrived(at: number, now = Date.now()): string {
 }
 
 /** A held view's row: its own heading as the title, and the task it shows, if any. */
-function heldHeading(entry: StackEntry): Omit<RowFacts, "chip" | "projects"> {
+function heldHeading(entry: StackEntry, names: DisplayNames): Omit<RowFacts, "chip" | "projects"> {
   const task = (id: string | undefined) => (id ? taskKeyIndex.byId(id) : undefined);
   const of = (heading: string, id: string | undefined) => ({
     key: task(id)?.key ?? "",
@@ -82,7 +82,7 @@ function heldHeading(entry: StackEntry): Omit<RowFacts, "chip" | "projects"> {
   });
   if (entry.recordTaskId) return of(m.uiCardTaskRecord(), entry.recordTaskId);
   if (entry.browserTaskId) return of(m.cardBrowserWord(), entry.browserTaskId);
-  if (entry.crewmateTaskId) return of(crewmateLabel(savedNamesNow()), entry.crewmateTaskId);
+  if (entry.crewmateTaskId) return of(crewmateLabel(names), entry.crewmateTaskId);
   if (entry.panelCard) return of(entry.panelCard.title, undefined);
   return of(entry.title || m.cardPastMeta(), undefined);
 }
@@ -356,12 +356,12 @@ type RowFacts = {
  * What a card's row says: its kind, its task's key or the first mate after
  * the projects it is about, its title and its task's.
  */
-function useCardRow(card: Card): RowFacts {
+function useCardRow(card: Card, names: DisplayNames): RowFacts {
   const task = useCardTask(card);
   const firstmate = firstmateOwnCard(card);
   return {
     chip: cardKindChip(card.ended ? "ended" : cardPresentation(card)),
-    key: firstmate ? firstMateLabel(savedNamesNow()) : (task?.key ?? ""),
+    key: firstmate ? firstMateLabel(names) : (task?.key ?? ""),
     ...(firstmate && card.projects
       ? { projects: card.projects.map((project) => project.key) }
       : {}),
@@ -555,9 +555,10 @@ function ListRow({
   onPutAside: () => void;
   onDone: (card: Card) => void;
 }) {
+  const names = useSavedNames();
   const held = isHeldEntry(entry);
-  const card = useCardRow(entry);
-  const heading = held ? heldHeading(entry) : null;
+  const card = useCardRow(entry, names);
+  const heading = held ? heldHeading(entry, names) : null;
   const done = held ? undefined : doneOf(entry);
   const facts = heading ?? card;
   const newCard = fresh && !held;
@@ -713,7 +714,8 @@ function AsideRow({
   working: boolean;
   onPress: () => void;
 }) {
-  const row = useCardRow(card);
+  const names = useSavedNames();
+  const row = useCardRow(card, names);
   const workingId = useId();
   return (
     <button

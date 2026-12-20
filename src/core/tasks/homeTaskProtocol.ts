@@ -72,7 +72,7 @@ export function startHomeTaskProtocol({
   cardStore: CardStore;
   crewRecords: ReturnType<typeof startHomeCrewRecords>;
   ledger: DecisionStore;
-  settings: Pick<SettingsStore, "getRoutingSettings" | "getSavedNames">;
+  settings: Pick<SettingsStore, "getRoutingSettings">;
   /** The window's search of earlier work, in the record process when the host has one. */
   searchClosed: RecordReader | undefined;
   modelLabel: (model: string) => string | undefined;
@@ -109,7 +109,6 @@ export function startHomeTaskProtocol({
   tasks.keepTimeAtClose((record) => timeOf(record));
   const taskProtocol = new TaskProtocol({
     tasks,
-    names: () => settings.getSavedNames(),
     timeline: { history: (id, evidence) => timeline.history(id, evidence) },
     validationEvidence: (taskId, evidence) =>
       readKeptValidationEvidence(evidence, crewmateCardPicturesDir(paths, taskId), taskId),

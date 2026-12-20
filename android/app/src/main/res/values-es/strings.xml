@@ -1538,6 +1538,7 @@
     <string name="cardThreadNewCount">nuevos: %1$s</string>
     <string name="cardThreadNoAnswer">sin respuesta</string>
     <string name="cardThreadNoComment">Sin comentarios</string>
+    <string name="cardThreadPutAsideWayOn">Deja la tarjeta a un lado para seguir; vuelve cuando llegue la respuesta.</string>
     <string name="cardThreadReplyField">Responder a esta tarjeta</string>
     <string name="cardThreadRevisedBy">Revisada por %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Revisada por %1$s después de cerrarse la tarjeta</string>
@@ -1550,9 +1551,21 @@
     </plurals>
     <string name="cardThreadSettingsNote">Se enviaron al autor como contexto. Una respuesta nunca aprueba construir.</string>
     <string name="cardThreadSettingsSent">Ajustes enviados con tu respuesta a las %1$s</string>
+    <string name="cardThreadWaitAuthor">Guardado. %2$s todavía no ha respondido. %1$s</string>
+    <string name="cardThreadWaitBackground">Guardado. %2$s está esperando a que termine su trabajo en segundo plano y luego responde. %1$s</string>
+    <string name="cardThreadWaitChecks">Guardado. %2$s está esperando a que terminen las comprobaciones y luego responde. %1$s</string>
+    <string name="cardThreadWaitFinishing">Guardado. %2$s está terminando la tarea y luego responde. %1$s</string>
+    <string name="cardThreadWaitHeadroomNoReset">Guardado, aún sin enviar: la asignación de tu plan de %1$s%3$s está agotada. Le llegará a %4$s en cuanto se restablezca, por sí solo. %2$s</string>
+    <string name="cardThreadWaitHeadroomReset">Guardado, aún sin enviar: la asignación de tu plan de %1$s%4$s está agotada y %2$s. Le llegará a %5$s entonces, por sí solo. %3$s</string>
+    <string name="cardThreadWaitHeld">Guardado, aún sin enviar: el trabajo está en pausa hasta que se restablezca la asignación de su plan. Le llegará a %2$s entonces, por sí solo. %1$s</string>
     <string name="cardThreadWaitModelCredits">Guardado, aún sin enviar: el modelo de esta tarea necesita uso adicional en tu plan de %1$s, y está agotado. Le llega a %2$s por sí solo en cuanto el uso adicional vuelva a tener margen o el plan se restablezca.</string>
+    <string name="cardThreadWaitRefused">Guardado, aún sin enviar: %1$s está rechazando este inicio de sesión%3$s. Le llegará a %4$s en cuanto inicies sesión en otra cuenta de %1$s%3$s o actualices %1$s. %2$s</string>
+    <string name="cardThreadWaitResetsAt">se restablece a las %1$s</string>
+    <string name="cardThreadWaitResetsDay">se restablece el %1$s</string>
     <string name="cardThreadWaitReworkAuthor">Respondido. %1$s todavía está actualizando esta tarjeta para la nueva versión, y vuelve a ti cuando termine.</string>
     <string name="cardThreadWaitReworkChecks">Respondido. Las comprobaciones se están ejecutando en la nueva versión, y esta tarjeta vuelve a ti cuando terminen.</string>
+    <string name="cardThreadWaitSignedOut">Guardado, aún sin enviar: %1$s necesita que vuelvas a iniciar sesión%2$s. Inicia sesión en Configuración, en Inteligencia, y le llegará a %3$s.</string>
+    <string name="cardThreadWaitSooner">Para seguir antes, pide a tu primer oficial que cambie el trabajo a otro modelo.</string>
     <string name="cardThreadWhoCaptain">tú</string>
     <string name="cardThreadWhoCrewmate">tripulante</string>
     <string name="cardThreadWhoFirstmate">oficial</string>
@@ -3481,8 +3494,6 @@
         <item quantity="many">%1$s de modelos ofrecidos más no tienen nivel</item>
         <item quantity="other">%1$s modelos ofrecidos más no tienen nivel</item>
     </plurals>
-    <string name="namesCaptain">Capitán</string>
-    <string name="namesCrewTogether">Tripulación</string>
     <string name="namesCrewmate">Tripulante</string>
     <string name="namesCrewmateNumbered">%1$s %2$s</string>
     <string name="namesFirstMate">Primer oficial</string>

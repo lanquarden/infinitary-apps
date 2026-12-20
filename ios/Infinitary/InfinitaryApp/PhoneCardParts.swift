@@ -504,7 +504,7 @@ private struct PhoneThreadMessage: View {
                 host: who == "host",
                 label: names.contributor(
                     actor: rawContributor["actor"].text,
-                    taskKey: rawContributor["taskId"].text.flatMap { taskKeys[$0] },
+                    taskKey: rawContributor["taskKey"].text ?? rawContributor["taskId"].text.flatMap { taskKeys[$0] },
                     fallback: rawContributor["label"].text
                 ),
                 clarification: message["clarification"].flag
