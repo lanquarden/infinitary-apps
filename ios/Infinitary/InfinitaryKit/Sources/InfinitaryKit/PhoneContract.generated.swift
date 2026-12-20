@@ -47,6 +47,7 @@ public enum PhoneContract {
     public static let crewGrouping = "crew-grouping"
     public static let crewGroupingNone = "crew-grouping-none"
     public static let savedNames = "saved-names"
+    public static let contributorTaskKey = "contributor-task-key"
     public static let automationSeveralTimes = "automation-several-times"
     public static let automationPreviewRule = "automation-preview-rule"
     public static let projectFileRules = "project-file-rules"

@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { storedCrewmateContributorLabel } from "../../src/core/orchestrator/cardThreads";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
@@ -17,6 +17,7 @@ import {
   crewFirstmateLabel,
   crewOrbitLabel,
   filingVerdictLabel,
+  numberedCrewmateLabel,
 } from "../../src/shared/displayNames";
 import { inLanguage } from "../../src/shared/i18n/current";
 import { formatNumber } from "../../src/shared/i18n/format";
@@ -26,7 +27,7 @@ import { waitForFirstmateIdle } from "./crew";
 import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { leaveSettings } from "./handoverCards";
 import { type LaunchedApp, launchApp } from "./launch";
-import { intersects, resizeWindow, within } from "./layout";
+import { intersects, type Rect, resizeWindow, within } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import {
@@ -62,6 +63,40 @@ const spanish = <T>(read: () => T): T => inLanguage("es", read);
 
 async function setSavedNames(page: Page, names: Record<string, string | null>): Promise<void> {
   await page.evaluate((next) => window.infinitary.settings.setSavedNames(next), names);
+}
+
+/** A box in its own document's coordinates, so a record frame's boxes compare alike. */
+async function elementBox(locator: Locator): Promise<Rect> {
+  return locator.evaluate((element) => {
+    const { x, y, width, height } = element.getBoundingClientRect();
+    return { x, y, width, height };
+  });
+}
+
+/** The box of one text run in a rendered element, found by its words. */
+async function textRunBox(locator: Locator, text: string): Promise<Rect> {
+  return locator.evaluate((element, searched) => {
+    const content = element.textContent ?? "";
+    const at = content.indexOf(searched);
+    if (at < 0) throw new Error(`"${searched}" is not in "${content}"`);
+    let remaining = at;
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const length = node.textContent?.length ?? 0;
+      if (remaining > length) {
+        remaining -= length;
+        continue;
+      }
+      if (remaining + searched.length > length)
+        throw new Error(`"${searched}" crosses a text node in "${content}"`);
+      const range = document.createRange();
+      range.setStart(node, remaining);
+      range.setEnd(node, remaining + searched.length);
+      const { x, y, width, height } = range.getBoundingClientRect();
+      return { x, y, width, height };
+    }
+    throw new Error(`"${searched}" has no text node`);
+  }, text);
 }
 
 // docs/saved-names.md: saved names appear in labels and Spanish templates
@@ -519,6 +554,207 @@ test("saved names label card threads, closed contributors and search aliases wit
     ).toHaveText(longName);
   } finally {
     await launched.close();
+  }
+});
+
+// The approved screen-words plan asks for right-to-left layouts: a mixed-direction
+// saved name, its crew number and a closed task's contributor key draw in
+// reading order inside their rows.
+test("saved names keep right-to-left order and containment in an Arabic record and thread", async () => {
+  test.setTimeout(180_000);
+  const userDataDir = scratchDir("infinitary-saved-rtl-");
+  const worktreeDir = scratchDir("infinitary-saved-rtl-worktree-");
+  const names = namesIn({
+    captain: "Ana ليلى",
+    firstMate: "برونو Bruno",
+    crewmate: "ليلى Manolo",
+  });
+  const db = openDatabase(userDataDir);
+  const settings = new SettingsStore(db);
+  settings.setSavedNames(names);
+  const tasks = new TaskService({ db, strict: true, names: () => settings.getSavedNames() });
+  const task = seedTask(tasks, {
+    id: "saved-rtl-task",
+    title: "Review the right-to-left record",
+    status: "queued",
+  });
+  tasks.starts.dispatch(task.id, {
+    workspace: { repoDir: "", worktreeDir, branch: "saved-rtl" },
+    accountId: null,
+    assignee: "crewmate 21",
+  });
+  tasks.turns.setActivity(task.id, "idle");
+  const key = tasks.get(task.id)?.key ?? task.key;
+  const closed = seedTask(tasks, {
+    id: "saved-rtl-closed",
+    title: "Closed right-to-left contributor",
+    status: "failed",
+  });
+  const closedKey = closed.key;
+  db.close();
+
+  const launched = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    const { page } = launched;
+    await page.evaluate(async () => {
+      const appearance = await window.infinitary.settings.getAppearance();
+      await window.infinitary.settings.setAppearance({ ...appearance, language: "ar" });
+    });
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+
+    // The record facts read the mixed saved name before its crew number.
+    const arabic = <T>(read: () => T): T => inLanguage("ar", read);
+    const expectedFact = arabic(() => numberedCrewmateLabel(names, 21));
+    const numberText = formatNumber(21);
+    const nowPanel = page.locator('[data-side-panel="now"]');
+    if ((await nowPanel.getAttribute("data-side-panel-collapsed")) !== null) {
+      await nowPanel.locator("[data-side-panel-chevron]").click();
+      await expect(nowPanel).not.toHaveAttribute("data-side-panel-collapsed", "");
+    }
+    await openRecord(page, key, task.id);
+    await expect(recordTab(page, "crewmate")).toContainText(names.crewmate);
+    await openRecordMore(page);
+    const fact = recordFrame(page).locator('[data-record-fact="crewmate"]');
+    const recordBody = recordFrame(page).locator("[data-record-content]");
+    await expect(fact).toHaveText(expectedFact);
+    await expect(fact).toHaveCSS("direction", "rtl");
+    const factBox = await elementBox(fact);
+    const bodyBox = await elementBox(recordBody);
+    expect(within(factBox, bodyBox)).toEqual([]);
+    expect(await fact.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(
+      true,
+    );
+    const factText = (await fact.textContent()) ?? "";
+    expect(factText.indexOf(names.crewmate)).toBeGreaterThanOrEqual(0);
+    expect(factText.indexOf(names.crewmate)).toBeLessThan(factText.indexOf(numberText));
+    const factNameBox = await textRunBox(fact, names.crewmate);
+    const factNumberBox = await textRunBox(fact, numberText);
+    const factArabicBox = await textRunBox(fact, "ليلى");
+    const factLatinBox = await textRunBox(fact, "Manolo");
+    for (const box of [factNameBox, factNumberBox, factArabicBox, factLatinBox]) {
+      expect(within(box, factBox)).toEqual([]);
+    }
+    // The mixed saved name's Arabic and Latin runs order right to left, with
+    // the number in its own gap between them and nothing overlapping.
+    expect(intersects(factLatinBox, factNumberBox)).toBe(false);
+    expect(intersects(factNumberBox, factArabicBox)).toBe(false);
+    expect(intersects(factArabicBox, factLatinBox)).toBe(false);
+    const center = (box: Rect) => box.x + box.width / 2;
+    expect(center(factLatinBox)).toBeLessThan(center(factNumberBox));
+    expect(center(factNumberBox)).toBeLessThan(center(factArabicBox));
+    if (evidence) await page.screenshot({ path: join(evidence, "record-ar-named.png") });
+  } finally {
+    await launched.close();
+  }
+
+  const cardsDb = openDatabase(userDataDir);
+  const cards = new CardStore(cardsDb);
+  cards.upsert({
+    id: "saved-rtl-card",
+    taskId: task.id,
+    title: "Show the chart on the thread",
+    author: "crewmate",
+    meta: "crewmate 21",
+    body: "<p>The chart is ready to read.</p>",
+    actions: [{ id: "ok", label: "Looks right", default: true }],
+    status: "ready",
+    priority: 50,
+    createdAt: Date.now(),
+  });
+  const threadAt = Date.now();
+  cards.appendMessage({
+    cardId: "saved-rtl-card",
+    who: "crewmate",
+    text: "The chart is ready.",
+    at: threadAt,
+  });
+  cards.appendMessage({
+    cardId: "saved-rtl-card",
+    who: "captain",
+    text: "Where is the chart?",
+    at: threadAt + 1,
+  });
+  cards.appendMessage({
+    cardId: "saved-rtl-card",
+    who: "crewmate",
+    text: "The closed task left a note.",
+    at: threadAt + 2,
+    contributor: {
+      actor: "crewmate",
+      taskId: closed.id,
+      taskKey: closedKey,
+      label: storedCrewmateContributorLabel(closedKey),
+    },
+  });
+  cardsDb.close();
+
+  // The thread contributor keeps the mixed saved name, then its contributor
+  // key, inside the message row; the captain's mixed saved name stays in
+  // its author cell.
+  const threadApp = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    const { page } = threadApp;
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await showCard(page, "Show the chart on the thread");
+    const cue = shownEntry(page).locator("[data-thread-cue]");
+    if ((await cue.count()) > 0) await cue.click();
+    const thread = shownEntry(page).locator("[data-thread-messages]");
+    await expect(thread.locator('[data-thread-message="captain"] [data-thread-who]')).toHaveText(
+      names.captain,
+    );
+    const expectedContributor = inLanguage("ar", () =>
+      contributorWords({
+        host: false,
+        label: contributorLabel(names, { actor: "crewmate", taskId: closed.id }, closedKey),
+      }),
+    );
+    const contributor = thread.locator("[data-thread-contributor]");
+    await expect(contributor).toHaveText(expectedContributor);
+    await expect(contributor).toHaveCSS("direction", "rtl");
+    const row = contributor.locator('xpath=ancestor::*[@data-thread-message="crewmate"][1]');
+    const threadBox = await elementBox(thread);
+    const rowBox = await elementBox(row);
+    const contributorBox = await elementBox(contributor);
+    if (!threadBox || !rowBox || !contributorBox) throw new Error("The contributor is not drawn");
+    expect(within(rowBox, threadBox)).toEqual([]);
+    expect(within(contributorBox, rowBox)).toEqual([]);
+    const contributorText = (await contributor.textContent()) ?? "";
+    expect(contributorText.indexOf(names.crewmate)).toBeGreaterThanOrEqual(0);
+    expect(contributorText.indexOf(names.crewmate)).toBeLessThan(
+      contributorText.indexOf(closedKey),
+    );
+    const contributorNameBox = await textRunBox(contributor, names.crewmate);
+    const contributorArabicBox = await textRunBox(contributor, "ليلى");
+    const contributorLatinBox = await textRunBox(contributor, "Manolo");
+    const contributorKeyBox = await textRunBox(contributor, closedKey);
+    for (const box of [
+      contributorNameBox,
+      contributorArabicBox,
+      contributorLatinBox,
+      contributorKeyBox,
+    ]) {
+      expect(within(box, contributorBox)).toEqual([]);
+    }
+    for (const [first, second] of [
+      [contributorKeyBox, contributorLatinBox],
+      [contributorLatinBox, contributorArabicBox],
+      [contributorKeyBox, contributorArabicBox],
+    ] as const) {
+      expect(intersects(first, second)).toBe(false);
+      expect(first.x + first.width / 2).toBeLessThan(second.x + second.width / 2);
+    }
+    const captainWho = thread.locator('[data-thread-message="captain"] [data-thread-who]');
+    const captainRow = captainWho.locator('xpath=ancestor::*[@data-thread-message="captain"][1]');
+    const captainBox = await elementBox(captainRow);
+    const whoBox = await elementBox(captainWho);
+    if (!captainBox || !whoBox) throw new Error("The captain's name is not drawn");
+    expect(within(captainBox, threadBox)).toEqual([]);
+    expect(within(whoBox, captainBox)).toEqual([]);
+    if (evidence) await page.screenshot({ path: join(evidence, "thread-ar-named.png") });
+  } finally {
+    await threadApp.close();
   }
 });
 

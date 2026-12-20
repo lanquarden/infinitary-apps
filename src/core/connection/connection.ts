@@ -76,13 +76,13 @@ import {
   CARD_FILE_KIND,
   CARD_LIVE_READS,
   CARD_NOTE_PLACES,
+  CONTRIBUTOR_TASK_KEY,
   cardPushFor,
   FIRSTMATE_CARD_EFFORT,
   FSEVENTSD_AUTO_RESTART,
   FSEVENTSD_RESOURCE_READING,
   MERGE_CARD_FILES,
   PLAN_STEPS_IN_BODY,
-  SAVED_NAMES,
   SENT_FILES,
   SENT_PICTURES,
 } from "./cardCompatibility";
@@ -830,7 +830,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         modelEffort:
           isPhoneSystem(hello.system) || listsChange(hello.changes, FIRSTMATE_CARD_EFFORT),
         askedReplied: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_ASKED_REPLIED),
-        savedNames: listsChange(hello.changes, SAVED_NAMES),
+        contributorTaskKey: listsChange(hello.changes, CONTRIBUTOR_TASK_KEY),
       };
       client.sharedCards =
         isPhoneSystem(hello.system) || readsSharedCards(hello.protocolVersion, hello.changes);
@@ -1043,7 +1043,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           sent: false,
           planSteps: false,
           askedReplied: false,
-          savedNames: false,
+          contributorTaskKey: false,
         },
         sharedCards: false,
         actionReads: {

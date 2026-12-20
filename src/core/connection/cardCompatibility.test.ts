@@ -945,11 +945,11 @@ describe("what a card file's bytes said it is", () => {
   });
 });
 
-// docs/saved-names.md: a shared contributor's typed task key lets closed work
-// keep the saved crewmate word; an older strict contributor schema refuses
-// the field, so views without `saved-names` get answers, pushes and replay
-// without it.
-describe("saved names contributor compatibility", () => {
+// contributor-task-key.md: a shared contributor's typed task key lets closed
+// work keep the saved crewmate word; an older strict contributor schema
+// refuses the field, so views without `contributor-task-key` get answers,
+// pushes and replay without it.
+describe("contributor task key compatibility", () => {
   const contributor = {
     actor: "crewmate" as const,
     taskId: "t-closed",
@@ -989,7 +989,7 @@ describe("saved names contributor compatibility", () => {
     fseventsdAutomatic: true,
     askedReplied: true,
     modelEffort: true,
-    savedNames: false,
+    contributorTaskKey: false,
   };
   const lineReads = {
     sharing: true,
@@ -999,17 +999,17 @@ describe("saved names contributor compatibility", () => {
     places: true,
     sent: true,
     sentFiles: true,
-    savedNames: false,
+    contributorTaskKey: false,
   };
 
-  it("leaves the contributor task key out for an older reader and keeps it for one that lists saved-names", () => {
+  it("leaves the contributor task key out for an older reader and keeps it for one that lists contributor-task-key", () => {
     expect(() => strictContributor.parse(value.messages[0]?.contributor)).toThrow();
     const older = threadLinesFor(value, lineReads) as typeof value;
     expect(strictContributor.parse(older.messages[0]?.contributor)).toEqual(
       older.messages[0]?.contributor,
     );
     expect(older.messages[0]?.contributor).not.toHaveProperty("taskKey");
-    expect(threadLinesFor(value, { ...lineReads, savedNames: true })).toEqual(value);
+    expect(threadLinesFor(value, { ...lineReads, contributorTaskKey: true })).toEqual(value);
   });
 
   it("does the same to a thread answer, a pushed thread and a replayed push", () => {
@@ -1020,7 +1020,7 @@ describe("saved names contributor compatibility", () => {
       label: "the crewmate on APP-37",
     });
     expect(
-      threadAnswerFor("inf:cards:thread", value, { ...reads, savedNames: true }, true),
+      threadAnswerFor("inf:cards:thread", value, { ...reads, contributorTaskKey: true }, true),
     ).toEqual(value);
     const entry = {
       seq: 1,
@@ -1038,7 +1038,7 @@ describe("saved names contributor compatibility", () => {
       pushed.messages[0]?.contributor,
     );
     expect(
-      JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, savedNames: true })).payload,
+      JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, contributorTaskKey: true })).payload,
     ).toEqual(value);
   });
 });

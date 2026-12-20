@@ -53,6 +53,7 @@ object PhoneContract {
     const val crewGrouping = "crew-grouping"
     const val crewGroupingNone = "crew-grouping-none"
     const val savedNames = "saved-names"
+    const val contributorTaskKey = "contributor-task-key"
     const val automationSeveralTimes = "automation-several-times"
     const val automationPreviewRule = "automation-preview-rule"
     const val projectFileRules = "project-file-rules"

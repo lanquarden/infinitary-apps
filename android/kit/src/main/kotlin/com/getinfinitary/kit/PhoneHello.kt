@@ -24,6 +24,8 @@ internal object PhoneHello {
         PhoneContract.crewGrouping,
         PhoneContract.crewGroupingNone,
         PhoneContract.savedNames,
+        // The task's typed key on a shared card contributor, so closed work keeps the saved crewmate word.
+        PhoneContract.contributorTaskKey,
         // A phone that lists it is asked to dial a move's addresses before the move.
         PhoneContract.homeMoveReachPhone,
         // Which stop a waiting automation rule has, so Settings names Use on for one it keeps out, and each

@@ -168,11 +168,12 @@ describe("saved names across connected devices and homes", () => {
   });
 });
 
-// docs/saved-names.md: only a view that lists saved-names gets a shared
-// contributor's typed task key, which an older strict contributor schema
-// refuses; an older view gets the answer and push without it.
-describe("saved names contributor capability", () => {
-  it("keeps the contributor task key for a view that lists saved-names and strips it otherwise", async () => {
+// contributor-task-key.md: only a view that lists contributor-task-key gets a
+// shared contributor's typed task key, which an older strict contributor
+// schema refuses; a prior view that lists saved-names alone gets answers and
+// pushes without it.
+describe("contributor task key capability", () => {
+  it("keeps the contributor task key for a view that lists contributor-task-key and strips it for one that lists saved-names alone", async () => {
     const thread = cardThreadSchema.parse({
       cardId: "card-saved-names",
       messages: [
@@ -200,7 +201,7 @@ describe("saved names contributor capability", () => {
     const grant = await at.join();
     const older = await connectClient(grant, { system: { system: "macos" } });
     const named = await connectClient(grant, {
-      changes: ["saved-names"],
+      changes: ["contributor-task-key"],
       system: { system: "macos" },
     });
     const olderAnswer = (await older.invoke("inf:cards:thread", [thread.cardId])) as typeof thread;

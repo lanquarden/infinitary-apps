@@ -1,5 +1,6 @@
 import { mkdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { CardMutation } from "@shared/cards";
 import { HERE } from "@shared/deviceNames";
 import type { InvokeRequest, WorkInvokeChannel } from "@shared/ipc";
 import { withAppToolWords } from "../axi/appToolWords";
@@ -23,6 +24,17 @@ import type { PlacedSession } from "./placedSession";
  * What a card shows or a report hands on arrives as files, kept under the
  * task's own folders here.
  */
+
+/**
+ * A work card's receipt in the shape every work computer reads: the writer's
+ * typed task key is a display detail for views, and an older helper's strict
+ * contributor schema rejects it after the write.
+ */
+function receiptMutation(mutation: CardMutation): CardMutation {
+  if (mutation.contributor.taskKey === undefined) return mutation;
+  const { taskKey: _taskKey, ...contributor } = mutation.contributor;
+  return { ...mutation, contributor };
+}
 
 /** A conversation not open on this Mac, or a computer not caught up: asked again, never kept. */
 export class NotHeldHere extends Error {}
@@ -125,7 +137,8 @@ async function answerInWords(
             const why = cardMutationText(shown);
             return { refused: { message: why, reason: "other", why } };
           }
-          return { shown: true, cardId: shown.cardId, mutation: shown };
+          const receipt = receiptMutation(shown);
+          return { shown: true, cardId: receipt.cardId, mutation: receipt };
         }
         return { shown: true, ...(shown ? { cardId: shown } : {}) };
       } catch (caught) {

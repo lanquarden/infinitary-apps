@@ -1,3 +1,4 @@
+import { type CardMutation, cardContributorSchema } from "@shared/cards";
 import { expect, it } from "vitest";
 import { type AppToolWordsMode, appTool } from "../axi/appToolWords";
 import { CardRefusedError } from "../session/tools";
@@ -37,5 +38,44 @@ it("words a card refusal for a crewmate there in its task's words", async () => 
   });
   expect(await refusalIn("commands")).toMatchObject({
     refused: { message: "Call infinitary-card-axi emit again with the same id." },
+  });
+});
+
+it("keeps a work card receipt's contributor to the fields an older strict reader holds", async () => {
+  const reach = {
+    host: () => ({ appToolWordsOf: () => "tools" }),
+    takesSharedCards: () => true,
+  } as unknown as CallbackReach;
+  const write: CardMutation = {
+    effect: "revised",
+    cardId: "card-other-task",
+    contributor: {
+      actor: "crewmate",
+      taskId: "t-other",
+      taskKey: "APP-37",
+      label: "the crewmate on APP-37",
+    },
+    display: "available",
+  };
+  const session = {
+    callbacks: { onCard: async () => write },
+  } as unknown as PlacedSession;
+  const placed: CallingTask = {
+    task: "t1",
+    deviceId: "studio",
+    ledger: { begin: () => {} } as unknown as CallingTask["ledger"],
+    live: async () => session,
+  };
+  const answer = (await answerCall(reach, placed, "inf:work:card", {
+    card: { title: "Footer" },
+  })) as { mutation: CardMutation };
+  const strict = cardContributorSchema.omit({ taskKey: true }).strict();
+  expect(() => strict.parse(write.contributor)).toThrow();
+  expect(answer.mutation.cardId).toBe("card-other-task");
+  expect(answer.mutation.contributor).not.toHaveProperty("taskKey");
+  expect(strict.parse(answer.mutation.contributor)).toEqual({
+    actor: "crewmate",
+    taskId: "t-other",
+    label: "the crewmate on APP-37",
   });
 });
