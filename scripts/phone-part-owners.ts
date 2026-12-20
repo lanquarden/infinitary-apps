@@ -138,6 +138,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardDeckOrder.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneMessages.generated.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneRecordRules.swift",
+    // The home's optional saved names every phone part's short labels and greetings read.
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSavedNames.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneUpdate.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneWords.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession.swift",

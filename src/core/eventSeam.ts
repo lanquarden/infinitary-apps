@@ -36,6 +36,14 @@ export type EventSeam = {
   listen: (hear: (event: FmEvent) => void) => () => void;
 };
 
+/** The event seam with new feed lines reading the names saved in `settings` at authoring time. */
+export function eventSeamFor(
+  settings: { getSavedNames: () => DisplayNames },
+  options: Omit<Parameters<typeof createEventSeam>[0], "names">,
+): EventSeam {
+  return createEventSeam({ ...options, names: () => settings.getSavedNames() });
+}
+
 export function createEventSeam(options: {
   tasks: Pick<TaskService, "get" | "note">;
   activity: Pick<ActivityStore, "record" | "rewrite" | "withdraw">;

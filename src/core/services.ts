@@ -33,7 +33,7 @@ import { CaptainPlaces } from "./devices/captainPlaces";
 import { ownComputerName } from "./devices/computerName";
 import { startHomeDevices } from "./devices/homeDevices";
 import { homeSourceOf, starterBuild } from "./devices/sourceArchive";
-import { createEventSeam } from "./eventSeam";
+import { eventSeamFor } from "./eventSeam";
 import type { CoreEventSink } from "./events";
 import { startHomeFeedback } from "./feedback/feedbackHost";
 import { homeCardFileReads } from "./files/cardFileReads";
@@ -468,14 +468,7 @@ export async function createServices(
   let crewCountsPass: () => void = () => {};
   let awakeBackgroundMoved: () => void = () => {};
   // Every event broadcast passes one seam (eventSeam.ts).
-  const eventSeam = createEventSeam({
-    tasks,
-    activity,
-    sharing,
-    crewLive,
-    names: () => settings.getSavedNames(),
-    emit,
-  });
+  const eventSeam = eventSeamFor(settings, { tasks, activity, sharing, crewLive, emit });
   const broadcastEvent = eventSeam.broadcastEvent;
   const modelLabel = (model: string) => slots.nameOf(parseOfferingKey(model));
   // The record's Activity, timeline and transcripts read what each crewmate did from its kept sessions.

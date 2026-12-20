@@ -93,9 +93,8 @@ export function threadWaitWords(
       : crewmate?.startsWith("crewmate")
         ? names?.crewmate
         : undefined;
-  const who = named
-    ? (crewmateDisplayLabel(names, crewmate) ?? crewmate ?? "the crewmate")
-    : (crewmate ?? "the crewmate");
+  const fallback = crewmate ?? "the crewmate";
+  const who = named ? (crewmateDisplayLabel(names, crewmate) ?? fallback) : fallback;
   const Who = who.charAt(0).toUpperCase() + who.slice(1);
   switch (wait.on) {
     case "checks":

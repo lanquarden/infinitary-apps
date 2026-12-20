@@ -32076,6 +32076,108 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Why, in its words: “${why}”`;
   }
+  function cardContributorCrewmateNamedOn(input2) {
+    const key = input2.key;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} على ${key}`;
+      case "de":
+        return `${name} bei ${key}`;
+      case "es":
+        return `${name} en ${key}`;
+      case "fr":
+        return `${name} sur ${key}`;
+      case "ja":
+        return `${key} の${name}`;
+      case "ko":
+        return `${key}의 ${name}`;
+      case "pl":
+        return `${name} przy ${key}`;
+      case "pt-BR":
+        return `${name} em ${key}`;
+      case "ru":
+        return `${name} в ${key}`;
+      case "vi":
+        return `${name} ở ${key}`;
+      case "zh-Hans":
+        return `${key} 的${name}`;
+      case "zh-Hant":
+        return `${key} 的${name}`;
+      case "en-XA":
+        return `[${name} öñ ${key} ~~]`;
+      case "ar-XB":
+        return `${name}‮ on ‬${key}`;
+    }
+    return `${name} on ${key}`;
+  }
+  function cardContributorCrewmateOn(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فرد الطاقم على ${key}`;
+      case "de":
+        return `das Crewmitglied bei ${key}`;
+      case "es":
+        return `el tripulante en ${key}`;
+      case "fr":
+        return `l’équipier sur ${key}`;
+      case "ja":
+        return `${key} の乗組員`;
+      case "ko":
+        return `${key}의 선원`;
+      case "pl":
+        return `członek załogi przy ${key}`;
+      case "pt-BR":
+        return `o tripulante em ${key}`;
+      case "ru":
+        return `член экипажа в ${key}`;
+      case "vi":
+        return `thủy thủ ở ${key}`;
+      case "zh-Hans":
+        return `${key} 的船员`;
+      case "zh-Hant":
+        return `${key} 的船員`;
+      case "en-XA":
+        return `[ţĥé çŕéŵɱáţé öñ ${key} ~~~~~~]`;
+      case "ar-XB":
+        return `‮the crewmate on ‬${key}`;
+    }
+    return `the crewmate on ${key}`;
+  }
+  function cardContributorFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان`;
+      case "de":
+        return `dein erster Offizier`;
+      case "es":
+        return `tu primer oficial`;
+      case "fr":
+        return `votre second`;
+      case "ja":
+        return `あなたの一等航海士`;
+      case "ko":
+        return `당신의 일등항해사`;
+      case "pl":
+        return `twój pierwszy oficer`;
+      case "pt-BR":
+        return `seu imediato`;
+      case "ru":
+        return `ваш старпом`;
+      case "vi":
+        return `thuyền phó của bạn`;
+      case "zh-Hans":
+        return `你的大副`;
+      case "zh-Hant":
+        return `你的大副`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé ~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate‬`;
+    }
+    return `your first mate`;
+  }
   function cardCreditsKeepWaiting() {
     switch (currentLanguage()) {
       case "ar":
@@ -40276,6 +40378,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮First mate: ‬${verdict}`;
     }
     return `First mate: ${verdict}`;
+  }
+  function cardRecordVerdictNamed(input2) {
+    const name = input2.name;
+    const verdict = input2.verdict;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}: ${verdict}`;
+      case "de":
+        return `${name}: ${verdict}`;
+      case "es":
+        return `${name}: ${verdict}`;
+      case "fr":
+        return `${name} : ${verdict}`;
+      case "ja":
+        return `${name}：${verdict}`;
+      case "ko":
+        return `${name}: ${verdict}`;
+      case "pl":
+        return `${name}: ${verdict}`;
+      case "pt-BR":
+        return `${name}: ${verdict}`;
+      case "ru":
+        return `${name}: ${verdict}`;
+      case "vi":
+        return `${name}: ${verdict}`;
+      case "zh-Hans":
+        return `${name}：${verdict}`;
+      case "zh-Hant":
+        return `${name}：${verdict}`;
+      case "en-XA":
+        return `[${name}: ${verdict} ~]`;
+      case "ar-XB":
+        return `${name}‮: ‬${verdict}`;
+    }
+    return `${name}: ${verdict}`;
   }
   function cardRecordWaitsOn() {
     switch (currentLanguage()) {
@@ -58849,6 +58986,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `First mate - ${state2}`;
   }
+  function crewFirstmateLabelNamed(input2) {
+    const name = input2.name;
+    const state2 = input2.state;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} - ${state2}`;
+      case "de":
+        return `${name} – ${state2}`;
+      case "es":
+        return `${name} - ${state2}`;
+      case "fr":
+        return `${name} – ${state2}`;
+      case "ja":
+        return `${name} - ${state2}`;
+      case "ko":
+        return `${name} - ${state2}`;
+      case "pl":
+        return `${name} – ${state2}`;
+      case "pt-BR":
+        return `${name} - ${state2}`;
+      case "ru":
+        return `${name} — ${state2}`;
+      case "vi":
+        return `${name} - ${state2}`;
+      case "zh-Hans":
+        return `${name} - ${state2}`;
+      case "zh-Hant":
+        return `${name} - ${state2}`;
+      case "en-XA":
+        return `[${name} - ${state2} ~]`;
+      case "ar-XB":
+        return `${name}‮ - ‬${state2}`;
+    }
+    return `${name} - ${state2}`;
+  }
   function crewLabelReview(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -59016,6 +59188,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Crew - ‬${working}‮ working, ‬${idle}‮ idle‬`;
     }
     return `Crew - ${working} working, ${idle} idle`;
+  }
+  function crewOrbitLabelNamed(input2) {
+    const idle = input2.idle;
+    const name = input2.name;
+    const working = input2.working;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} - ${working} قيد العمل، ${idle} خامل`;
+      case "de":
+        return `${name} – ${working} arbeiten, ${idle} frei`;
+      case "es":
+        return `${name} - ${working} trabajando, ${idle} en reposo`;
+      case "fr":
+        return `${name} – ${working} au travail, ${idle} au repos`;
+      case "ja":
+        return `${name} - ${working}人が作業中、${idle}人が待機中`;
+      case "ko":
+        return `${name} - 작업 중 ${working}, 대기 ${idle}`;
+      case "pl":
+        return `${name} – pracujący: ${working}, bezczynni: ${idle}`;
+      case "pt-BR":
+        return `${name} - ${working} trabalhando, ${idle} ociosos`;
+      case "ru":
+        return `${name} — работают: ${working}, свободны: ${idle}`;
+      case "vi":
+        return `${name} - ${working} đang làm, ${idle} đang nghỉ`;
+      case "zh-Hans":
+        return `${name} - ${working} 个工作中，${idle} 个空闲`;
+      case "zh-Hant":
+        return `${name} - ${working} 位工作中，${idle} 位閒置`;
+      case "en-XA":
+        return `[${name} - ${working} ŵöŕķîñĝ, ${idle} îðļé ~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ - ‬${working}‮ working, ‬${idle}‮ idle‬`;
+    }
+    return `${name} - ${working} working, ${idle} idle`;
   }
   function crewOutOfReach() {
     switch (currentLanguage()) {
@@ -77668,6 +77876,75 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Captain, in the ${panel} panel · `;
   }
+  function feedByCaptainInPanelNamed(input2) {
+    const name = input2.name;
+    const panel = input2.panel;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}، في لوحة ${panel} · `;
+      case "de":
+        return `${name}, im Panel ${panel} · `;
+      case "es":
+        return `${name}, en el panel ${panel} · `;
+      case "fr":
+        return `${name}, dans le panneau ${panel} · `;
+      case "ja":
+        return `${name}（${panel} パネル）· `;
+      case "ko":
+        return `${name}, ${panel} 패널에서 · `;
+      case "pl":
+        return `${name}, w panelu ${panel} · `;
+      case "pt-BR":
+        return `${name}, no painel ${panel} · `;
+      case "ru":
+        return `${name}, в панели ${panel} · `;
+      case "vi":
+        return `${name}, trong bảng ${panel} · `;
+      case "zh-Hans":
+        return `${name}，在 ${panel} 面板中 · `;
+      case "zh-Hant":
+        return `${name}，在 ${panel} 面板中 · `;
+      case "en-XA":
+        return `[${name}, îñ ţĥé ${panel} þáñéļ ·  ~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮, in the ‬${panel}‮ panel · ‬`;
+    }
+    return `${name}, in the ${panel} panel · `;
+  }
+  function feedByCaptainNamed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · `;
+      case "de":
+        return `${name} · `;
+      case "es":
+        return `${name} · `;
+      case "fr":
+        return `${name} · `;
+      case "ja":
+        return `${name} · `;
+      case "ko":
+        return `${name} · `;
+      case "pl":
+        return `${name} · `;
+      case "pt-BR":
+        return `${name} · `;
+      case "ru":
+        return `${name} · `;
+      case "vi":
+        return `${name} · `;
+      case "zh-Hans":
+        return `${name} · `;
+      case "zh-Hant":
+        return `${name} · `;
+      case "en-XA":
+        return `[${name} ·  ~]`;
+      case "ar-XB":
+        return `${name}‮ · ‬`;
+    }
+    return `${name} · `;
+  }
   function feedByFirstMate() {
     switch (currentLanguage()) {
       case "ar":
@@ -77700,6 +77977,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮First mate · ‬`;
     }
     return `First mate · `;
+  }
+  function feedByFirstMateNamed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · `;
+      case "de":
+        return `${name} · `;
+      case "es":
+        return `${name} · `;
+      case "fr":
+        return `${name} · `;
+      case "ja":
+        return `${name} · `;
+      case "ko":
+        return `${name} · `;
+      case "pl":
+        return `${name} · `;
+      case "pt-BR":
+        return `${name} · `;
+      case "ru":
+        return `${name} · `;
+      case "vi":
+        return `${name} · `;
+      case "zh-Hans":
+        return `${name} · `;
+      case "zh-Hant":
+        return `${name} · `;
+      case "en-XA":
+        return `[${name} ·  ~]`;
+      case "ar-XB":
+        return `${name}‮ · ‬`;
+    }
+    return `${name} · `;
   }
   function feedCaptainImage() {
     switch (currentLanguage()) {
@@ -77734,6 +78045,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Captain: image`;
   }
+  function feedCaptainImageNamed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}: صورة`;
+      case "de":
+        return `${name}: Bild`;
+      case "es":
+        return `${name}: imagen`;
+      case "fr":
+        return `${name} : image`;
+      case "ja":
+        return `${name}：画像`;
+      case "ko":
+        return `${name}: 이미지`;
+      case "pl":
+        return `${name}: obraz`;
+      case "pt-BR":
+        return `${name}: imagem`;
+      case "ru":
+        return `${name}: изображение`;
+      case "vi":
+        return `${name}: ảnh`;
+      case "zh-Hans":
+        return `${name}：图片`;
+      case "zh-Hant":
+        return `${name}：圖片`;
+      case "en-XA":
+        return `[${name}: îɱáĝé ~~~]`;
+      case "ar-XB":
+        return `${name}‮: image‬`;
+    }
+    return `${name}: image`;
+  }
   function feedCaptainSaid(input2) {
     const preview = input2.preview;
     switch (currentLanguage()) {
@@ -77767,6 +78112,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Captain: ‬${preview}`;
     }
     return `Captain: ${preview}`;
+  }
+  function feedCaptainSaidNamed(input2) {
+    const name = input2.name;
+    const preview = input2.preview;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}: ${preview}`;
+      case "de":
+        return `${name}: ${preview}`;
+      case "es":
+        return `${name}: ${preview}`;
+      case "fr":
+        return `${name} : ${preview}`;
+      case "ja":
+        return `${name}：${preview}`;
+      case "ko":
+        return `${name}: ${preview}`;
+      case "pl":
+        return `${name}: ${preview}`;
+      case "pt-BR":
+        return `${name}: ${preview}`;
+      case "ru":
+        return `${name}: ${preview}`;
+      case "vi":
+        return `${name}: ${preview}`;
+      case "zh-Hans":
+        return `${name}：${preview}`;
+      case "zh-Hant":
+        return `${name}：${preview}`;
+      case "en-XA":
+        return `[${name}: ${preview} ~]`;
+      case "ar-XB":
+        return `${name}‮: ‬${preview}`;
+    }
+    return `${name}: ${preview}`;
   }
   function feedCaptainSet(input2) {
     const text = input2.text;
@@ -77836,6 +78216,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Captain, in the ‬${panel}‮ panel · ‬${text}`;
     }
     return `Captain, in the ${panel} panel · ${text}`;
+  }
+  function feedCaptainSetInPanelNamed(input2) {
+    const name = input2.name;
+    const panel = input2.panel;
+    const text = input2.text;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}، في لوحة ${panel} · ${text}`;
+      case "de":
+        return `${name}, im Panel ${panel} · ${text}`;
+      case "es":
+        return `${name}, en el panel ${panel} · ${text}`;
+      case "fr":
+        return `${name}, dans le panneau ${panel} · ${text}`;
+      case "ja":
+        return `${name}（${panel} パネル）· ${text}`;
+      case "ko":
+        return `${name}, ${panel} 패널에서 · ${text}`;
+      case "pl":
+        return `${name}, w panelu ${panel} · ${text}`;
+      case "pt-BR":
+        return `${name}, no painel ${panel} · ${text}`;
+      case "ru":
+        return `${name}, в панели ${panel} · ${text}`;
+      case "vi":
+        return `${name}, trong bảng ${panel} · ${text}`;
+      case "zh-Hans":
+        return `${name}，在 ${panel} 面板中 · ${text}`;
+      case "zh-Hant":
+        return `${name}，在 ${panel} 面板中 · ${text}`;
+      case "en-XA":
+        return `[${name}, îñ ţĥé ${panel} þáñéļ · ${text} ~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮, in the ‬${panel}‮ panel · ‬${text}`;
+    }
+    return `${name}, in the ${panel} panel · ${text}`;
+  }
+  function feedCaptainSetNamed(input2) {
+    const name = input2.name;
+    const text = input2.text;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · ${text}`;
+      case "de":
+        return `${name} · ${text}`;
+      case "es":
+        return `${name} · ${text}`;
+      case "fr":
+        return `${name} · ${text}`;
+      case "ja":
+        return `${name} · ${text}`;
+      case "ko":
+        return `${name} · ${text}`;
+      case "pl":
+        return `${name} · ${text}`;
+      case "pt-BR":
+        return `${name} · ${text}`;
+      case "ru":
+        return `${name} · ${text}`;
+      case "vi":
+        return `${name} · ${text}`;
+      case "zh-Hans":
+        return `${name} · ${text}`;
+      case "zh-Hant":
+        return `${name} · ${text}`;
+      case "en-XA":
+        return `[${name} · ${text} ~]`;
+      case "ar-XB":
+        return `${name}‮ · ‬${text}`;
+    }
+    return `${name} · ${text}`;
   }
   function feedCareQuick() {
     switch (currentLanguage()) {
@@ -79726,6 +80177,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `First mate · problem: ${problem}`;
   }
+  function feedFirstMateProblemNamed(input2) {
+    const name = input2.name;
+    const problem = input2.problem;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · مشكلة: ${problem}`;
+      case "de":
+        return `${name} · Problem: ${problem}`;
+      case "es":
+        return `${name} · problema: ${problem}`;
+      case "fr":
+        return `${name} · problème : ${problem}`;
+      case "ja":
+        return `${name} · 問題：${problem}`;
+      case "ko":
+        return `${name} · 문제: ${problem}`;
+      case "pl":
+        return `${name} · problem: ${problem}`;
+      case "pt-BR":
+        return `${name} · problema: ${problem}`;
+      case "ru":
+        return `${name} · проблема: ${problem}`;
+      case "vi":
+        return `${name} · sự cố: ${problem}`;
+      case "zh-Hans":
+        return `${name} · 问题：${problem}`;
+      case "zh-Hant":
+        return `${name} · 問題：${problem}`;
+      case "en-XA":
+        return `[${name} · þŕöƀļéɱ: ${problem} ~~~~]`;
+      case "ar-XB":
+        return `${name}‮ · problem: ‬${problem}`;
+    }
+    return `${name} · problem: ${problem}`;
+  }
   function feedFirstMateRenewedInstructions(input2) {
     const model = input2.model;
     const provider = input2.provider;
@@ -79795,6 +80281,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `First mate: ${text}`;
   }
+  function feedFirstMateSaidNamed(input2) {
+    const name = input2.name;
+    const text = input2.text;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}: ${text}`;
+      case "de":
+        return `${name}: ${text}`;
+      case "es":
+        return `${name}: ${text}`;
+      case "fr":
+        return `${name} : ${text}`;
+      case "ja":
+        return `${name}：${text}`;
+      case "ko":
+        return `${name}: ${text}`;
+      case "pl":
+        return `${name}: ${text}`;
+      case "pt-BR":
+        return `${name}: ${text}`;
+      case "ru":
+        return `${name}: ${text}`;
+      case "vi":
+        return `${name}: ${text}`;
+      case "zh-Hans":
+        return `${name}：${text}`;
+      case "zh-Hant":
+        return `${name}：${text}`;
+      case "en-XA":
+        return `[${name}: ${text} ~]`;
+      case "ar-XB":
+        return `${name}‮: ‬${text}`;
+    }
+    return `${name}: ${text}`;
+  }
   function feedFirstMateSet(input2) {
     const text = input2.text;
     switch (currentLanguage()) {
@@ -79828,6 +80349,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮First mate · ‬${text}`;
     }
     return `First mate · ${text}`;
+  }
+  function feedFirstMateSetNamed(input2) {
+    const name = input2.name;
+    const text = input2.text;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · ${text}`;
+      case "de":
+        return `${name} · ${text}`;
+      case "es":
+        return `${name} · ${text}`;
+      case "fr":
+        return `${name} · ${text}`;
+      case "ja":
+        return `${name} · ${text}`;
+      case "ko":
+        return `${name} · ${text}`;
+      case "pl":
+        return `${name} · ${text}`;
+      case "pt-BR":
+        return `${name} · ${text}`;
+      case "ru":
+        return `${name} · ${text}`;
+      case "vi":
+        return `${name} · ${text}`;
+      case "zh-Hans":
+        return `${name} · ${text}`;
+      case "zh-Hant":
+        return `${name} · ${text}`;
+      case "en-XA":
+        return `[${name} · ${text} ~]`;
+      case "ar-XB":
+        return `${name}‮ · ‬${text}`;
+    }
+    return `${name} · ${text}`;
   }
   function feedFirstmateStepFiled(input2) {
     const change = input2.change;
@@ -80338,6 +80894,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮First mate · personalized: ‬${text}`;
     }
     return `First mate · personalized: ${text}`;
+  }
+  function feedPersonalizedNamed(input2) {
+    const name = input2.name;
+    const text = input2.text;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · خصّص: ${text}`;
+      case "de":
+        return `${name} · personalisiert: ${text}`;
+      case "es":
+        return `${name} · personalizó: ${text}`;
+      case "fr":
+        return `${name} · personnalisé : ${text}`;
+      case "ja":
+        return `${name} · パーソナライズ：${text}`;
+      case "ko":
+        return `${name} · 맞춤 설정: ${text}`;
+      case "pl":
+        return `${name} · spersonalizowano: ${text}`;
+      case "pt-BR":
+        return `${name} · personalizou: ${text}`;
+      case "ru":
+        return `${name} · персонализация: ${text}`;
+      case "vi":
+        return `${name} · đã cá nhân hóa: ${text}`;
+      case "zh-Hans":
+        return `${name} · 已个性化：${text}`;
+      case "zh-Hant":
+        return `${name} · 已個人化：${text}`;
+      case "en-XA":
+        return `[${name} · þéŕšöñáļîžéð: ${text} ~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ · personalized: ‬${text}`;
+    }
+    return `${name} · personalized: ${text}`;
   }
   function feedProblem(input2) {
     const problem = input2.problem;
@@ -80964,6 +81555,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮First mate · remembered: ‬${text}`;
     }
     return `First mate · remembered: ${text}`;
+  }
+  function feedRememberedNamed(input2) {
+    const name = input2.name;
+    const text = input2.text;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · تذكّر: ${text}`;
+      case "de":
+        return `${name} · gemerkt: ${text}`;
+      case "es":
+        return `${name} · recordó: ${text}`;
+      case "fr":
+        return `${name} · retenu : ${text}`;
+      case "ja":
+        return `${name} · 記憶：${text}`;
+      case "ko":
+        return `${name} · 기억함: ${text}`;
+      case "pl":
+        return `${name} · zapamiętano: ${text}`;
+      case "pt-BR":
+        return `${name} · lembrou: ${text}`;
+      case "ru":
+        return `${name} · запомнил: ${text}`;
+      case "vi":
+        return `${name} · đã ghi nhớ: ${text}`;
+      case "zh-Hans":
+        return `${name} · 已记住：${text}`;
+      case "zh-Hant":
+        return `${name} · 已記住：${text}`;
+      case "en-XA":
+        return `[${name} · ŕéɱéɱƀéŕéð: ${text} ~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ · remembered: ‬${text}`;
+    }
+    return `${name} · remembered: ${text}`;
   }
   function feedRepairsCapped(input2) {
     const rounds = formatNumber(input2.rounds);
@@ -100993,6 +101619,173 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       default:
         return `${count} more offered models sit at no level`;
     }
+  }
+  function namesCaptain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القبطان`;
+      case "de":
+        return `Kapitän`;
+      case "es":
+        return `Capitán`;
+      case "fr":
+        return `Capitaine`;
+      case "ja":
+        return `船長`;
+      case "ko":
+        return `선장`;
+      case "pl":
+        return `Kapitan`;
+      case "pt-BR":
+        return `Capitão`;
+      case "ru":
+        return `Капитан`;
+      case "vi":
+        return `Thuyền trưởng`;
+      case "zh-Hans":
+        return `船长`;
+      case "zh-Hant":
+        return `船長`;
+      case "en-XA":
+        return `[Çáþţáîñ ~~~]`;
+      case "ar-XB":
+        return `‮Captain‬`;
+    }
+    return `Captain`;
+  }
+  function namesCrewTogether() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الطاقم`;
+      case "de":
+        return `Crew`;
+      case "es":
+        return `Tripulación`;
+      case "fr":
+        return `Équipage`;
+      case "ja":
+        return `乗組員`;
+      case "ko":
+        return `선원들`;
+      case "pl":
+        return `Załoga`;
+      case "pt-BR":
+        return `Tripulação`;
+      case "ru":
+        return `Экипаж`;
+      case "vi":
+        return `Thủy thủ đoàn`;
+      case "zh-Hans":
+        return `船员`;
+      case "zh-Hant":
+        return `船員`;
+      case "en-XA":
+        return `[Çŕéŵ ~~]`;
+      case "ar-XB":
+        return `‮Crew‬`;
+    }
+    return `Crew`;
+  }
+  function namesCrewmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فرد الطاقم`;
+      case "de":
+        return `Crewmitglied`;
+      case "es":
+        return `Tripulante`;
+      case "fr":
+        return `Équipier`;
+      case "ja":
+        return `乗組員`;
+      case "ko":
+        return `선원`;
+      case "pl":
+        return `Członek załogi`;
+      case "pt-BR":
+        return `Tripulante`;
+      case "ru":
+        return `Член экипажа`;
+      case "vi":
+        return `Thủy thủ`;
+      case "zh-Hans":
+        return `船员`;
+      case "zh-Hant":
+        return `船員`;
+      case "en-XA":
+        return `[Çŕéŵɱáţé ~~~]`;
+      case "ar-XB":
+        return `‮Crewmate‬`;
+    }
+    return `Crewmate`;
+  }
+  function namesCrewmateNumbered(input2) {
+    const name = input2.name;
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} ${number2}`;
+      case "de":
+        return `${name} ${number2}`;
+      case "es":
+        return `${name} ${number2}`;
+      case "fr":
+        return `${name} ${number2}`;
+      case "ja":
+        return `${name} ${number2}`;
+      case "ko":
+        return `${name} ${number2}`;
+      case "pl":
+        return `${name} ${number2}`;
+      case "pt-BR":
+        return `${name} ${number2}`;
+      case "ru":
+        return `${name} ${number2}`;
+      case "vi":
+        return `${name} ${number2}`;
+      case "zh-Hans":
+        return `${name} ${number2}`;
+      case "zh-Hant":
+        return `${name} ${number2}`;
+      case "en-XA":
+        return `[${name} ${number2} ~]`;
+      case "ar-XB":
+        return `${name}‮ ‬${number2}`;
+    }
+    return `${name} ${number2}`;
+  }
+  function namesFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان`;
+      case "de":
+        return `Erster Offizier`;
+      case "es":
+        return `Primer oficial`;
+      case "fr":
+        return `Second`;
+      case "ja":
+        return `一等航海士`;
+      case "ko":
+        return `일등항해사`;
+      case "pl":
+        return `Pierwszy oficer`;
+      case "pt-BR":
+        return `Imediato`;
+      case "ru":
+        return `Старпом`;
+      case "vi":
+        return `Thuyền phó`;
+      case "zh-Hans":
+        return `大副`;
+      case "zh-Hant":
+        return `大副`;
+      case "en-XA":
+        return `[Ƒîŕšţ ɱáţé ~~~~]`;
+      case "ar-XB":
+        return `‮First mate‬`;
+    }
+    return `First mate`;
   }
   function noticeAskInProject(input2) {
     const ask2 = input2.ask;
@@ -234332,6 +235125,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Welcome aboard Infinitary, Captain`;
   }
+  function shellGateHomeTitleNamed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مرحبًا بك على متن Infinitary، ${name}`;
+      case "de":
+        return `Willkommen an Bord von Infinitary, ${name}`;
+      case "es":
+        return `Te damos la bienvenida a bordo de Infinitary, ${name}`;
+      case "fr":
+        return `Bienvenue à bord d’Infinitary, ${name}`;
+      case "ja":
+        return `Infinitary へようこそ、${name}`;
+      case "ko":
+        return `Infinitary에 승선한 걸 환영해요, ${name}`;
+      case "pl":
+        return `Witaj na pokładzie Infinitary, ${name}`;
+      case "pt-BR":
+        return `Bem-vindo a bordo do Infinitary, ${name}`;
+      case "ru":
+        return `Добро пожаловать на борт Infinitary, ${name}`;
+      case "vi":
+        return `Chào mừng đến với Infinitary, ${name}`;
+      case "zh-Hans":
+        return `欢迎登上 Infinitary，${name}`;
+      case "zh-Hant":
+        return `歡迎登上 Infinitary，${name}`;
+      case "en-XA":
+        return `[Ŵéļçöɱé áƀöáŕð Îñƒîñîţáŕý, ${name} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Welcome aboard Infinitary, ‬${name}`;
+    }
+    return `Welcome aboard Infinitary, ${name}`;
+  }
   function shellGateIntro() {
     switch (currentLanguage()) {
       case "ar":
@@ -234364,6 +235191,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮I'm your first mate. I'll help you manage the rest of the crew.‬`;
     }
     return `I'm your first mate. I'll help you manage the rest of the crew.`;
+  }
+  function shellGateIntroNamed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنا ${name}. سأساعدك في إدارة بقية الطاقم.`;
+      case "de":
+        return `Ich bin ${name}. Ich helfe dir, den Rest der Crew zu führen.`;
+      case "es":
+        return `Soy ${name}. Te ayudaré a dirigir al resto de la tripulación.`;
+      case "fr":
+        return `Je suis ${name}. Je vous aide à diriger le reste de l’équipage.`;
+      case "ja":
+        return `私は${name}です。ほかの乗組員のまとめ役をお手伝いします。`;
+      case "ko":
+        return `저는 ${name}입니다. 나머지 선원들을 관리하는 일을 도와드릴게요.`;
+      case "pl":
+        return `Jestem ${name}. Pomogę ci kierować resztą załogi.`;
+      case "pt-BR":
+        return `Sou ${name}. Vou ajudar você a comandar o resto da tripulação.`;
+      case "ru":
+        return `Я ${name}. Я помогу вам управлять остальным экипажем.`;
+      case "vi":
+        return `Tôi là ${name}. Tôi sẽ giúp bạn điều phối thủy thủ đoàn.`;
+      case "zh-Hans":
+        return `我是${name}。我会帮你管理其余的船员。`;
+      case "zh-Hant":
+        return `我是${name}。我會幫你管理其他船員。`;
+      case "en-XA":
+        return `[Î'ɱ ${name}. Î'ļļ ĥéļþ ýöû ɱáñáĝé ţĥé ŕéšţ öƒ ţĥé çŕéŵ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I'm ‬${name}‮. I'll help you manage the rest of the crew.‬`;
+    }
+    return `I'm ${name}. I'll help you manage the rest of the crew.`;
   }
   function shellGateMoveLater() {
     switch (currentLanguage()) {
@@ -256757,6 +257618,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardConsentUsesEvents,
     cardConsentUsesLine,
     cardConsentUsesWhy,
+    cardContributorCrewmateNamedOn,
+    cardContributorCrewmateOn,
+    cardContributorFirstMate,
     cardCreditsKeepWaiting,
     cardCrewRefusedHeld,
     cardCrewRefusedKeep,
@@ -256971,6 +257835,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRecordSpend,
     cardRecordStillStarting,
     cardRecordVerdict,
+    cardRecordVerdictNamed,
     cardRecordWaitsOn,
     cardRecordWhy,
     cardRecordYouSaid,
@@ -257493,11 +258358,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     correctionOfferYourCorrection,
     crewAPart,
     crewFirstmateLabel,
+    crewFirstmateLabelNamed,
     crewLabelReview,
     crewLabels,
     crewNextComputers,
     crewNextProjects,
     crewOrbitLabel,
+    crewOrbitLabelNamed,
     crewOutOfReach,
     crewPartsCount,
     crewPreviousComputers,
@@ -258019,11 +258886,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedBuiltInPlace,
     feedByCaptain,
     feedByCaptainInPanel,
+    feedByCaptainInPanelNamed,
+    feedByCaptainNamed,
     feedByFirstMate,
+    feedByFirstMateNamed,
     feedCaptainImage,
+    feedCaptainImageNamed,
     feedCaptainSaid,
+    feedCaptainSaidNamed,
     feedCaptainSet,
     feedCaptainSetInPanel,
+    feedCaptainSetInPanelNamed,
+    feedCaptainSetNamed,
     feedCareQuick,
     feedCareReviewed,
     feedCareStandard,
@@ -258077,9 +258951,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedFirstMateMovedKeptConversation,
     feedFirstMateMovedNewConversation,
     feedFirstMateProblem,
+    feedFirstMateProblemNamed,
     feedFirstMateRenewedInstructions,
     feedFirstMateSaid,
+    feedFirstMateSaidNamed,
     feedFirstMateSet,
+    feedFirstMateSetNamed,
     feedFirstmateStepFiled,
     feedFirstmateStepFiledWhy,
     feedGuidanceKeepsPlace,
@@ -258095,6 +258972,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedNoChecksRecorded,
     feedNoted,
     feedPersonalized,
+    feedPersonalizedNamed,
     feedProblem,
     feedProblemFirstMateTold,
     feedProblemNamedFirstMateTold,
@@ -258113,6 +258991,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedPullOpened,
     feedReleased,
     feedRemembered,
+    feedRememberedNamed,
     feedRepairsCapped,
     feedReported,
     feedReportedBare,
@@ -258682,6 +259561,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     modelWhyStepKind,
     modelWhyStepModel,
     modelWhyUnplaced,
+    namesCaptain,
+    namesCrewTogether,
+    namesCrewmate,
+    namesCrewmateNumbered,
+    namesFirstMate,
     noticeAskInProject,
     noticeReadyToMerge,
     noticeReply,
@@ -262374,7 +263258,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellGateFreshCheckPending,
     shellGateFreshCheckTitle,
     shellGateHomeTitle,
+    shellGateHomeTitleNamed,
     shellGateIntro,
+    shellGateIntroNamed,
     shellGateMoveLater,
     shellGateRecoveryTitle,
     shellGateRunLine,
@@ -263671,6 +264557,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardConsentUsesEvents": ["count", "integration", "names"],
     "cardConsentUsesLine": ["integration", "names"],
     "cardConsentUsesWhy": ["why"],
+    "cardContributorCrewmateNamedOn": ["key", "name"],
+    "cardContributorCrewmateOn": ["key"],
+    "cardContributorFirstMate": [],
     "cardCreditsKeepWaiting": [],
     "cardCrewRefusedHeld": [],
     "cardCrewRefusedKeep": [],
@@ -263885,6 +264774,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRecordSpend": [],
     "cardRecordStillStarting": [],
     "cardRecordVerdict": ["verdict"],
+    "cardRecordVerdictNamed": ["name", "verdict"],
     "cardRecordWaitsOn": [],
     "cardRecordWhy": [],
     "cardRecordYouSaid": [],
@@ -264407,11 +265297,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "correctionOfferYourCorrection": [],
     "crewAPart": [],
     "crewFirstmateLabel": ["state"],
+    "crewFirstmateLabelNamed": ["name", "state"],
     "crewLabelReview": ["name"],
     "crewLabels": [],
     "crewNextComputers": [],
     "crewNextProjects": [],
     "crewOrbitLabel": ["idle", "working"],
+    "crewOrbitLabelNamed": ["idle", "name", "working"],
     "crewOutOfReach": [],
     "crewPartsCount": ["finished", "running", "waiting"],
     "crewPreviousComputers": [],
@@ -264933,11 +265825,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedBuiltInPlace": [],
     "feedByCaptain": [],
     "feedByCaptainInPanel": ["panel"],
+    "feedByCaptainInPanelNamed": ["name", "panel"],
+    "feedByCaptainNamed": ["name"],
     "feedByFirstMate": [],
+    "feedByFirstMateNamed": ["name"],
     "feedCaptainImage": [],
+    "feedCaptainImageNamed": ["name"],
     "feedCaptainSaid": ["preview"],
+    "feedCaptainSaidNamed": ["name", "preview"],
     "feedCaptainSet": ["text"],
     "feedCaptainSetInPanel": ["panel", "text"],
+    "feedCaptainSetInPanelNamed": ["name", "panel", "text"],
+    "feedCaptainSetNamed": ["name", "text"],
     "feedCareQuick": [],
     "feedCareReviewed": [],
     "feedCareStandard": [],
@@ -264991,9 +265890,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedFirstMateMovedKeptConversation": ["model", "provider"],
     "feedFirstMateMovedNewConversation": ["model", "provider"],
     "feedFirstMateProblem": ["problem"],
+    "feedFirstMateProblemNamed": ["name", "problem"],
     "feedFirstMateRenewedInstructions": ["model", "provider"],
     "feedFirstMateSaid": ["text"],
+    "feedFirstMateSaidNamed": ["name", "text"],
     "feedFirstMateSet": ["text"],
+    "feedFirstMateSetNamed": ["name", "text"],
     "feedFirstmateStepFiled": ["change"],
     "feedFirstmateStepFiledWhy": ["change", "why"],
     "feedGuidanceKeepsPlace": ["task"],
@@ -265009,6 +265911,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedNoChecksRecorded": ["name", "task"],
     "feedNoted": ["text"],
     "feedPersonalized": ["text"],
+    "feedPersonalizedNamed": ["name", "text"],
     "feedProblem": ["problem"],
     "feedProblemFirstMateTold": [],
     "feedProblemNamedFirstMateTold": ["problem"],
@@ -265027,6 +265930,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedPullOpened": [],
     "feedReleased": [],
     "feedRemembered": ["text"],
+    "feedRememberedNamed": ["name", "text"],
     "feedRepairsCapped": ["rounds"],
     "feedReported": ["summary"],
     "feedReportedBare": [],
@@ -265596,6 +266500,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "modelWhyStepKind": [],
     "modelWhyStepModel": [],
     "modelWhyUnplaced": ["count"],
+    "namesCaptain": [],
+    "namesCrewTogether": [],
+    "namesCrewmate": [],
+    "namesCrewmateNumbered": ["name", "number"],
+    "namesFirstMate": [],
     "noticeAskInProject": ["ask", "project"],
     "noticeReadyToMerge": [],
     "noticeReply": [],
@@ -269288,7 +270197,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellGateFreshCheckPending": [],
     "shellGateFreshCheckTitle": ["label"],
     "shellGateHomeTitle": [],
+    "shellGateHomeTitleNamed": ["name"],
     "shellGateIntro": [],
+    "shellGateIntroNamed": ["name"],
     "shellGateMoveLater": [],
     "shellGateRecoveryTitle": [],
     "shellGateRunLine": ["computer"],
