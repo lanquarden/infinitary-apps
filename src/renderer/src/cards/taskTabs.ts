@@ -116,7 +116,8 @@ export function taskTabsOf(
   if (facts.cards > 0) head.push({ kind: "cards", label: m.taskTabCards(), count: facts.cards });
   if (facts.files > 0) head.push({ kind: "files", label: m.taskTabFiles(), count: facts.files });
   if (facts.activity) head.push(ACTIVITY_TAB);
-  if (facts.crewmate) head.push({ kind: "crewmate", label: crewmateLabel(names ?? savedNamesNow()) });
+  if (facts.crewmate)
+    head.push({ kind: "crewmate", label: crewmateLabel(names ?? savedNamesNow()) });
   if (!browser) return head.length > 1 ? head : [];
   if (browser.state === "stopped")
     return [...head, { kind: "browser", label: m.cardBrowserWord(), page: 1 }];
