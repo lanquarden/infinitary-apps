@@ -23,6 +23,7 @@ internal object PhoneHello {
         // No grouping in it, which a computer sends a phone that does not list it as by computer.
         PhoneContract.crewGrouping,
         PhoneContract.crewGroupingNone,
+        PhoneContract.savedNames,
         // A phone that lists it is asked to dial a move's addresses before the move.
         PhoneContract.homeMoveReachPhone,
         // Which stop a waiting automation rule has, so Settings names Use on for one it keeps out, and each

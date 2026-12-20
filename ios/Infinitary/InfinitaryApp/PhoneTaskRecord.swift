@@ -178,7 +178,7 @@ struct PhoneTaskRecord: View {
                 VStack(alignment: .leading, spacing: 4) {
                     PhoneFactLabel(text: PhoneMessages.phoneRecordWhy())
                     Text(filing.why.isEmpty ? PhoneMessages.phoneRecordNoReason() : filing.why).foregroundStyle(PhoneTheme.text)
-                    Text(filing.verdict.map { PhoneMessages.phoneRecordFirstMateVerdict(verdict: $0) } ?? PhoneMessages.phoneRecordFirstMatePending()).foregroundStyle(PhoneTheme.muted)
+                    Text(filing.verdict.map { session.savedNames.filingVerdict($0) } ?? PhoneMessages.phoneRecordFirstMatePending()).foregroundStyle(PhoneTheme.muted)
                 }.accessibilityElement(children: .combine).accessibilityIdentifier("task-record-why")
             }
             if let attention, !attention.urgent { attentionBox(attention) }
@@ -209,7 +209,7 @@ struct PhoneTaskRecord: View {
                 if let plan = facts.plan, !plan.items.isEmpty { progress(plan, now: now) }
             }
             strip(facts, now: now)
-            if let more = PhoneRecord.more(task) { moreRow(more) }
+            if let more = PhoneRecord.more(task, names: session.savedNames) { moreRow(more) }
         }.font(PhoneFont.summary).foregroundStyle(PhoneTheme.secondary)
     }
 
@@ -282,7 +282,7 @@ struct PhoneTaskRecord: View {
                 VStack(alignment: .leading, spacing: 4) {
                     PhoneFactLabel(text: PhoneMessages.phoneRecordWhyFiled())
                     Text(filing.why.isEmpty ? PhoneMessages.phoneRecordNoReason() : filing.why)
-                    if !closed { Text(filing.verdict.map { PhoneMessages.phoneRecordFirstMateVerdict(verdict: $0) } ?? PhoneMessages.phoneRecordFirstMatePending()).foregroundStyle(PhoneTheme.muted) }
+                    if !closed { Text(filing.verdict.map { session.savedNames.filingVerdict($0) } ?? PhoneMessages.phoneRecordFirstMatePending()).foregroundStyle(PhoneTheme.muted) }
                 }
             }
             if let skipped = task.skippedPlanBecause, !skipped.isEmpty {
@@ -561,7 +561,7 @@ struct PhoneTaskRecord: View {
             ForEach(crew.lines) { line in
                 VStack(alignment: .leading, spacing: PhoneTheme.space2) {
                     if line.kind == "sent" && line.from != "captain" {
-                        Text(line.from == "firstmate" ? PhoneRecordWords.crewFirstmate : PhoneRecordWords.crewApp).font(PhoneFont.caption)
+                        Text(line.from == "firstmate" ? session.savedNames.firstMateWord : PhoneRecordWords.crewApp).font(PhoneFont.caption)
                     }
                     if line.sending { Text(PhoneMessages.phoneCommonSendingEllipsis()).font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("crew-sending") }
                     if let name = line.name { Text("\(name) · \(line.target ?? "")").font(PhoneFont.mono) }

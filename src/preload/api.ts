@@ -646,6 +646,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       getHooks: () => invoke("inf:settings:hooks:get"),
       changeHooks: (change) => invoke("inf:settings:hooks:change", change),
       readHookFile: (id, sha256) => invoke("inf:settings:hooks:file", id, sha256),
+      onSavedNames: (listener) => subscribe("inf:settings:saved-names", listener),
       getSavedNames: () => invoke("inf:settings:saved-names:get"),
       setSavedNames: (patch) =>
         readableRequest("inf:settings:saved-names:set", () =>

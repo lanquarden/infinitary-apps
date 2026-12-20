@@ -182654,6 +182654,33 @@
         ]
       }
     },
+    "inf:settings:saved-names": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "captain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "firstMate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "crewmate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "crewTogether": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      }
+    },
     "inf:shell:preferences": {
       "payload": {
         "type": "object",

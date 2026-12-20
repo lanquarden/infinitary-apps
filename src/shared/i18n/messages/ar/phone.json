@@ -476,6 +476,7 @@
   "phoneRecordFactRunsOn": "تعمل على",
   "phoneRecordFirstMatePending": "لم يُبدِ نائب القبطان رأيه بعد.",
   "phoneRecordFirstMateVerdict": "نائب القبطان: {verdict}",
+  "phoneRecordFirstMateVerdictNamed": "{name}: {verdict}",
   "phoneRecordFoldFiled": "سبب إدراجها",
   "phoneRecordFoldFiledMessages": {
     "plural": "count",
@@ -713,6 +714,7 @@
   "phoneSceneComputerFallback": "حاسوب",
   "phoneSceneHint": "اسحب للتصفح. يبدأ Shift-Command-C تصفح الطاقم، وتحرّكه مفاتيح الأسهم. يحدد Tab فرد طاقم، ويفتح Space مهمته، ويوقف Escape التصفح.",
   "phoneSceneLabel": "مشهد الطاقم",
+  "phoneSceneLabelNamed": "مشهد {name}",
   "phoneSceneNotBrowsing": "لا يجري التصفح",
   "phoneSceneProgramParts": {
     "plural": "count",

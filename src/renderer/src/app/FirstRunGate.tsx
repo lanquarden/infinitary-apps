@@ -52,6 +52,7 @@ import {
   gateWhere,
   MAC_COMMAND,
 } from "./firstRunGateWords";
+import { useSavedNames } from "./savedNames";
 import { useShellStore } from "./store";
 import "./firstRunGate.css";
 
@@ -85,6 +86,7 @@ import "./firstRunGate.css";
  * here, ahead of the chips.
  */
 export function FirstRunGate() {
+  const names = useSavedNames();
   const firstRun = useShellStore((s) => s.firstRun);
   const loadFirstRun = useShellStore((s) => s.loadFirstRun);
   const thisMac = useShellStore((s) => s.thisMac);
@@ -328,7 +330,7 @@ export function FirstRunGate() {
                 ? GATE_TITLE()
                 : accounts.length > 0
                   ? gateRecoveryTitle()
-                  : gateHomeTitle()}
+                  : gateHomeTitle(names)}
           </p>
         )}
         {!connecting && view && !fresh && (
@@ -366,7 +368,7 @@ export function FirstRunGate() {
                 {gateStaysOn()}
               </>
             ) : (
-              gateIntro()
+              gateIntro(names)
             )}
           </p>
         )}

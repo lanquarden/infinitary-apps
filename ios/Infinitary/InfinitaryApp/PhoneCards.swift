@@ -1388,6 +1388,8 @@ struct PhoneCardPane: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { backHeadHeight = $0 }
             PhoneThreadScroller(messages: messages, working: working, bounce: bounce,
                                 onHeight: { threadHeight = $0 }, onPhase: scrolled,
+                                names: session.savedNames,
+                                taskKeys: Dictionary(uniqueKeysWithValues: (session.board?.tasks ?? []).map { ($0.id, $0.key) }),
                                 onNote: card.isPast ? nil : { note in await revealNote(note) })
                 .frame(maxHeight: threadHeight > 0 ? threadHeight : nil)
             Spacer(minLength: 0)
@@ -1426,7 +1428,7 @@ struct PhoneCardPane: View {
             : unread > 0 ? PhoneCardWords.newCount(unread) : PhoneCardWords.messageCount(messages.count)
         return Button { turnOver(back: true) } label: {
             HStack(spacing: PhoneTheme.space2) {
-                Text(PhoneCardWords.threadWho[who] ?? who).font(PhoneFont.mono).foregroundStyle(PhoneCardThread.color(who))
+                Text(session.savedNames.threadWho(who) ?? PhoneCardWords.threadWho[who] ?? who).font(PhoneFont.mono).foregroundStyle(PhoneCardThread.color(who))
                 Text(last.map(PhoneSentLine.cue) ?? "").font(PhoneFont.caption).lineLimit(1)
                     .foregroundStyle(who == "host" ? PhoneTheme.muted : PhoneTheme.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)

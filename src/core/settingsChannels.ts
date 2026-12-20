@@ -10,7 +10,6 @@ import type { ImageGenerationRow } from "@shared/imageGeneration";
 import { PolicyLocked } from "@shared/managedPolicy";
 import { projectPanelItemOf } from "@shared/projectPanels";
 import { projectRunbookOf } from "@shared/runbooks";
-import type { SavedNamesPatch } from "@shared/savedNames";
 import type { SummaryPoint, SummaryPointView } from "@shared/summaryPoint";
 import {
   type SearchService,
@@ -124,9 +123,6 @@ export function plainSettingsChannels(
     "inf:settings:hooks:get": () => services.hooks.view(),
     "inf:settings:hooks:change": (change: HooksChange) => services.hooks.change(change),
     "inf:settings:hooks:file": (id: string, sha256: string) => services.hooks.file(id, sha256),
-    "inf:settings:saved-names:get": () => services.settings.getSavedNames(),
-    "inf:settings:saved-names:set": (patch: SavedNamesPatch) =>
-      services.settings.setSavedNames(patch),
     "inf:settings:summary-point:get": () => summaryPointView(services),
     "inf:settings:summary-point:set": (point: SummaryPoint) => {
       services.settings.setSummaryPoint(point);

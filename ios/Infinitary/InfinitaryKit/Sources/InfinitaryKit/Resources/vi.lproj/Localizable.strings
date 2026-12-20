@@ -797,6 +797,9 @@
 "cardConsentUses" = "Sử dụng";
 "cardConsentUsesLine" = "Sử dụng %1$@: %2$@";
 "cardConsentUsesWhy" = "Lý do, theo lời mô tả: “%1$@”";
+"cardContributorCrewmateNamedOn" = "%2$@ ở %1$@";
+"cardContributorCrewmateOn" = "thủy thủ ở %1$@";
+"cardContributorFirstMate" = "thuyền phó của bạn";
 "cardCreditsKeepWaiting" = "Tiếp tục chờ";
 "cardCrewRefusedHeld" = "Không có công việc mới nào của thủy thủ đoàn bắt đầu trên tài khoản này, và công việc đang có trên đó sẽ chờ, cho đến khi bạn tiếp tục nó. Tạm dừng hoặc gỡ tài khoản vẫn ở trong Cài đặt.";
 "cardCrewRefusedKeep" = "Tiếp tục giữ lại";
@@ -999,6 +1002,7 @@
 "cardRecordSpend" = "Chi phí";
 "cardRecordStillStarting" = "Vẫn đang khởi chạy. Bạn có thể tiếp tục làm việc.";
 "cardRecordVerdict" = "Thuyền phó: %1$@";
+"cardRecordVerdictNamed" = "%1$@: %2$@";
 "cardRecordWaitsOn" = "Đang chờ";
 "cardRecordWhy" = "Lý do";
 "cardRecordYouSaid" = "Bạn đã nói";
@@ -1507,11 +1511,13 @@
 "correctionOfferYourCorrection" = "Chỉnh sửa của bạn";
 "crewAPart" = "Một phần";
 "crewFirstmateLabel" = "Thuyền phó - %1$@";
+"crewFirstmateLabelNamed" = "%1$@ - %2$@";
 "crewLabelReview" = "Rà soát: %1$@";
 "crewLabels" = "Nhãn thủy thủ đoàn";
 "crewNextComputers" = "Các máy tính tiếp theo";
 "crewNextProjects" = "Các dự án tiếp theo";
 "crewOrbitLabel" = "Thủy thủ đoàn - %2$@ đang làm, %1$@ đang nghỉ";
+"crewOrbitLabelNamed" = "%2$@ - %3$@ đang làm, %1$@ đang nghỉ";
 "crewOutOfReach" = "Ngoài tầm với";
 "crewPartsCount" = "%1$@ đã xong, %2$@ đang chạy, %3$@ đang chờ";
 "crewPreviousComputers" = "Các máy tính trước";
@@ -2021,11 +2027,18 @@
 "feedBuiltInPlace" = "Xây dựng tại chỗ";
 "feedByCaptain" = "Thuyền trưởng · ";
 "feedByCaptainInPanel" = "Thuyền trưởng, trong bảng %1$@ · ";
+"feedByCaptainInPanelNamed" = "%1$@, trong bảng %2$@ · ";
+"feedByCaptainNamed" = "%1$@ · ";
 "feedByFirstMate" = "Thuyền phó · ";
+"feedByFirstMateNamed" = "%1$@ · ";
 "feedCaptainImage" = "Thuyền trưởng: ảnh";
+"feedCaptainImageNamed" = "%1$@: ảnh";
 "feedCaptainSaid" = "Thuyền trưởng: %1$@";
+"feedCaptainSaidNamed" = "%1$@: %2$@";
 "feedCaptainSet" = "Thuyền trưởng · %1$@";
 "feedCaptainSetInPanel" = "Thuyền trưởng, trong bảng %1$@ · %2$@";
+"feedCaptainSetInPanelNamed" = "%1$@, trong bảng %2$@ · %3$@";
+"feedCaptainSetNamed" = "%1$@ · %2$@";
 "feedCareQuick" = "Nhanh";
 "feedCareReviewed" = "Cẩn thận";
 "feedCareStandard" = "Mặc định";
@@ -2078,9 +2091,12 @@
 "feedFirstMateMovedKeptConversation" = "Thuyền phó của bạn đã chuyển sang %2$@ (%1$@); cuộc trò chuyện vẫn được giữ nguyên.";
 "feedFirstMateMovedNewConversation" = "Thuyền phó của bạn đã chuyển sang %2$@ (%1$@); nó sẽ bắt đầu một cuộc trò chuyện mới tại đó.";
 "feedFirstMateProblem" = "Thuyền phó · sự cố: %1$@";
+"feedFirstMateProblemNamed" = "%1$@ · sự cố: %2$@";
 "feedFirstMateRenewedInstructions" = "Hướng dẫn của thuyền phó đã thay đổi, nên nó tiếp tục trong một cuộc trò chuyện mới trên %2$@ (%1$@).";
 "feedFirstMateSaid" = "Thuyền phó: %1$@";
+"feedFirstMateSaidNamed" = "%1$@: %2$@";
 "feedFirstMateSet" = "Thuyền phó · %1$@";
+"feedFirstMateSetNamed" = "%1$@ · %2$@";
 "feedFirstmateStepFiled" = "Đã chuyển cho thuyền phó của bạn khi %1$@ được gộp, đúng như thẻ gộp đã liệt kê";
 "feedFirstmateStepFiledWhy" = "Đã chuyển cho thuyền phó của bạn khi %1$@ được gộp, đúng như thẻ gộp đã liệt kê: %2$@";
 "feedGuidanceKeepsPlace" = "Lệnh gộp \"%1$@\" của bạn vẫn được giữ, và thay đổi của nó giữ nguyên chỗ. Nó được gộp khi thủy thủ nói rằng lời mới của bạn để nguyên công việc bạn đã duyệt.";
@@ -2096,6 +2112,7 @@
 "feedNoChecksRecorded" = "Dự án %1$@ · không chạy các kiểm tra cho pull request, như thủy thủ của %2$@ đã ghi nhận. Các thay đổi của dự án sẽ được gộp mà không chờ kiểm tra.";
 "feedNoted" = "Đã ghi nhận: %1$@";
 "feedPersonalized" = "Thuyền phó · đã cá nhân hóa: %1$@";
+"feedPersonalizedNamed" = "%1$@ · đã cá nhân hóa: %2$@";
 "feedProblem" = "Sự cố: %1$@";
 "feedProblemFirstMateTold" = "đã có lỗi xảy ra - thuyền phó của bạn đã được báo";
 "feedProblemNamedFirstMateTold" = "%1$@ - thuyền phó của bạn đã được báo";
@@ -2114,6 +2131,7 @@
 "feedPullOpened" = "Đã mở một pull request";
 "feedReleased" = "Đã phát hành bên ngoài tác vụ này";
 "feedRemembered" = "Thuyền phó · đã ghi nhớ: %1$@";
+"feedRememberedNamed" = "%1$@ · đã ghi nhớ: %2$@";
 "feedReported" = "Báo cáo: %1$@";
 "feedReportedBare" = "Đã báo cáo";
 "feedRepositoryMoved" = "Đã chuyển sang kho lưu trữ %1$@";
@@ -2890,6 +2908,11 @@
 "modelWhyStepDifficulty" = "2 Độ khó";
 "modelWhyStepKind" = "1 Loại";
 "modelWhyStepModel" = "3 Mô hình";
+"namesCaptain" = "Thuyền trưởng";
+"namesCrewTogether" = "Thủy thủ đoàn";
+"namesCrewmate" = "Thủy thủ";
+"namesCrewmateNumbered" = "%1$@ %2$@";
+"namesFirstMate" = "Thuyền phó";
 "noticeAskInProject" = "%1$@ · %2$@";
 "noticeReadyToMerge" = "Sẵn sàng gộp";
 "noticeReply" = "Trả lời";
@@ -3579,6 +3602,7 @@
 "phoneRecordFactRunsOn" = "Chạy trên";
 "phoneRecordFirstMatePending" = "Thuyền phó của bạn chưa đưa ra nhận định.";
 "phoneRecordFirstMateVerdict" = "Thuyền phó: %1$@";
+"phoneRecordFirstMateVerdictNamed" = "%1$@: %2$@";
 "phoneRecordFoldFiled" = "Lý do đưa vào kho chờ";
 "phoneRecordFoldFiledPlan" = "Lý do đưa vào kho chờ và lý do không có kế hoạch";
 "phoneRecordFoldPlan" = "Lý do không có kế hoạch";
@@ -3744,6 +3768,7 @@
 "phoneSceneComputerFallback" = "Máy tính";
 "phoneSceneHint" = "Vuốt để duyệt. Shift-Command-C bắt đầu duyệt thủy thủ đoàn; các phím mũi tên để di chuyển góc nhìn. Tab chọn một thủy thủ, Space mở tác vụ của họ và Escape dừng duyệt.";
 "phoneSceneLabel" = "Khung cảnh thủy thủ đoàn";
+"phoneSceneLabelNamed" = "Khung cảnh %1$@";
 "phoneSceneNotBrowsing" = "Không duyệt";
 "phoneSceneSelected" = "Đã chọn, %1$@";
 "phoneSceneWaitingBatchCheck" = "Đang chờ kiểm tra lô";
@@ -7415,7 +7440,9 @@
 "shellGateFreshCheckPending" = "Đang kiểm tra…";
 "shellGateFreshCheckTitle" = "Kiểm tra lại %1$@ để bắt đầu";
 "shellGateHomeTitle" = "Chào mừng đến với Infinitary, thuyền trưởng";
+"shellGateHomeTitleNamed" = "Chào mừng đến với Infinitary, %1$@";
 "shellGateIntro" = "Tôi là thuyền phó của bạn. Tôi sẽ giúp bạn điều phối thủy thủ đoàn.";
+"shellGateIntroNamed" = "Tôi là %1$@. Tôi sẽ giúp bạn điều phối thủy thủ đoàn.";
 "shellGateMoveLater" = "Bạn có thể chuyển tôi sang máy tính khác sau trong Cài đặt → Thiết bị.";
 "shellGateRecoveryTitle" = "Thiết lập thuyền phó của bạn trên máy tính này";
 "shellGateRunLine" = "Kết nối một tài khoản cho thuyền phó của bạn trên %1$@. Việc đăng nhập thực hiện từ đây.";

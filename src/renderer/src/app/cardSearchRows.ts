@@ -1,7 +1,9 @@
 import { type Card, firstmateOwnCard, onStage } from "@shared/cards";
+import { crewmateLabel, firstMateLabel } from "@shared/displayNames";
 import * as m from "@shared/i18n/messages.generated";
 import { changesOff, changesOffWords, isView } from "../devices/viewWords";
 import { commandMatches } from "./commandRows";
+import { savedNamesNow } from "./savedNames";
 import { shownEntry, visibleCards } from "./stack";
 import type { ShellState } from "./store";
 
@@ -54,9 +56,9 @@ export function cardSearchRows(
       const { project, key } = facts(card);
       const author =
         card.author === "firstmate"
-          ? m.crewmateFirstmate()
+          ? firstMateLabel(savedNamesNow())
           : card.author === "crewmate"
-            ? m.shellConversationCrewmate()
+            ? crewmateLabel(savedNamesNow())
             : "";
       const place = firstmateOwnCard(card) ? author : project;
       if (!commandMatches(card.title, query, [project ?? "", key ?? "", author])) return [];

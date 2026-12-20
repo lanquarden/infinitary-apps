@@ -1184,6 +1184,9 @@
     </plurals>
     <string name="cardConsentUsesLine">يستخدم %1$s: %2$s</string>
     <string name="cardConsentUsesWhy">السبب، بكلماتها: «%1$s»</string>
+    <string name="cardContributorCrewmateNamedOn">%2$s على %1$s</string>
+    <string name="cardContributorCrewmateOn">فرد الطاقم على %1$s</string>
+    <string name="cardContributorFirstMate">نائب القبطان</string>
     <string name="cardCreditsKeepWaiting">متابعة الانتظار</string>
     <string name="cardCrewRefusedHeld">لن يبدأ أي عمل جديد للطاقم على هذا الحساب، وسينتظر عمل الطاقم الجاري عليه، حتى تستأنفه. يبقى إيقاف الحساب مؤقتًا أو إزالته في الإعدادات.</string>
     <string name="cardCrewRefusedKeep">إبقاؤه محتجزًا</string>
@@ -1482,6 +1485,7 @@
     <string name="cardRecordSpend">الإنفاق</string>
     <string name="cardRecordStillStarting">لا تزال قيد البدء. يمكنك متابعة العمل.</string>
     <string name="cardRecordVerdict">نائب القبطان: %1$s</string>
+    <string name="cardRecordVerdictNamed">%1$s: %2$s</string>
     <string name="cardRecordWaitsOn">تنتظر</string>
     <string name="cardRecordWhy">السبب</string>
     <string name="cardRecordYouSaid">قلت</string>
@@ -2102,11 +2106,13 @@
     <string name="correctionOfferYourCorrection">تصحيحك</string>
     <string name="crewAPart">جزء</string>
     <string name="crewFirstmateLabel">نائب القبطان - %1$s</string>
+    <string name="crewFirstmateLabelNamed">%1$s - %2$s</string>
     <string name="crewLabelReview">مراجعة: %1$s</string>
     <string name="crewLabels">تسميات الطاقم</string>
     <string name="crewNextComputers">الحواسيب التالية</string>
     <string name="crewNextProjects">المشاريع التالية</string>
     <string name="crewOrbitLabel">الطاقم - %2$s قيد العمل، %1$s خامل</string>
+    <string name="crewOrbitLabelNamed">%2$s - %3$s قيد العمل، %1$s خامل</string>
     <string name="crewOutOfReach">خارج المتناول</string>
     <string name="crewPartsCount">%1$s منتهٍ، %2$s قيد التشغيل، %3$s بالانتظار</string>
     <string name="crewPreviousComputers">الحواسيب السابقة</string>
@@ -2712,11 +2718,18 @@
     <string name="feedBuiltInPlace">بُنيت في مكانها</string>
     <string name="feedByCaptain">القبطان ·\u0020</string>
     <string name="feedByCaptainInPanel">القبطان، في لوحة %1$s ·\u0020</string>
+    <string name="feedByCaptainInPanelNamed">%1$s، في لوحة %2$s ·\u0020</string>
+    <string name="feedByCaptainNamed">%1$s ·\u0020</string>
     <string name="feedByFirstMate">نائب القبطان ·\u0020</string>
+    <string name="feedByFirstMateNamed">%1$s ·\u0020</string>
     <string name="feedCaptainImage">القبطان: صورة</string>
+    <string name="feedCaptainImageNamed">%1$s: صورة</string>
     <string name="feedCaptainSaid">القبطان: %1$s</string>
+    <string name="feedCaptainSaidNamed">%1$s: %2$s</string>
     <string name="feedCaptainSet">القبطان · %1$s</string>
     <string name="feedCaptainSetInPanel">القبطان، في لوحة %1$s · %2$s</string>
+    <string name="feedCaptainSetInPanelNamed">%1$s، في لوحة %2$s · %3$s</string>
+    <string name="feedCaptainSetNamed">%1$s · %2$s</string>
     <string name="feedCareQuick">سريع</string>
     <string name="feedCareReviewed">متأنٍّ</string>
     <string name="feedCareStandard">افتراضي</string>
@@ -2777,9 +2790,12 @@
     <string name="feedFirstMateMovedKeptConversation">انتقل نائب القبطان إلى %2$s (%1$s)؛ ويحتفظ بمحادثته.</string>
     <string name="feedFirstMateMovedNewConversation">انتقل نائب القبطان إلى %2$s (%1$s)؛ ويبدأ محادثة جديدة هناك.</string>
     <string name="feedFirstMateProblem">نائب القبطان · مشكلة: %1$s</string>
+    <string name="feedFirstMateProblemNamed">%1$s · مشكلة: %2$s</string>
     <string name="feedFirstMateRenewedInstructions">تغيّرت تعليمات نائب القبطان، فهو يتابع في محادثة جديدة على %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">نائب القبطان: %1$s</string>
+    <string name="feedFirstMateSaidNamed">%1$s: %2$s</string>
     <string name="feedFirstMateSet">نائب القبطان · %1$s</string>
+    <string name="feedFirstMateSetNamed">%1$s · %2$s</string>
     <string name="feedFirstmateStepFiled">سُجّلت لنائب القبطان عند دمج %1$s، كما ذكرت بطاقة الدمج</string>
     <string name="feedFirstmateStepFiledWhy">سُجّلت لنائب القبطان عند دمج %1$s، كما ذكرت بطاقة الدمج: %2$s</string>
     <string name="feedGuidanceKeepsPlace">دمجك لـ\"%1$s\" محفوظ، ويبقى تغييره في مكانه. يُدمج حالما يقول فرد الطاقم إن كلماتك الأحدث تُبقي العمل الذي وافقت عليه كما هو.</string>
@@ -2795,6 +2811,7 @@
     <string name="feedNoChecksRecorded">المشروع %1$s · لا يشغّل فحوصات طلبات السحب، كما وجد فرد طاقم %2$s. تُدمج تغييراته دون انتظار الفحوصات.</string>
     <string name="feedNoted">ملاحظة: %1$s</string>
     <string name="feedPersonalized">نائب القبطان · خصّص: %1$s</string>
+    <string name="feedPersonalizedNamed">%1$s · خصّص: %2$s</string>
     <string name="feedProblem">مشكلة: %1$s</string>
     <string name="feedProblemFirstMateTold">حدث خطأ - أُبلغ نائب القبطان</string>
     <string name="feedProblemNamedFirstMateTold">%1$s - أُبلغ نائب القبطان</string>
@@ -2813,6 +2830,7 @@
     <string name="feedPullOpened">فُتح طلب سحب</string>
     <string name="feedReleased">أُصدرت خارج هذه المهمة</string>
     <string name="feedRemembered">نائب القبطان · تذكّر: %1$s</string>
+    <string name="feedRememberedNamed">%1$s · تذكّر: %2$s</string>
     <plurals name="feedRepairsCapped">
         <item quantity="zero">بعد %1$s محاولة إصلاح لم تنجح الفحوصات - سيسألك نائب القبطان عمّا تريد فعله</item>
         <item quantity="one">بعد %1$s محاولة إصلاح لم تنجح الفحوصات - سيسألك نائب القبطان عمّا تريد فعله</item>
@@ -3805,6 +3823,11 @@
         <item quantity="many">%1$s نموذجًا معروضًا إضافيًا بلا مستوى</item>
         <item quantity="other">%1$s نموذج معروض إضافي بلا مستوى</item>
     </plurals>
+    <string name="namesCaptain">القبطان</string>
+    <string name="namesCrewTogether">الطاقم</string>
+    <string name="namesCrewmate">فرد الطاقم</string>
+    <string name="namesCrewmateNumbered">%1$s %2$s</string>
+    <string name="namesFirstMate">نائب القبطان</string>
     <string name="noticeAskInProject">%1$s · %2$s</string>
     <string name="noticeReadyToMerge">جاهز للدمج</string>
     <string name="noticeReply">رد</string>
@@ -4686,6 +4709,7 @@
     <string name="phoneRecordFactRunsOn">تعمل على</string>
     <string name="phoneRecordFirstMatePending">لم يُبدِ نائب القبطان رأيه بعد.</string>
     <string name="phoneRecordFirstMateVerdict">نائب القبطان: %1$s</string>
+    <string name="phoneRecordFirstMateVerdictNamed">%1$s: %2$s</string>
     <string name="phoneRecordFoldFiled">سبب إدراجها</string>
     <plurals name="phoneRecordFoldFiledMessages">
         <item quantity="zero">سبب إدراجها و%1$s رسالة منك</item>
@@ -4915,6 +4939,7 @@
     <string name="phoneSceneComputerFallback">حاسوب</string>
     <string name="phoneSceneHint">اسحب للتصفح. يبدأ Shift-Command-C تصفح الطاقم، وتحرّكه مفاتيح الأسهم. يحدد Tab فرد طاقم، ويفتح Space مهمته، ويوقف Escape التصفح.</string>
     <string name="phoneSceneLabel">مشهد الطاقم</string>
+    <string name="phoneSceneLabelNamed">مشهد %1$s</string>
     <string name="phoneSceneNotBrowsing">لا يجري التصفح</string>
     <plurals name="phoneSceneProgramParts">
         <item quantity="zero">برنامج، %1$s جزء قيد التشغيل</item>
@@ -9586,7 +9611,9 @@
     <string name="shellGateFreshCheckPending">جارٍ الفحص...</string>
     <string name="shellGateFreshCheckTitle">افحص %1$s مجددًا للبدء</string>
     <string name="shellGateHomeTitle">مرحبًا بك على متن Infinitary أيها القبطان</string>
+    <string name="shellGateHomeTitleNamed">مرحبًا بك على متن Infinitary، %1$s</string>
     <string name="shellGateIntro">أنا نائب القبطان. سأساعدك في إدارة بقية الطاقم.</string>
+    <string name="shellGateIntroNamed">أنا %1$s. سأساعدك في إدارة بقية الطاقم.</string>
     <string name="shellGateMoveLater">يمكنك نقلي إلى حاسوب آخر لاحقًا من الإعدادات ← الأجهزة.</string>
     <string name="shellGateRecoveryTitle">إعداد نائب القبطان على هذا الحاسوب</string>
     <string name="shellGateRunLine">اربط اشتراكًا لنائب القبطان على %1$s. يُسجَّل الدخول إليه من هنا.</string>

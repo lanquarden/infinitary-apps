@@ -1,11 +1,13 @@
 {
   "crewAPart": "جزء",
   "crewFirstmateLabel": "نائب القبطان - {state}",
+  "crewFirstmateLabelNamed": "{name} - {state}",
   "crewLabelReview": "مراجعة: {name}",
   "crewLabels": "تسميات الطاقم",
   "crewNextComputers": "الحواسيب التالية",
   "crewNextProjects": "المشاريع التالية",
   "crewOrbitLabel": "الطاقم - {working} قيد العمل، {idle} خامل",
+  "crewOrbitLabelNamed": "{name} - {working} قيد العمل، {idle} خامل",
   "crewOutOfReach": "خارج المتناول",
   "crewPartsCount": "{finished} منتهٍ، {running} قيد التشغيل، {waiting} بالانتظار",
   "crewPreviousComputers": "الحواسيب السابقة",

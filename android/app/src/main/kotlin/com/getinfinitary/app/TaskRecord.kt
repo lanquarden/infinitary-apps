@@ -133,6 +133,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
     val palette = LocalPalette.current
     val scope = rememberCoroutineScope()
     val liveCards by session.cards.collectAsState()
+    val savedNames by session.savedNames.collectAsState()
     // The Files tab's thumbnails, kept while another tab shows.
     val thumbnails = remember { mutableStateMapOf<String, ImageBitmap>() }
     val board by session.taskBoard.collectAsState()
@@ -454,7 +455,7 @@ private fun InfoContent(session: PhoneSession, task: PhoneTask, now: Double, ope
         task.filing?.takeIf { task.status == "open" }?.let { filing ->
             Fact(PhoneMessages.`phoneRecordWhy`(), "task-record-why") {
                 Text(filing.why.ifEmpty { PhoneMessages.`phoneRecordNoReason`() }, style = PhoneFonts.callout, color = palette.text)
-                Text(filing.verdict?.let { PhoneMessages.`phoneRecordFirstMateVerdict`(`verdict` = it) } ?: PhoneMessages.`phoneRecordFirstMatePending`(),
+                Text(filing.verdict?.let { savedNames.filingVerdict(it) } ?: PhoneMessages.`phoneRecordFirstMatePending`(),
                     style = PhoneFonts.callout, color = palette.muted)
             }
         }
@@ -495,7 +496,7 @@ private fun InfoContent(session: PhoneSession, task: PhoneTask, now: Double, ope
         }
         facts.plan?.takeIf { it.items.isNotEmpty() }?.let { plan -> Progress(plan, task.id, now) }
         FactStrip(task, facts, now)
-        PhoneRecord.more(task)?.let { more ->
+        PhoneRecord.more(task, savedNames)?.let { more ->
             Fold(PhoneMessages.`phoneRecordMore`(), preview = more.preview, tag = "task-record-more") {
                 for (fact in more.facts) {
                     Fact(fact.term, "task-record-more-${fact.id}") {
@@ -647,7 +648,7 @@ private fun WordsFold(task: PhoneTask, now: Double) {
     task.filing?.takeIf { task.status != "open" }?.let { filing ->
         Fact(PhoneMessages.`phoneRecordWhyFiled`(), "task-record-why-filed") {
             Text(filing.why.ifEmpty { PhoneMessages.`phoneRecordNoReason`() }, style = PhoneFonts.callout, color = palette.secondary)
-            if (!closed) Text(filing.verdict?.let { PhoneMessages.`phoneRecordFirstMateVerdict`(`verdict` = it) } ?: PhoneMessages.`phoneRecordFirstMatePending`(),
+            if (!closed) Text(filing.verdict?.let { savedNames.filingVerdict(it) } ?: PhoneMessages.`phoneRecordFirstMatePending`(),
                 style = PhoneFonts.callout, color = palette.muted)
         }
     }
@@ -802,7 +803,7 @@ private fun CrewContent(session: PhoneSession, taskId: String, crew: PhoneCrew?,
         for (line in crew.lines) {
             Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2), modifier = Modifier.testTag("crew-line-${line.kind}")) {
                 if (line.kind == "sent" && line.from != "captain") {
-                    Text(if (line.from == "firstmate") PhoneRecordWords.crewFirstmate else PhoneRecordWords.crewApp, style = PhoneFonts.caption, color = palette.muted)
+                    Text(if (line.from == "firstmate") savedNames.firstMateWord else PhoneRecordWords.crewApp, style = PhoneFonts.caption, color = palette.muted)
                 }
                 if (line.sending) {
                     Text(PhoneMessages.`phoneCommonSendingEllipsis`(), style = PhoneFonts.micro, color = palette.muted, modifier = Modifier.testTag("crew-sending"))

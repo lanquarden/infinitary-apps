@@ -944,6 +944,9 @@
     </plurals>
     <string name="cardConsentUsesLine">使用 %1$s：%2$s</string>
     <string name="cardConsentUsesWhy">原因，用它自己的话说：“%1$s”</string>
+    <string name="cardContributorCrewmateNamedOn">%1$s 的%2$s</string>
+    <string name="cardContributorCrewmateOn">%1$s 的船员</string>
+    <string name="cardContributorFirstMate">你的大副</string>
     <string name="cardCreditsKeepWaiting">继续等待</string>
     <string name="cardCrewRefusedHeld">在你恢复之前，这个账户不会开始新的乘组工作，已在其上的乘组工作也会等待。暂停或移除账户仍在设置中进行。</string>
     <string name="cardCrewRefusedKeep">继续保留</string>
@@ -1182,6 +1185,7 @@
     <string name="cardRecordSpend">花费</string>
     <string name="cardRecordStillStarting">仍在启动。你可以继续工作。</string>
     <string name="cardRecordVerdict">大副：%1$s</string>
+    <string name="cardRecordVerdictNamed">%1$s：%2$s</string>
     <string name="cardRecordWaitsOn">等待</string>
     <string name="cardRecordWhy">原因</string>
     <string name="cardRecordYouSaid">你说了</string>
@@ -1732,11 +1736,13 @@
     <string name="correctionOfferYourCorrection">你的纠正</string>
     <string name="crewAPart">一个部分</string>
     <string name="crewFirstmateLabel">大副 - %1$s</string>
+    <string name="crewFirstmateLabelNamed">%1$s - %2$s</string>
     <string name="crewLabelReview">审查：%1$s</string>
     <string name="crewLabels">船员标签</string>
     <string name="crewNextComputers">下一组电脑</string>
     <string name="crewNextProjects">下一组项目</string>
     <string name="crewOrbitLabel">船员 - %2$s 个工作中，%1$s 个空闲</string>
+    <string name="crewOrbitLabelNamed">%2$s - %3$s 个工作中，%1$s 个空闲</string>
     <string name="crewOutOfReach">无法联系</string>
     <string name="crewPartsCount">%1$s 个已完成，%2$s 个运行中，%3$s 个等待中</string>
     <string name="crewPreviousComputers">上一组电脑</string>
@@ -2282,11 +2288,18 @@
     <string name="feedBuiltInPlace">已就地构建</string>
     <string name="feedByCaptain">船长 ·\u0020</string>
     <string name="feedByCaptainInPanel">船长，在 %1$s 面板中 ·\u0020</string>
+    <string name="feedByCaptainInPanelNamed">%1$s，在 %2$s 面板中 ·\u0020</string>
+    <string name="feedByCaptainNamed">%1$s ·\u0020</string>
     <string name="feedByFirstMate">大副 ·\u0020</string>
+    <string name="feedByFirstMateNamed">%1$s ·\u0020</string>
     <string name="feedCaptainImage">船长：图片</string>
+    <string name="feedCaptainImageNamed">%1$s：图片</string>
     <string name="feedCaptainSaid">船长：%1$s</string>
+    <string name="feedCaptainSaidNamed">%1$s：%2$s</string>
     <string name="feedCaptainSet">船长 · %1$s</string>
     <string name="feedCaptainSetInPanel">船长，在 %1$s 面板中 · %2$s</string>
+    <string name="feedCaptainSetInPanelNamed">%1$s，在 %2$s 面板中 · %3$s</string>
+    <string name="feedCaptainSetNamed">%1$s · %2$s</string>
     <string name="feedCareQuick">快速</string>
     <string name="feedCareReviewed">谨慎</string>
     <string name="feedCareStandard">默认</string>
@@ -2342,9 +2355,12 @@
     <string name="feedFirstMateMovedKeptConversation">你的大副已换到 %2$s (%1$s)；它保留原来的对话。</string>
     <string name="feedFirstMateMovedNewConversation">你的大副已换到 %2$s (%1$s)；它会在那里开始新对话。</string>
     <string name="feedFirstMateProblem">大副 · 问题：%1$s</string>
+    <string name="feedFirstMateProblemNamed">%1$s · 问题：%2$s</string>
     <string name="feedFirstMateRenewedInstructions">你的大副的指令已更改，所以它在 %2$s (%1$s) 上的新对话中继续。</string>
     <string name="feedFirstMateSaid">大副：%1$s</string>
+    <string name="feedFirstMateSaidNamed">%1$s：%2$s</string>
     <string name="feedFirstMateSet">大副 · %1$s</string>
+    <string name="feedFirstMateSetNamed">%1$s · %2$s</string>
     <string name="feedFirstmateStepFiled">%1$s 合并时，按其合并卡片所列，记为大副的任务</string>
     <string name="feedFirstmateStepFiledWhy">%1$s 合并时，按其合并卡片所列，记为大副的任务：%2$s</string>
     <string name="feedGuidanceKeepsPlace">你对“%1$s”的合并仍然保留，它的改动也保留原位。等船员说你的新话不改变你批准的工作后，它就会合并。</string>
@@ -2360,6 +2376,7 @@
     <string name="feedNoChecksRecorded">项目 %1$s · 不运行拉取请求检查，这是 %2$s 的船员发现的。它的改动不等检查就会合并。</string>
     <string name="feedNoted">已记下：%1$s</string>
     <string name="feedPersonalized">大副 · 已个性化：%1$s</string>
+    <string name="feedPersonalizedNamed">%1$s · 已个性化：%2$s</string>
     <string name="feedProblem">问题：%1$s</string>
     <string name="feedProblemFirstMateTold">出了点问题——已告知你的大副</string>
     <string name="feedProblemNamedFirstMateTold">%1$s——已告知你的大副</string>
@@ -2378,6 +2395,7 @@
     <string name="feedPullOpened">已创建拉取请求</string>
     <string name="feedReleased">已在此任务之外发布</string>
     <string name="feedRemembered">大副 · 已记住：%1$s</string>
+    <string name="feedRememberedNamed">%1$s · 已记住：%2$s</string>
     <plurals name="feedRepairsCapped">
         <item quantity="other">%1$s 次修复仍未让检查通过——你的大副会问你接下来怎么办</item>
     </plurals>
@@ -3235,6 +3253,11 @@
     <plurals name="modelWhyUnplaced">
         <item quantity="other">另有 %1$s 个提供的模型没有级别</item>
     </plurals>
+    <string name="namesCaptain">船长</string>
+    <string name="namesCrewTogether">船员</string>
+    <string name="namesCrewmate">船员</string>
+    <string name="namesCrewmateNumbered">%1$s %2$s</string>
+    <string name="namesFirstMate">大副</string>
     <string name="noticeAskInProject">%1$s · %2$s</string>
     <string name="noticeReadyToMerge">可以合并</string>
     <string name="noticeReply">回复</string>
@@ -3996,6 +4019,7 @@
     <string name="phoneRecordFactRunsOn">运行于</string>
     <string name="phoneRecordFirstMatePending">你的大副还没有表态。</string>
     <string name="phoneRecordFirstMateVerdict">大副：%1$s</string>
+    <string name="phoneRecordFirstMateVerdictNamed">%1$s：%2$s</string>
     <string name="phoneRecordFoldFiled">放入待办的原因</string>
     <plurals name="phoneRecordFoldFiledMessages">
         <item quantity="other">放入待办的原因和你的 %1$s 条消息</item>
@@ -4185,6 +4209,7 @@
     <string name="phoneSceneComputerFallback">电脑</string>
     <string name="phoneSceneHint">轻扫以浏览。Shift-Command-C 开始浏览船员；方向键平移视图。Tab 选择一位船员，Space 打开其任务，Escape 停止浏览。</string>
     <string name="phoneSceneLabel">船员场景</string>
+    <string name="phoneSceneLabelNamed">%1$s 场景</string>
     <string name="phoneSceneNotBrowsing">未在浏览</string>
     <plurals name="phoneSceneProgramParts">
         <item quantity="other">程序，%1$s 个部分正在运行</item>
@@ -8231,7 +8256,9 @@
     <string name="shellGateFreshCheckPending">正在检查...</string>
     <string name="shellGateFreshCheckTitle">再次检查 %1$s 即可开始</string>
     <string name="shellGateHomeTitle">欢迎登上 Infinitary，船长</string>
+    <string name="shellGateHomeTitleNamed">欢迎登上 Infinitary，%1$s</string>
     <string name="shellGateIntro">我是你的大副。我会帮你管理其余的船员。</string>
+    <string name="shellGateIntroNamed">我是%1$s。我会帮你管理其余的船员。</string>
     <string name="shellGateMoveLater">以后可以在“设置 → 设备”中把我搬到另一台电脑。</string>
     <string name="shellGateRecoveryTitle">在这台电脑上设置你的大副</string>
     <string name="shellGateRunLine">为 %1$s 上的大副连接一个订阅。它会从这里登录。</string>

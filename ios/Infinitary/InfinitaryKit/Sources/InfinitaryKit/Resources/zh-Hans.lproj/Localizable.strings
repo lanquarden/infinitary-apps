@@ -797,6 +797,9 @@
 "cardConsentUses" = "使用";
 "cardConsentUsesLine" = "使用 %1$@：%2$@";
 "cardConsentUsesWhy" = "原因，用它自己的话说：“%1$@”";
+"cardContributorCrewmateNamedOn" = "%1$@ 的%2$@";
+"cardContributorCrewmateOn" = "%1$@ 的船员";
+"cardContributorFirstMate" = "你的大副";
 "cardCreditsKeepWaiting" = "继续等待";
 "cardCrewRefusedHeld" = "在你恢复之前，这个账户不会开始新的乘组工作，已在其上的乘组工作也会等待。暂停或移除账户仍在设置中进行。";
 "cardCrewRefusedKeep" = "继续保留";
@@ -999,6 +1002,7 @@
 "cardRecordSpend" = "花费";
 "cardRecordStillStarting" = "仍在启动。你可以继续工作。";
 "cardRecordVerdict" = "大副：%1$@";
+"cardRecordVerdictNamed" = "%1$@：%2$@";
 "cardRecordWaitsOn" = "等待";
 "cardRecordWhy" = "原因";
 "cardRecordYouSaid" = "你说了";
@@ -1507,11 +1511,13 @@
 "correctionOfferYourCorrection" = "你的纠正";
 "crewAPart" = "一个部分";
 "crewFirstmateLabel" = "大副 - %1$@";
+"crewFirstmateLabelNamed" = "%1$@ - %2$@";
 "crewLabelReview" = "审查：%1$@";
 "crewLabels" = "船员标签";
 "crewNextComputers" = "下一组电脑";
 "crewNextProjects" = "下一组项目";
 "crewOrbitLabel" = "船员 - %2$@ 个工作中，%1$@ 个空闲";
+"crewOrbitLabelNamed" = "%2$@ - %3$@ 个工作中，%1$@ 个空闲";
 "crewOutOfReach" = "无法联系";
 "crewPartsCount" = "%1$@ 个已完成，%2$@ 个运行中，%3$@ 个等待中";
 "crewPreviousComputers" = "上一组电脑";
@@ -2021,11 +2027,18 @@
 "feedBuiltInPlace" = "已就地构建";
 "feedByCaptain" = "船长 · ";
 "feedByCaptainInPanel" = "船长，在 %1$@ 面板中 · ";
+"feedByCaptainInPanelNamed" = "%1$@，在 %2$@ 面板中 · ";
+"feedByCaptainNamed" = "%1$@ · ";
 "feedByFirstMate" = "大副 · ";
+"feedByFirstMateNamed" = "%1$@ · ";
 "feedCaptainImage" = "船长：图片";
+"feedCaptainImageNamed" = "%1$@：图片";
 "feedCaptainSaid" = "船长：%1$@";
+"feedCaptainSaidNamed" = "%1$@：%2$@";
 "feedCaptainSet" = "船长 · %1$@";
 "feedCaptainSetInPanel" = "船长，在 %1$@ 面板中 · %2$@";
+"feedCaptainSetInPanelNamed" = "%1$@，在 %2$@ 面板中 · %3$@";
+"feedCaptainSetNamed" = "%1$@ · %2$@";
 "feedCareQuick" = "快速";
 "feedCareReviewed" = "谨慎";
 "feedCareStandard" = "默认";
@@ -2078,9 +2091,12 @@
 "feedFirstMateMovedKeptConversation" = "你的大副已换到 %2$@ (%1$@)；它保留原来的对话。";
 "feedFirstMateMovedNewConversation" = "你的大副已换到 %2$@ (%1$@)；它会在那里开始新对话。";
 "feedFirstMateProblem" = "大副 · 问题：%1$@";
+"feedFirstMateProblemNamed" = "%1$@ · 问题：%2$@";
 "feedFirstMateRenewedInstructions" = "你的大副的指令已更改，所以它在 %2$@ (%1$@) 上的新对话中继续。";
 "feedFirstMateSaid" = "大副：%1$@";
+"feedFirstMateSaidNamed" = "%1$@：%2$@";
 "feedFirstMateSet" = "大副 · %1$@";
+"feedFirstMateSetNamed" = "%1$@ · %2$@";
 "feedFirstmateStepFiled" = "%1$@ 合并时，按其合并卡片所列，记为大副的任务";
 "feedFirstmateStepFiledWhy" = "%1$@ 合并时，按其合并卡片所列，记为大副的任务：%2$@";
 "feedGuidanceKeepsPlace" = "你对“%1$@”的合并仍然保留，它的改动也保留原位。等船员说你的新话不改变你批准的工作后，它就会合并。";
@@ -2096,6 +2112,7 @@
 "feedNoChecksRecorded" = "项目 %1$@ · 不运行拉取请求检查，这是 %2$@ 的船员发现的。它的改动不等检查就会合并。";
 "feedNoted" = "已记下：%1$@";
 "feedPersonalized" = "大副 · 已个性化：%1$@";
+"feedPersonalizedNamed" = "%1$@ · 已个性化：%2$@";
 "feedProblem" = "问题：%1$@";
 "feedProblemFirstMateTold" = "出了点问题——已告知你的大副";
 "feedProblemNamedFirstMateTold" = "%1$@——已告知你的大副";
@@ -2114,6 +2131,7 @@
 "feedPullOpened" = "已创建拉取请求";
 "feedReleased" = "已在此任务之外发布";
 "feedRemembered" = "大副 · 已记住：%1$@";
+"feedRememberedNamed" = "%1$@ · 已记住：%2$@";
 "feedReported" = "已汇报：%1$@";
 "feedReportedBare" = "已汇报";
 "feedRepositoryMoved" = "已移到 %1$@ 仓库";
@@ -2890,6 +2908,11 @@
 "modelWhyStepDifficulty" = "2 难度";
 "modelWhyStepKind" = "1 类型";
 "modelWhyStepModel" = "3 模型";
+"namesCaptain" = "船长";
+"namesCrewTogether" = "船员";
+"namesCrewmate" = "船员";
+"namesCrewmateNumbered" = "%1$@ %2$@";
+"namesFirstMate" = "大副";
 "noticeAskInProject" = "%1$@ · %2$@";
 "noticeReadyToMerge" = "可以合并";
 "noticeReply" = "回复";
@@ -3579,6 +3602,7 @@
 "phoneRecordFactRunsOn" = "运行于";
 "phoneRecordFirstMatePending" = "你的大副还没有表态。";
 "phoneRecordFirstMateVerdict" = "大副：%1$@";
+"phoneRecordFirstMateVerdictNamed" = "%1$@：%2$@";
 "phoneRecordFoldFiled" = "放入待办的原因";
 "phoneRecordFoldFiledPlan" = "放入待办的原因和为什么没有计划";
 "phoneRecordFoldPlan" = "为什么没有计划";
@@ -3744,6 +3768,7 @@
 "phoneSceneComputerFallback" = "电脑";
 "phoneSceneHint" = "轻扫以浏览。Shift-Command-C 开始浏览船员；方向键平移视图。Tab 选择一位船员，Space 打开其任务，Escape 停止浏览。";
 "phoneSceneLabel" = "船员场景";
+"phoneSceneLabelNamed" = "%1$@ 场景";
 "phoneSceneNotBrowsing" = "未在浏览";
 "phoneSceneSelected" = "已选中，%1$@";
 "phoneSceneWaitingBatchCheck" = "正在等待批量检查";
@@ -7415,7 +7440,9 @@
 "shellGateFreshCheckPending" = "正在检查...";
 "shellGateFreshCheckTitle" = "再次检查 %1$@ 即可开始";
 "shellGateHomeTitle" = "欢迎登上 Infinitary，船长";
+"shellGateHomeTitleNamed" = "欢迎登上 Infinitary，%1$@";
 "shellGateIntro" = "我是你的大副。我会帮你管理其余的船员。";
+"shellGateIntroNamed" = "我是%1$@。我会帮你管理其余的船员。";
 "shellGateMoveLater" = "以后可以在“设置 → 设备”中把我搬到另一台电脑。";
 "shellGateRecoveryTitle" = "在这台电脑上设置你的大副";
 "shellGateRunLine" = "为 %1$@ 上的大副连接一个订阅。它会从这里登录。";

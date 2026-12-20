@@ -944,6 +944,9 @@
     </plurals>
     <string name="cardConsentUsesLine">%1$s 사용: %2$s</string>
     <string name="cardConsentUsesWhy">이유(패널의 말): “%1$s”</string>
+    <string name="cardContributorCrewmateNamedOn">%1$s의 %2$s</string>
+    <string name="cardContributorCrewmateOn">%1$s의 선원</string>
+    <string name="cardContributorFirstMate">당신의 일등항해사</string>
     <string name="cardCreditsKeepWaiting">계속 기다리기</string>
     <string name="cardCrewRefusedHeld">다시 시작할 때까지 이 계정에서는 새 크루 작업이 시작되지 않고, 이미 이 계정에서 진행 중인 크루 작업도 기다립니다. 계정 일시 중지나 제거는 계속 설정에서 합니다.</string>
     <string name="cardCrewRefusedKeep">보류 유지</string>
@@ -1182,6 +1185,7 @@
     <string name="cardRecordSpend">사용 비용</string>
     <string name="cardRecordStillStarting">아직 시작하는 중이에요. 계속 작업해도 돼요.</string>
     <string name="cardRecordVerdict">일등항해사: %1$s</string>
+    <string name="cardRecordVerdictNamed">%1$s: %2$s</string>
     <string name="cardRecordWaitsOn">기다리는 작업</string>
     <string name="cardRecordWhy">이유</string>
     <string name="cardRecordYouSaid">내가 한 말</string>
@@ -1732,11 +1736,13 @@
     <string name="correctionOfferYourCorrection">내가 한 수정</string>
     <string name="crewAPart">부분</string>
     <string name="crewFirstmateLabel">일등항해사 - %1$s</string>
+    <string name="crewFirstmateLabelNamed">%1$s - %2$s</string>
     <string name="crewLabelReview">검토: %1$s</string>
     <string name="crewLabels">선원 라벨</string>
     <string name="crewNextComputers">다음 컴퓨터</string>
     <string name="crewNextProjects">다음 프로젝트</string>
     <string name="crewOrbitLabel">선원들 - 작업 중 %2$s, 대기 %1$s</string>
+    <string name="crewOrbitLabelNamed">%2$s - 작업 중 %3$s, 대기 %1$s</string>
     <string name="crewOutOfReach">연락 닿지 않음</string>
     <string name="crewPartsCount">끝남 %1$s, 실행 중 %2$s, 대기 %3$s</string>
     <string name="crewPreviousComputers">이전 컴퓨터</string>
@@ -2282,11 +2288,18 @@
     <string name="feedBuiltInPlace">그 자리에서 만듦</string>
     <string name="feedByCaptain">선장 ·\u0020</string>
     <string name="feedByCaptainInPanel">선장, %1$s 패널에서 ·\u0020</string>
+    <string name="feedByCaptainInPanelNamed">%1$s, %2$s 패널에서 ·\u0020</string>
+    <string name="feedByCaptainNamed">%1$s ·\u0020</string>
     <string name="feedByFirstMate">일등항해사 ·\u0020</string>
+    <string name="feedByFirstMateNamed">%1$s ·\u0020</string>
     <string name="feedCaptainImage">선장: 이미지</string>
+    <string name="feedCaptainImageNamed">%1$s: 이미지</string>
     <string name="feedCaptainSaid">선장: %1$s</string>
+    <string name="feedCaptainSaidNamed">%1$s: %2$s</string>
     <string name="feedCaptainSet">선장 · %1$s</string>
     <string name="feedCaptainSetInPanel">선장, %1$s 패널에서 · %2$s</string>
+    <string name="feedCaptainSetInPanelNamed">%1$s, %2$s 패널에서 · %3$s</string>
+    <string name="feedCaptainSetNamed">%1$s · %2$s</string>
     <string name="feedCareQuick">빠르게</string>
     <string name="feedCareReviewed">신중하게</string>
     <string name="feedCareStandard">기본</string>
@@ -2342,9 +2355,12 @@
     <string name="feedFirstMateMovedKeptConversation">일등항해사가 %2$s (%1$s)(으)로 옮겼어요. 대화는 그대로 이어져요.</string>
     <string name="feedFirstMateMovedNewConversation">일등항해사가 %2$s (%1$s)(으)로 옮겼어요. 그곳에서 새 대화를 시작해요.</string>
     <string name="feedFirstMateProblem">일등항해사 · 문제: %1$s</string>
+    <string name="feedFirstMateProblemNamed">%1$s · 문제: %2$s</string>
     <string name="feedFirstMateRenewedInstructions">일등항해사의 지침이 바뀌어 %2$s (%1$s)에서 새 대화로 이어가요.</string>
     <string name="feedFirstMateSaid">일등항해사: %1$s</string>
+    <string name="feedFirstMateSaidNamed">%1$s: %2$s</string>
     <string name="feedFirstMateSet">일등항해사 · %1$s</string>
+    <string name="feedFirstMateSetNamed">%1$s · %2$s</string>
     <string name="feedFirstmateStepFiled">%1$s 병합 때 병합 카드에 적힌 대로 일등항해사의 일로 등록함</string>
     <string name="feedFirstmateStepFiledWhy">%1$s 병합 때 병합 카드에 적힌 대로 일등항해사의 일로 등록함: %2$s</string>
     <string name="feedGuidanceKeepsPlace">\"%1$s\" 병합은 유지되고, 그 변경은 자리를 지켜요. 선원이 선장님의 새 말이 승인한 작업을 바꾸지 않는다고 답하면 병합돼요.</string>
@@ -2360,6 +2376,7 @@
     <string name="feedNoChecksRecorded">프로젝트 %1$s · %2$s의 선원이 확인한 대로 끌어오기 요청 검사를 실행하지 않아요. 변경은 검사를 기다리지 않고 병합돼요.</string>
     <string name="feedNoted">기록함: %1$s</string>
     <string name="feedPersonalized">일등항해사 · 맞춤 설정: %1$s</string>
+    <string name="feedPersonalizedNamed">%1$s · 맞춤 설정: %2$s</string>
     <string name="feedProblem">문제: %1$s</string>
     <string name="feedProblemFirstMateTold">문제가 생겼어요. 일등항해사에게 알렸어요</string>
     <string name="feedProblemNamedFirstMateTold">%1$s. 일등항해사에게 알렸어요</string>
@@ -2378,6 +2395,7 @@
     <string name="feedPullOpened">끌어오기 요청을 열었어요</string>
     <string name="feedReleased">이 작업 밖에서 릴리스됨</string>
     <string name="feedRemembered">일등항해사 · 기억함: %1$s</string>
+    <string name="feedRememberedNamed">%1$s · 기억함: %2$s</string>
     <plurals name="feedRepairsCapped">
         <item quantity="other">%1$s번 고쳤지만 검사를 통과하지 못했어요 - 일등항해사가 어떻게 할지 물어볼 거예요</item>
     </plurals>
@@ -3235,6 +3253,11 @@
     <plurals name="modelWhyUnplaced">
         <item quantity="other">제공된 다른 모델 %1$s개는 수준이 없어요</item>
     </plurals>
+    <string name="namesCaptain">선장</string>
+    <string name="namesCrewTogether">선원들</string>
+    <string name="namesCrewmate">선원</string>
+    <string name="namesCrewmateNumbered">%1$s %2$s</string>
+    <string name="namesFirstMate">일등항해사</string>
     <string name="noticeAskInProject">%1$s · %2$s</string>
     <string name="noticeReadyToMerge">병합 준비 완료</string>
     <string name="noticeReply">답장</string>
@@ -3996,6 +4019,7 @@
     <string name="phoneRecordFactRunsOn">실행 위치</string>
     <string name="phoneRecordFirstMatePending">일등항해사가 아직 말하지 않았어요.</string>
     <string name="phoneRecordFirstMateVerdict">일등항해사: %1$s</string>
+    <string name="phoneRecordFirstMateVerdictNamed">%1$s: %2$s</string>
     <string name="phoneRecordFoldFiled">등록한 이유</string>
     <plurals name="phoneRecordFoldFiledMessages">
         <item quantity="other">등록한 이유와 내 메시지 %1$s개</item>
@@ -4185,6 +4209,7 @@
     <string name="phoneSceneComputerFallback">컴퓨터</string>
     <string name="phoneSceneHint">쓸어서 둘러보세요. Shift-Command-C로 선원 둘러보기를 시작하고 화살표 키로 이동해요. Tab으로 선원을 선택하고, Space로 그 작업을 열고, Escape로 둘러보기를 멈춰요.</string>
     <string name="phoneSceneLabel">선원 장면</string>
+    <string name="phoneSceneLabelNamed">%1$s 장면</string>
     <string name="phoneSceneNotBrowsing">둘러보지 않음</string>
     <plurals name="phoneSceneProgramParts">
         <item quantity="other">프로그램, 실행 중인 부분 %1$s개</item>
@@ -8231,7 +8256,9 @@
     <string name="shellGateFreshCheckPending">확인 중...</string>
     <string name="shellGateFreshCheckTitle">시작하려면 %1$s을(를) 다시 확인하세요</string>
     <string name="shellGateHomeTitle">Infinitary에 승선한 걸 환영해요, 선장님</string>
+    <string name="shellGateHomeTitleNamed">Infinitary에 승선한 걸 환영해요, %1$s</string>
     <string name="shellGateIntro">저는 일등항해사예요. 나머지 선원들을 관리하는 일을 도와드릴게요.</string>
+    <string name="shellGateIntroNamed">저는 %1$s입니다. 나머지 선원들을 관리하는 일을 도와드릴게요.</string>
     <string name="shellGateMoveLater">나중에 설정 → 기기에서 저를 다른 컴퓨터로 옮길 수 있어요.</string>
     <string name="shellGateRecoveryTitle">이 컴퓨터에 일등항해사를 설정하세요</string>
     <string name="shellGateRunLine">%1$s의 일등항해사를 위해 하나를 연결하세요. 로그인은 여기서 해요.</string>

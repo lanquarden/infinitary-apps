@@ -1,6 +1,8 @@
+import { firstMateLabel } from "@shared/displayNames";
 import * as m from "@shared/i18n/messages.generated";
 import { PINNED_MARK_LABEL } from "@shared/taskPin";
 import { taskStatusLabel } from "@shared/taskPresentation";
+import { savedNamesNow } from "../../app/savedNames";
 import { PinGlyph } from "../../design/core/PinGlyph";
 import { TaskFactRows } from "../../design/core/TaskFacts";
 import { TaskStatusMark } from "../../design/core/TaskStatusMark";
@@ -116,7 +118,7 @@ function FilingVerdict({ verdict }: { verdict: string | undefined }) {
   return (
     <div className="row">
       <div className="label" data-task-fact-label="">
-        {m.crewSummaryFirstmate()}
+        {firstMateLabel(savedNamesNow())}
       </div>
       <div className="title" data-task-fact="filing-verdict">
         {verdict}

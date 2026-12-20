@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "saved-names-screen",
+      "kind": "feature",
+      "area": "settings",
+      "title": "See your saved names in labels, greetings and the crew animation",
+      "body": "When you save names under Settings → General → Names, the short role labels, the first-run greeting, the crew animation's labels, Activity lines and card authors use them across the desktop and phone apps, in every language. Numbered crewmates keep their number, such as Manolito 7. Leaving a field blank keeps the localized role word. Past messages and ordinary role prose keep their words, and “first mate” and the roles themselves are not renamed.",
+      "noPicture": "Saved names replace words in existing labels and greetings; no new screen or control is added to photograph.",
+      "docsSite": ["settings"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

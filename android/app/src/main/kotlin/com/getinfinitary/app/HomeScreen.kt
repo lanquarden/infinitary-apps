@@ -583,6 +583,7 @@ internal fun CardPage(
     val takesAttachments by session.homeTakesChoiceAttachments.collectAsState()
     val sets by session.homeTakesPictureSets.collectAsState()
     val threads by session.threads.collectAsState()
+    val savedNames by session.savedNames.collectAsState()
     var height by remember { mutableIntStateOf(0) }
     // The body's height as it last drew, kept with the page: a page made again holds the body's place at that height until
     // its body draws, so the card is as tall as it was when its place comes back (`KeepCardPlace`).
@@ -1393,7 +1394,7 @@ internal fun CardPage(
                     if (!card.isPast && CardSound.clip?.cardId == card.id) CardSoundStrip()
                     // A card's files, open or past, each with Open, from its latest version (INF-9315 part 1).
                     PhoneCardFile.list(card.value["files"]).takeIf { it.isNotEmpty() }?.let { CardFileRows(session, card.id, it) }
-                    if (messages.isNotEmpty()) ThreadCue(messages, working, unread) { turnOver(true) }
+                    if (messages.isNotEmpty()) ThreadCue(messages, working, unread, savedNames) { turnOver(true) }
                     ask?.let { SecretAskFields(it, secretValues, enabled, onValue = { field, value -> secretValues = secretValues + (field to value) }, onKeep = { keepSecrets(it) }) }
                     bring?.let { b ->
                         BringRows(b, ticks, bringNote(secrets, card, computer), enabled) { row ->

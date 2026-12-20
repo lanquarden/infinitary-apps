@@ -443,6 +443,7 @@
   "phoneRecordFactRunsOn": "Roda em",
   "phoneRecordFirstMatePending": "Seu imediato ainda não disse.",
   "phoneRecordFirstMateVerdict": "Imediato: {verdict}",
+  "phoneRecordFirstMateVerdictNamed": "{name}: {verdict}",
   "phoneRecordFoldFiled": "Por que foi registrada",
   "phoneRecordFoldFiledMessages": {
     "plural": "count",
@@ -656,6 +657,7 @@
   "phoneSceneComputerFallback": "Computador",
   "phoneSceneHint": "Deslize para navegar. Shift-Command-C começa a navegar pela tripulação; as setas a deslocam. Tab seleciona um tripulante, Espaço abre a tarefa dele e Esc para de navegar.",
   "phoneSceneLabel": "Cena da tripulação",
+  "phoneSceneLabelNamed": "Cena de {name}",
   "phoneSceneNotBrowsing": "Sem navegar",
   "phoneSceneProgramParts": {
     "plural": "count",

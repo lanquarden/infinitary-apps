@@ -1,11 +1,13 @@
 {
   "crewAPart": "Часть",
   "crewFirstmateLabel": "Старпом — {state}",
+  "crewFirstmateLabelNamed": "{name} — {state}",
   "crewLabelReview": "Ревью: {name}",
   "crewLabels": "Подписи экипажа",
   "crewNextComputers": "Следующие компьютеры",
   "crewNextProjects": "Следующие проекты",
   "crewOrbitLabel": "Экипаж — работают: {working}, свободны: {idle}",
+  "crewOrbitLabelNamed": "{name} — работают: {working}, свободны: {idle}",
   "crewOutOfReach": "Вне досягаемости",
   "crewPartsCount": "Завершено: {finished}, выполняется: {running}, ждёт: {waiting}",
   "crewPreviousComputers": "Предыдущие компьютеры",

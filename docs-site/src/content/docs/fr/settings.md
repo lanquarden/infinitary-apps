@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "68f0531d5b016c12"
   "#general":
-    "7bd7e01a5bd4c9df"
+    "0fe871c45da0972e"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -100,6 +100,7 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 - **Noms** enregistre des noms facultatifs pour vous, votre second, un équipier et toute l’équipe ; laissez un champ vide pour garder la valeur par défaut.
   Avant d’enregistrer, il explique où voyagent les noms : votre second les partage entre vos ordinateurs et téléphones connectés et les transmet aux modèles qui écrivent ou parlent pour vous, y compris les équipiers pris en charge et la voix en direct ; Antigravity ne reçoit que les libellés de l’écran ; utilisez des surnoms si vous préférez la confidentialité.
   Les noms changent l’apparence des personnes dans l’application, pas la personnalité de votre second, les autorisations, les descriptions de rôle ni les messages passés.
+  Les noms enregistrés remplacent les courtes étiquettes de rôle, les salutations, les étiquettes de l’animation de l’équipage, l’activité et les lignes d’auteur des cartes dans les applications pour ordinateur et téléphone ; le nom commun « second » et les rôles eux-mêmes restent inchangés.
 
 Sur un ordinateur que gère votre organisation, Général affiche aussi **Défini par votre organisation** : ce que sa stratégie désactive, et d’où vient chaque réglage.
 Rien n’y peut être modifié dans l’app ; voir [Gérer Infinitary dans votre organisation](/fr/manage-in-your-organization/).

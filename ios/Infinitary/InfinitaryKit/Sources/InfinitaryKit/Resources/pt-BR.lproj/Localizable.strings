@@ -797,6 +797,9 @@
 "cardConsentUses" = "Usa";
 "cardConsentUsesLine" = "Usa %1$@: %2$@";
 "cardConsentUsesWhy" = "Por quê, nas palavras dele: “%1$@”";
+"cardContributorCrewmateNamedOn" = "%2$@ em %1$@";
+"cardContributorCrewmateOn" = "o tripulante em %1$@";
+"cardContributorFirstMate" = "seu imediato";
 "cardCreditsKeepWaiting" = "Continuar esperando";
 "cardCrewRefusedHeld" = "Nenhum trabalho novo da tripulação começa nesta conta, e o que já está nela espera, até você retomá-la. Pausar ou remover a conta continua nos Ajustes.";
 "cardCrewRefusedKeep" = "Manter retida";
@@ -999,6 +1002,7 @@
 "cardRecordSpend" = "Gasto";
 "cardRecordStillStarting" = "Ainda começando. Você pode continuar trabalhando.";
 "cardRecordVerdict" = "Imediato: %1$@";
+"cardRecordVerdictNamed" = "%1$@: %2$@";
 "cardRecordWaitsOn" = "Aguarda";
 "cardRecordWhy" = "Por quê";
 "cardRecordYouSaid" = "Você disse";
@@ -1507,11 +1511,13 @@
 "correctionOfferYourCorrection" = "Sua correção";
 "crewAPart" = "Uma parte";
 "crewFirstmateLabel" = "Imediato - %1$@";
+"crewFirstmateLabelNamed" = "%1$@ - %2$@";
 "crewLabelReview" = "Revisão: %1$@";
 "crewLabels" = "Rótulos da tripulação";
 "crewNextComputers" = "Próximos computadores";
 "crewNextProjects" = "Próximos projetos";
 "crewOrbitLabel" = "Tripulação - %2$@ trabalhando, %1$@ ociosos";
+"crewOrbitLabelNamed" = "%2$@ - %3$@ trabalhando, %1$@ ociosos";
 "crewOutOfReach" = "Fora de alcance";
 "crewPartsCount" = "%1$@ concluídas, %2$@ em execução, %3$@ aguardando";
 "crewPreviousComputers" = "Computadores anteriores";
@@ -2021,11 +2027,18 @@
 "feedBuiltInPlace" = "Feita no local";
 "feedByCaptain" = "Capitão · ";
 "feedByCaptainInPanel" = "Capitão, no painel %1$@ · ";
+"feedByCaptainInPanelNamed" = "%1$@, no painel %2$@ · ";
+"feedByCaptainNamed" = "%1$@ · ";
 "feedByFirstMate" = "Imediato · ";
+"feedByFirstMateNamed" = "%1$@ · ";
 "feedCaptainImage" = "Capitão: imagem";
+"feedCaptainImageNamed" = "%1$@: imagem";
 "feedCaptainSaid" = "Capitão: %1$@";
+"feedCaptainSaidNamed" = "%1$@: %2$@";
 "feedCaptainSet" = "Capitão · %1$@";
 "feedCaptainSetInPanel" = "Capitão, no painel %1$@ · %2$@";
+"feedCaptainSetInPanelNamed" = "%1$@, no painel %2$@ · %3$@";
+"feedCaptainSetNamed" = "%1$@ · %2$@";
 "feedCareQuick" = "Rápido";
 "feedCareReviewed" = "Cuidadoso";
 "feedCareStandard" = "Padrão";
@@ -2078,9 +2091,12 @@
 "feedFirstMateMovedKeptConversation" = "Seu imediato passou para %2$@ (%1$@); ele mantém a conversa.";
 "feedFirstMateMovedNewConversation" = "Seu imediato passou para %2$@ (%1$@); ele começa uma nova conversa lá.";
 "feedFirstMateProblem" = "Imediato · problema: %1$@";
+"feedFirstMateProblemNamed" = "%1$@ · problema: %2$@";
 "feedFirstMateRenewedInstructions" = "As instruções do seu imediato mudaram, então ele continua em uma nova conversa em %2$@ (%1$@).";
 "feedFirstMateSaid" = "Imediato: %1$@";
+"feedFirstMateSaidNamed" = "%1$@: %2$@";
 "feedFirstMateSet" = "Imediato · %1$@";
+"feedFirstMateSetNamed" = "%1$@ · %2$@";
 "feedFirstmateStepFiled" = "Registrada para seu imediato quando %1$@ foi mesclada, como o cartão de mesclagem listava";
 "feedFirstmateStepFiledWhy" = "Registrada para seu imediato quando %1$@ foi mesclada, como o cartão de mesclagem listava: %2$@";
 "feedGuidanceKeepsPlace" = "Sua mesclagem de \"%1$@\" continua mantida, e a alteração mantém seu lugar. Ela é mesclada assim que o tripulante disser que suas palavras mais recentes deixam o trabalho aprovado como estava.";
@@ -2096,6 +2112,7 @@
 "feedNoChecksRecorded" = "Projeto %1$@ · não roda verificações nas solicitações de pull, como o tripulante de %2$@ constatou. Suas alterações são mescladas sem esperar verificações.";
 "feedNoted" = "Anotado: %1$@";
 "feedPersonalized" = "Imediato · personalizou: %1$@";
+"feedPersonalizedNamed" = "%1$@ · personalizou: %2$@";
 "feedProblem" = "Problema: %1$@";
 "feedProblemFirstMateTold" = "algo deu errado - seu imediato foi avisado";
 "feedProblemNamedFirstMateTold" = "%1$@ - seu imediato foi avisado";
@@ -2114,6 +2131,7 @@
 "feedPullOpened" = "Abriu uma solicitação de pull";
 "feedReleased" = "Publicada fora desta tarefa";
 "feedRemembered" = "Imediato · lembrou: %1$@";
+"feedRememberedNamed" = "%1$@ · lembrou: %2$@";
 "feedReported" = "Relatou: %1$@";
 "feedReportedBare" = "Relatou";
 "feedRepositoryMoved" = "Movida para o repositório %1$@";
@@ -2890,6 +2908,11 @@
 "modelWhyStepDifficulty" = "2 Dificuldade";
 "modelWhyStepKind" = "1 Tipo";
 "modelWhyStepModel" = "3 Modelo";
+"namesCaptain" = "Capitão";
+"namesCrewTogether" = "Tripulação";
+"namesCrewmate" = "Tripulante";
+"namesCrewmateNumbered" = "%1$@ %2$@";
+"namesFirstMate" = "Imediato";
 "noticeAskInProject" = "%1$@ · %2$@";
 "noticeReadyToMerge" = "Pronto para mesclar";
 "noticeReply" = "Resposta";
@@ -3579,6 +3602,7 @@
 "phoneRecordFactRunsOn" = "Roda em";
 "phoneRecordFirstMatePending" = "Seu imediato ainda não disse.";
 "phoneRecordFirstMateVerdict" = "Imediato: %1$@";
+"phoneRecordFirstMateVerdictNamed" = "%1$@: %2$@";
 "phoneRecordFoldFiled" = "Por que foi registrada";
 "phoneRecordFoldFiledPlan" = "Por que foi registrada e por que não houve plano";
 "phoneRecordFoldPlan" = "Por que não houve plano";
@@ -3744,6 +3768,7 @@
 "phoneSceneComputerFallback" = "Computador";
 "phoneSceneHint" = "Deslize para navegar. Shift-Command-C começa a navegar pela tripulação; as setas a deslocam. Tab seleciona um tripulante, Espaço abre a tarefa dele e Esc para de navegar.";
 "phoneSceneLabel" = "Cena da tripulação";
+"phoneSceneLabelNamed" = "Cena de %1$@";
 "phoneSceneNotBrowsing" = "Sem navegar";
 "phoneSceneSelected" = "Selecionado, %1$@";
 "phoneSceneWaitingBatchCheck" = "Aguardando a verificação em lote";
@@ -7415,7 +7440,9 @@
 "shellGateFreshCheckPending" = "Verificando...";
 "shellGateFreshCheckTitle" = "Verifique %1$@ de novo para começar";
 "shellGateHomeTitle" = "Bem-vindo a bordo do Infinitary, capitão";
+"shellGateHomeTitleNamed" = "Bem-vindo a bordo do Infinitary, %1$@";
 "shellGateIntro" = "Sou seu imediato. Vou ajudar você a comandar o resto da tripulação.";
+"shellGateIntroNamed" = "Sou %1$@. Vou ajudar você a comandar o resto da tripulação.";
 "shellGateMoveLater" = "Você pode me mudar para outro computador depois, em Ajustes → Dispositivos.";
 "shellGateRecoveryTitle" = "Configure seu imediato neste computador";
 "shellGateRunLine" = "Conecte uma para o seu imediato em %1$@. O login é feito daqui.";

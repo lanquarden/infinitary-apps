@@ -1,3 +1,4 @@
+import { crewmateLabel } from "@shared/displayNames";
 import * as m from "@shared/i18n/messages.generated";
 import {
   ACTIVITY_TAB_LABEL,
@@ -7,6 +8,7 @@ import {
 } from "@shared/taskBrowser";
 import { taskFilesOf } from "@shared/taskFiles";
 import type { TaskDetail, TaskView } from "@shared/tasks";
+import { savedNamesNow } from "../app/savedNames";
 import { type RecordView, taskEntryFrom } from "../app/stack";
 import { useShellStore } from "../app/store";
 
@@ -66,7 +68,7 @@ export const ACTIVITY_TAB: TaskTab = {
 export const CREWMATE_TAB: TaskTab = {
   kind: "crewmate",
   get label() {
-    return m.taskTabCrewmate();
+    return crewmateLabel(savedNamesNow());
   },
 };
 

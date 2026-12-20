@@ -1088,6 +1088,9 @@
     </plurals>
     <string name="cardConsentUsesLine">Używa integracji %1$s: %2$s</string>
     <string name="cardConsentUsesWhy">Dlaczego, jej słowami: „%1$s”</string>
+    <string name="cardContributorCrewmateNamedOn">%2$s przy %1$s</string>
+    <string name="cardContributorCrewmateOn">członek załogi przy %1$s</string>
+    <string name="cardContributorFirstMate">twój pierwszy oficer</string>
     <string name="cardCreditsKeepWaiting">Czekaj dalej</string>
     <string name="cardCrewRefusedHeld">Na tym koncie nie rusza żadna nowa praca załogi, a ta, która już na nim jest, czeka, dopóki jej nie wznowisz. Zapauzowanie lub usunięcie konta pozostaje w Ustawieniach.</string>
     <string name="cardCrewRefusedKeep">Zostaw zablokowane</string>
@@ -1362,6 +1365,7 @@
     <string name="cardRecordSpend">Wydatki</string>
     <string name="cardRecordStillStarting">Nadal się uruchamia. Możesz pracować dalej.</string>
     <string name="cardRecordVerdict">Pierwszy oficer: %1$s</string>
+    <string name="cardRecordVerdictNamed">%1$s: %2$s</string>
     <string name="cardRecordWaitsOn">Czeka na</string>
     <string name="cardRecordWhy">Dlaczego</string>
     <string name="cardRecordYouSaid">Twoje słowa</string>
@@ -1954,11 +1958,13 @@
     <string name="correctionOfferYourCorrection">Twoja poprawka</string>
     <string name="crewAPart">Część</string>
     <string name="crewFirstmateLabel">Pierwszy oficer – %1$s</string>
+    <string name="crewFirstmateLabelNamed">%1$s – %2$s</string>
     <string name="crewLabelReview">Recenzja: %1$s</string>
     <string name="crewLabels">Podpisy załogi</string>
     <string name="crewNextComputers">Następne komputery</string>
     <string name="crewNextProjects">Następne projekty</string>
     <string name="crewOrbitLabel">Załoga – pracujący: %2$s, bezczynni: %1$s</string>
+    <string name="crewOrbitLabelNamed">%2$s – pracujący: %3$s, bezczynni: %1$s</string>
     <string name="crewOutOfReach">Poza zasięgiem</string>
     <string name="crewPartsCount">ukończone: %1$s, działające: %2$s, oczekujące: %3$s</string>
     <string name="crewPreviousComputers">Poprzednie komputery</string>
@@ -2540,11 +2546,18 @@
     <string name="feedBuiltInPlace">Zbudowane bezpośrednio w folderze</string>
     <string name="feedByCaptain">Kapitan ·\u0020</string>
     <string name="feedByCaptainInPanel">Kapitan, w panelu %1$s ·\u0020</string>
+    <string name="feedByCaptainInPanelNamed">%1$s, w panelu %2$s ·\u0020</string>
+    <string name="feedByCaptainNamed">%1$s ·\u0020</string>
     <string name="feedByFirstMate">Pierwszy oficer ·\u0020</string>
+    <string name="feedByFirstMateNamed">%1$s ·\u0020</string>
     <string name="feedCaptainImage">Kapitan: obraz</string>
+    <string name="feedCaptainImageNamed">%1$s: obraz</string>
     <string name="feedCaptainSaid">Kapitan: %1$s</string>
+    <string name="feedCaptainSaidNamed">%1$s: %2$s</string>
     <string name="feedCaptainSet">Kapitan · %1$s</string>
     <string name="feedCaptainSetInPanel">Kapitan, w panelu %1$s · %2$s</string>
+    <string name="feedCaptainSetInPanelNamed">%1$s, w panelu %2$s · %3$s</string>
+    <string name="feedCaptainSetNamed">%1$s · %2$s</string>
     <string name="feedCareQuick">Szybko</string>
     <string name="feedCareReviewed">Starannie</string>
     <string name="feedCareStandard">Standardowo</string>
@@ -2603,9 +2616,12 @@
     <string name="feedFirstMateMovedKeptConversation">Twój pierwszy oficer przeszedł na %2$s (%1$s); zachowuje swoją rozmowę.</string>
     <string name="feedFirstMateMovedNewConversation">Twój pierwszy oficer przeszedł na %2$s (%1$s); zaczyna tam nową rozmowę.</string>
     <string name="feedFirstMateProblem">Pierwszy oficer · problem: %1$s</string>
+    <string name="feedFirstMateProblemNamed">%1$s · problem: %2$s</string>
     <string name="feedFirstMateRenewedInstructions">Instrukcje twojego pierwszego oficera się zmieniły, więc kontynuuje w nowej rozmowie na %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Pierwszy oficer: %1$s</string>
+    <string name="feedFirstMateSaidNamed">%1$s: %2$s</string>
     <string name="feedFirstMateSet">Pierwszy oficer · %1$s</string>
+    <string name="feedFirstMateSetNamed">%1$s · %2$s</string>
     <string name="feedFirstmateStepFiled">Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$s, zgodnie z jej kartą scalenia</string>
     <string name="feedFirstmateStepFiledWhy">Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$s, zgodnie z jej kartą scalenia: %2$s</string>
     <string name="feedGuidanceKeepsPlace">Twoje scalenie zadania „%1$s” pozostaje w mocy, a jego zmiana zachowuje swoje miejsce. Zostanie scalona, gdy członek załogi potwierdzi, że twoje nowsze słowa nie zmieniają zatwierdzonej przez ciebie pracy.</string>
@@ -2621,6 +2637,7 @@
     <string name="feedNoChecksRecorded">Projekt %1$s · nie uruchamia kontroli pull requestów, co ustalił członek załogi zadania %2$s. Jego zmiany są scalane bez czekania na kontrole.</string>
     <string name="feedNoted">Odnotowano: %1$s</string>
     <string name="feedPersonalized">Pierwszy oficer · spersonalizowano: %1$s</string>
+    <string name="feedPersonalizedNamed">%1$s · spersonalizowano: %2$s</string>
     <string name="feedProblem">Problem: %1$s</string>
     <string name="feedProblemFirstMateTold">coś poszło nie tak – twój pierwszy oficer już wie</string>
     <string name="feedProblemNamedFirstMateTold">%1$s – twój pierwszy oficer już wie</string>
@@ -2639,6 +2656,7 @@
     <string name="feedPullOpened">Otwarto pull request</string>
     <string name="feedReleased">Wydano poza tym zadaniem</string>
     <string name="feedRemembered">Pierwszy oficer · zapamiętano: %1$s</string>
+    <string name="feedRememberedNamed">%1$s · zapamiętano: %2$s</string>
     <plurals name="feedRepairsCapped">
         <item quantity="one">%1$s naprawa nie doprowadziła do zaliczenia kontroli – twój pierwszy oficer zapyta cię, co robić</item>
         <item quantity="few">%1$s naprawy nie doprowadziły do zaliczenia kontroli – twój pierwszy oficer zapyta cię, co robić</item>
@@ -3577,6 +3595,11 @@
         <item quantity="many">Jeszcze %1$s oferowanych modeli nie jest na żadnym poziomie</item>
         <item quantity="other">Jeszcze %1$s oferowanego modelu nie jest na żadnym poziomie</item>
     </plurals>
+    <string name="namesCaptain">Kapitan</string>
+    <string name="namesCrewTogether">Załoga</string>
+    <string name="namesCrewmate">Członek załogi</string>
+    <string name="namesCrewmateNumbered">%1$s %2$s</string>
+    <string name="namesFirstMate">Pierwszy oficer</string>
     <string name="noticeAskInProject">%1$s · %2$s</string>
     <string name="noticeReadyToMerge">Gotowe do scalenia</string>
     <string name="noticeReply">Odpowiedz</string>
@@ -4410,6 +4433,7 @@
     <string name="phoneRecordFactRunsOn">Działa na</string>
     <string name="phoneRecordFirstMatePending">Twój pierwszy oficer jeszcze się nie wypowiedział.</string>
     <string name="phoneRecordFirstMateVerdict">Pierwszy oficer: %1$s</string>
+    <string name="phoneRecordFirstMateVerdictNamed">%1$s: %2$s</string>
     <string name="phoneRecordFoldFiled">Dlaczego trafiło do backlogu</string>
     <plurals name="phoneRecordFoldFiledMessages">
         <item quantity="one">Dlaczego trafiło do backlogu i %1$s twoja wiadomość</item>
@@ -4623,6 +4647,7 @@
     <string name="phoneSceneComputerFallback">Komputer</string>
     <string name="phoneSceneHint">Przesuń palcem, aby przeglądać. Shift-Command-C włącza przeglądanie załogi; klawisze strzałek przesuwają widok. Tab wybiera członka załogi, spacja otwiera jego zadanie, a Escape kończy przeglądanie.</string>
     <string name="phoneSceneLabel">Scena załogi</string>
+    <string name="phoneSceneLabelNamed">Scena: %1$s</string>
     <string name="phoneSceneNotBrowsing">Przeglądanie wyłączone</string>
     <plurals name="phoneSceneProgramParts">
         <item quantity="one">Program, %1$s działająca część</item>
@@ -9044,7 +9069,9 @@
     <string name="shellGateFreshCheckPending">Sprawdzanie...</string>
     <string name="shellGateFreshCheckTitle">Sprawdź ponownie %1$s, aby zacząć</string>
     <string name="shellGateHomeTitle">Witaj na pokładzie Infinitary, Kapitanie</string>
+    <string name="shellGateHomeTitleNamed">Witaj na pokładzie Infinitary, %1$s</string>
     <string name="shellGateIntro">Jestem twoim pierwszym oficerem. Pomogę ci kierować resztą załogi.</string>
+    <string name="shellGateIntroNamed">Jestem %1$s. Pomogę ci kierować resztą załogi.</string>
     <string name="shellGateMoveLater">Możesz później przenieść mnie na inny komputer w sekcji Ustawienia → Urządzenia.</string>
     <string name="shellGateRecoveryTitle">Skonfiguruj swojego pierwszego oficera na tym komputerze</string>
     <string name="shellGateRunLine">Połącz subskrypcję dla swojego pierwszego oficera na komputerze %1$s. Logowanie odbywa się stąd.</string>

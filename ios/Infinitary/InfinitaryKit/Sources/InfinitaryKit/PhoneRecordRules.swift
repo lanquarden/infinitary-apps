@@ -487,7 +487,7 @@ public enum PhoneRecord {
     }
 
     /// The record's one closed More row: the crewmate, the branch and the task's policies with where each came from.
-    public static func more(_ task: PhoneTask) -> More? {
+    public static func more(_ task: PhoneTask, names: PhoneSavedNames = PhoneSavedNames()) -> More? {
         var facts: [Fact] = []
         func fact(_ id: String, _ term: String, _ value: String, _ source: String? = nil) {
             facts.append(Fact(id: id, term: term, value: value, source: source.map { PhoneRecordWords.policySource[$0] ?? $0 }))
@@ -496,8 +496,9 @@ public enum PhoneRecord {
             fact("deliverable", PhoneMessages.phoneRecordFactResult(), PhoneMessages.phoneRecordFactOperation())
         }
         if let assignee = task.assignee {
+            let label = names.assigneeLabel(assignee)
             fact("crewmate", PhoneMessages.phoneRecordFactCrewmate(),
-                 task.modelLabel.map { PhoneMessages.phoneRecordFactCrewmateOn(crewmate: assignee, model: $0) } ?? assignee)
+                 task.modelLabel.map { PhoneMessages.phoneRecordFactCrewmateOn(crewmate: label, model: $0) } ?? label)
         }
         if let branch = task.repo?.branch, !branch.isEmpty { fact("branch", PhoneMessages.phoneRecordFactBranch(), branch) }
         if let into = task.repo?.into, !into.isEmpty { fact("into", PhoneMessages.recordFactGoesInto(), into) }

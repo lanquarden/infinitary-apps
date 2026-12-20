@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "68f0531d5b016c12"
   "#general":
-    "7bd7e01a5bd4c9df"
+    "0fe871c45da0972e"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -100,6 +100,7 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
 - **Namen** speichert optionale Namen für dich, deinen ersten Offizier, ein Crewmitglied und die Crew zusammen; lass ein Feld leer, um bei der Standardeinstellung zu bleiben.
   Vor dem Speichern erklärt es, wohin Namen gelangen: dein erster Offizier teilt sie über deine verbundenen Computer und Telefone und reicht sie an Modelle weiter, die für dich schreiben oder sprechen, einschließlich unterstützter Crewmitglieder und Live-Sprache; Antigravity erhält nur Bildschirmbeschriftungen; verwende Spitznamen, wenn du Privatsphäre bevorzugst.
   Namen ändern, wie Personen in der App erscheinen, nicht die Persönlichkeit deines ersten Offiziers, Berechtigungen, Rollenbeschreibungen oder frühere Nachrichten.
+  Gespeicherte Namen ersetzen die kurzen Rollenbeschriftungen, Begrüßungen, Beschriftungen der Crew-Animation, Aktivitäts- und Kartenautorenzeilen in den Desktop- und Telefon-Apps; das Gattungswort „erster Offizier“ und die Rollen selbst bleiben unverändert.
 
 Auf einem Computer, den deine Organisation verwaltet, zeigt Allgemein außerdem **Von deiner Organisation festgelegt**: was ihre Richtlinie ausschaltet und woher jede Einstellung kommt.
 Dort lässt sich in der App nichts ändern; siehe [Infinitary in deiner Organisation verwalten](/de/manage-in-your-organization/).

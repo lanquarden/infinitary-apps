@@ -27,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -66,6 +67,7 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.style.TextDecoration
+import com.getinfinitary.kit.PhoneSavedNames
 import com.getinfinitary.kit.PhoneThreadSettings
 import com.getinfinitary.kit.PhoneLinkedWords
 import androidx.compose.ui.text.style.TextOverflow
@@ -127,7 +129,7 @@ private fun whoColor(who: String) = LocalPalette.current.let {
  * or how many lines there are. A press, or Ctrl+backslash, turns the card over to its thread.
  */
 @Composable
-internal fun ThreadCue(messages: List<JsonElement>, working: Boolean, unread: Int, onTurn: () -> Unit) {
+internal fun ThreadCue(messages: List<JsonElement>, working: Boolean, unread: Int, names: PhoneSavedNames = PhoneSavedNames(), onTurn: () -> Unit) {
     val palette = LocalPalette.current
     val last = messages.lastOrNull()
     val who = last["who"].text ?: "host"
@@ -148,7 +150,7 @@ internal fun ThreadCue(messages: List<JsonElement>, working: Boolean, unread: In
             .padding(horizontal = PhoneTheme.space4),
         horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(PhoneCardWords.threadWho[who] ?: who, style = PhoneFonts.mono, color = whoColor(who))
+        Text(names.threadWho(who) ?: PhoneCardWords.threadWho[who] ?: who, style = PhoneFonts.mono, color = whoColor(who))
         Text(
             PhoneSentLine.cue(last), style = PhoneFonts.caption, maxLines = 1, overflow = TextOverflow.Ellipsis,
             color = if (who == "host") palette.muted else palette.secondary, modifier = Modifier.weight(1f),
@@ -389,6 +391,9 @@ private fun ThreadScroller(session: PhoneSession, messages: List<JsonElement>, w
 private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (suspend (JsonElement) -> CardBody.NoteReveal)?) {
     val palette = LocalPalette.current
     if (message["text"].text == null) return
+    val names by session.savedNames.collectAsState()
+    val board by session.taskBoard.collectAsState()
+    val taskKeys = board?.tasks?.associate { it.id to it.key } ?: emptyMap()
     val who = message["who"].text ?: "host"
     // A captain's line shows their own words, with what they sent drawn apart (`sent-pictures`, `sent-files`).
     val sent = if (who == "captain") PhoneSentPictures.of(message["sent"]) else null
@@ -397,7 +402,7 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (sus
     val notes = message["notes"].list
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-            Text(PhoneCardWords.threadWho[who] ?: who, style = PhoneFonts.mono, color = whoColor(who), modifier = Modifier.alignByBaseline())
+            Text(names.threadWho(who) ?: PhoneCardWords.threadWho[who] ?: who, style = PhoneFonts.mono, color = whoColor(who), modifier = Modifier.alignByBaseline())
             if (message["sending"].flag) {
                 Text(PhoneMessages.`phoneCommonSendingEllipsis`(), style = PhoneFonts.micro, color = palette.muted,
                     modifier = Modifier.alignByBaseline().testTag("thread-sending"))
@@ -412,8 +417,15 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (sus
         if (notes.isNotEmpty()) ThreadNotes(notes, onNote)
         SentRows(session, sent, files)
         // Who really wrote the line, and whether it came after the card closed ("Shared cards").
+        val rawContributor = message["contributor"]
         val contributor = PhoneCardWords.contributor(
-            host = who == "host", label = message["contributor"]["label"].text, clarification = message["clarification"].flag,
+            host = who == "host",
+            label = names.contributor(
+                actor = rawContributor["actor"].text,
+                taskKey = rawContributor["taskId"].text?.let { taskKeys[it] },
+                fallback = rawContributor["label"].text,
+            ),
+            clarification = message["clarification"].flag,
         )
         if (contributor.isNotEmpty()) {
             Text(contributor, style = PhoneFonts.micro, color = palette.muted, modifier = Modifier.testTag("thread-contributor"))

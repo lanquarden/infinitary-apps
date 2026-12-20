@@ -992,6 +992,9 @@
     </plurals>
     <string name="cardConsentUsesLine">Nutzt %1$s: %2$s</string>
     <string name="cardConsentUsesWhy">Warum, in seinen Worten: „%1$s“</string>
+    <string name="cardContributorCrewmateNamedOn">%2$s bei %1$s</string>
+    <string name="cardContributorCrewmateOn">das Crewmitglied bei %1$s</string>
+    <string name="cardContributorFirstMate">dein erster Offizier</string>
     <string name="cardCreditsKeepWaiting">Weiter warten</string>
     <string name="cardCrewRefusedHeld">Auf diesem Konto startet keine neue Crew-Arbeit, und Crew-Arbeit, die schon darauf läuft, wartet, bis du es fortsetzt. Pausieren oder Entfernen des Kontos bleibt in den Einstellungen.</string>
     <string name="cardCrewRefusedKeep">Zurückgehalten lassen</string>
@@ -1242,6 +1245,7 @@
     <string name="cardRecordSpend">Kosten</string>
     <string name="cardRecordStillStarting">Startet noch. Du kannst weiterarbeiten.</string>
     <string name="cardRecordVerdict">Erster Offizier: %1$s</string>
+    <string name="cardRecordVerdictNamed">%1$s: %2$s</string>
     <string name="cardRecordWaitsOn">Wartet auf</string>
     <string name="cardRecordWhy">Warum</string>
     <string name="cardRecordYouSaid">Du hast gesagt</string>
@@ -1806,11 +1810,13 @@
     <string name="correctionOfferYourCorrection">Deine Korrektur</string>
     <string name="crewAPart">Ein Teil</string>
     <string name="crewFirstmateLabel">Erster Offizier – %1$s</string>
+    <string name="crewFirstmateLabelNamed">%1$s – %2$s</string>
     <string name="crewLabelReview">Review: %1$s</string>
     <string name="crewLabels">Crew-Beschriftungen</string>
     <string name="crewNextComputers">Nächste Computer</string>
     <string name="crewNextProjects">Nächste Projekte</string>
     <string name="crewOrbitLabel">Crew – %2$s arbeiten, %1$s frei</string>
+    <string name="crewOrbitLabelNamed">%2$s – %3$s arbeiten, %1$s frei</string>
     <string name="crewOutOfReach">Außer Reichweite</string>
     <string name="crewPartsCount">%1$s abgeschlossen, %2$s laufen, %3$s warten</string>
     <string name="crewPreviousComputers">Vorherige Computer</string>
@@ -2368,11 +2374,18 @@
     <string name="feedBuiltInPlace">Direkt im Ordner gebaut</string>
     <string name="feedByCaptain">Kapitän ·\u0020</string>
     <string name="feedByCaptainInPanel">Kapitän, im Panel %1$s ·\u0020</string>
+    <string name="feedByCaptainInPanelNamed">%1$s, im Panel %2$s ·\u0020</string>
+    <string name="feedByCaptainNamed">%1$s ·\u0020</string>
     <string name="feedByFirstMate">Erster Offizier ·\u0020</string>
+    <string name="feedByFirstMateNamed">%1$s ·\u0020</string>
     <string name="feedCaptainImage">Kapitän: Bild</string>
+    <string name="feedCaptainImageNamed">%1$s: Bild</string>
     <string name="feedCaptainSaid">Kapitän: %1$s</string>
+    <string name="feedCaptainSaidNamed">%1$s: %2$s</string>
     <string name="feedCaptainSet">Kapitän · %1$s</string>
     <string name="feedCaptainSetInPanel">Kapitän, im Panel %1$s · %2$s</string>
+    <string name="feedCaptainSetInPanelNamed">%1$s, im Panel %2$s · %3$s</string>
+    <string name="feedCaptainSetNamed">%1$s · %2$s</string>
     <string name="feedCareQuick">Schnell</string>
     <string name="feedCareReviewed">Sorgfältig</string>
     <string name="feedCareStandard">Standard</string>
@@ -2429,9 +2442,12 @@
     <string name="feedFirstMateMovedKeptConversation">Dein erster Offizier ist zu %2$s (%1$s) gewechselt; die Unterhaltung bleibt erhalten.</string>
     <string name="feedFirstMateMovedNewConversation">Dein erster Offizier ist zu %2$s (%1$s) gewechselt; er beginnt dort eine neue Unterhaltung.</string>
     <string name="feedFirstMateProblem">Erster Offizier · Problem: %1$s</string>
+    <string name="feedFirstMateProblemNamed">%1$s · Problem: %2$s</string>
     <string name="feedFirstMateRenewedInstructions">Die Anweisungen deines ersten Offiziers haben sich geändert, daher macht er in einer neuen Unterhaltung auf %2$s (%1$s) weiter.</string>
     <string name="feedFirstMateSaid">Erster Offizier: %1$s</string>
+    <string name="feedFirstMateSaidNamed">%1$s: %2$s</string>
     <string name="feedFirstMateSet">Erster Offizier · %1$s</string>
+    <string name="feedFirstMateSetNamed">%1$s · %2$s</string>
     <string name="feedFirstmateStepFiled">Für deinen ersten Offizier angelegt, als %1$s zusammengeführt wurde, wie seine Karte zum Zusammenführen es aufführte</string>
     <string name="feedFirstmateStepFiledWhy">Für deinen ersten Offizier angelegt, als %1$s zusammengeführt wurde, wie seine Karte zum Zusammenführen es aufführte: %2$s</string>
     <string name="feedGuidanceKeepsPlace">Dein Zusammenführen von „%1$s“ bleibt bestehen, und seine Änderung behält ihren Platz. Sie wird zusammengeführt, sobald sein Crewmitglied sagt, dass deine neueren Worte die genehmigte Arbeit unverändert lassen.</string>
@@ -2447,6 +2463,7 @@
     <string name="feedNoChecksRecorded">Projekt %1$s · führt keine Überprüfungen für Pull Requests aus, wie das Crewmitglied von %2$s feststellte. Seine Änderungen werden ohne Warten auf Überprüfungen zusammengeführt.</string>
     <string name="feedNoted">Notiert: %1$s</string>
     <string name="feedPersonalized">Erster Offizier · personalisiert: %1$s</string>
+    <string name="feedPersonalizedNamed">%1$s · personalisiert: %2$s</string>
     <string name="feedProblem">Problem: %1$s</string>
     <string name="feedProblemFirstMateTold">etwas ist schiefgelaufen – dein erster Offizier ist informiert</string>
     <string name="feedProblemNamedFirstMateTold">%1$s – dein erster Offizier ist informiert</string>
@@ -2465,6 +2482,7 @@
     <string name="feedPullOpened">Einen Pull Request erstellt</string>
     <string name="feedReleased">Außerhalb dieser Aufgabe veröffentlicht</string>
     <string name="feedRemembered">Erster Offizier · gemerkt: %1$s</string>
+    <string name="feedRememberedNamed">%1$s · gemerkt: %2$s</string>
     <plurals name="feedRepairsCapped">
         <item quantity="one">Nach %1$s Reparaturversuch sind die Überprüfungen noch nicht erfolgreich – dein erster Offizier fragt dich, wie es weitergeht</item>
         <item quantity="other">Nach %1$s Reparaturversuchen sind die Überprüfungen noch nicht erfolgreich – dein erster Offizier fragt dich, wie es weitergeht</item>
@@ -3349,6 +3367,11 @@
         <item quantity="one">%1$s weiteres angebotenes Modell hat keine Stufe</item>
         <item quantity="other">%1$s weitere angebotene Modelle haben keine Stufe</item>
     </plurals>
+    <string name="namesCaptain">Kapitän</string>
+    <string name="namesCrewTogether">Crew</string>
+    <string name="namesCrewmate">Crewmitglied</string>
+    <string name="namesCrewmateNumbered">%1$s %2$s</string>
+    <string name="namesFirstMate">Erster Offizier</string>
     <string name="noticeAskInProject">%1$s · %2$s</string>
     <string name="noticeReadyToMerge">Bereit zum Zusammenführen</string>
     <string name="noticeReply">Antwort</string>
@@ -4134,6 +4157,7 @@
     <string name="phoneRecordFactRunsOn">Läuft auf</string>
     <string name="phoneRecordFirstMatePending">Dein erster Offizier hat sich noch nicht geäußert.</string>
     <string name="phoneRecordFirstMateVerdict">Erster Offizier: %1$s</string>
+    <string name="phoneRecordFirstMateVerdictNamed">%1$s: %2$s</string>
     <string name="phoneRecordFoldFiled">Warum sie abgelegt wurde</string>
     <plurals name="phoneRecordFoldFiledMessages">
         <item quantity="one">Warum sie abgelegt wurde und deine %1$s Nachricht</item>
@@ -4331,6 +4355,7 @@
     <string name="phoneSceneComputerFallback">Computer</string>
     <string name="phoneSceneHint">Wische zum Durchblättern. Umschalt-Befehl-C startet das Durchblättern der Crew, die Pfeiltasten verschieben die Ansicht. Tab wählt ein Crewmitglied aus, die Leertaste öffnet seine Aufgabe und Esc beendet das Durchblättern.</string>
     <string name="phoneSceneLabel">Crew-Szene</string>
+    <string name="phoneSceneLabelNamed">%1$s-Szene</string>
     <string name="phoneSceneNotBrowsing">Nicht am Durchblättern</string>
     <plurals name="phoneSceneProgramParts">
         <item quantity="one">Programm, %1$s laufender Teil</item>
@@ -8502,7 +8527,9 @@
     <string name="shellGateFreshCheckPending">Wird geprüft ...</string>
     <string name="shellGateFreshCheckTitle">Prüf %1$s erneut, um anzufangen</string>
     <string name="shellGateHomeTitle">Willkommen an Bord von Infinitary, Kapitän</string>
+    <string name="shellGateHomeTitleNamed">Willkommen an Bord von Infinitary, %1$s</string>
     <string name="shellGateIntro">Ich bin dein erster Offizier. Ich helfe dir, den Rest der Crew zu führen.</string>
+    <string name="shellGateIntroNamed">Ich bin %1$s. Ich helfe dir, den Rest der Crew zu führen.</string>
     <string name="shellGateMoveLater">Du kannst mich später unter Einstellungen → Geräte auf einen anderen Computer umziehen.</string>
     <string name="shellGateRecoveryTitle">Richte deinen ersten Offizier auf diesem Computer ein</string>
     <string name="shellGateRunLine">Verbinde eins für deinen ersten Offizier auf %1$s. Die Anmeldung läuft von hier aus.</string>

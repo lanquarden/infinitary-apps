@@ -13,6 +13,7 @@ import {
   limitBand,
   type PastedText,
 } from "@shared/composer";
+import { contributorLabel, type DisplayNames, threadWhoLabel } from "@shared/displayNames";
 import { endedLineWords } from "@shared/endedCard";
 import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -36,11 +37,13 @@ import { ComposerNoticeView } from "../app/ComposerNotice";
 import { useDictationField } from "../app/dictationField";
 import { useCommandKeys } from "../app/keyHints";
 import { pressInputOf } from "../app/pressInput";
+import { savedNamesNow, useSavedNames } from "../app/savedNames";
 import { useShellStore } from "../app/store";
 import { useTypingMark } from "../app/typingMarkState";
 import { VoiceNotice } from "../app/VoiceNotice";
 import { replyDestination } from "../attachments/destinations";
 import { useFileIntake } from "../attachments/useFileIntake";
+import { useBoardTasks } from "../character/crew/useCrewBoard";
 import { prefersReducedMotion } from "../character/reducedMotion";
 import { Button, focusWithRing, IconButton, type ImageAttachment, MicroLabel } from "../design";
 import { CardSizeContext } from "../design/cards/CardSize";
@@ -69,7 +72,6 @@ import {
   contributorWords,
   messageCountWords,
   settingsCountWords,
-  THREAD_WHO_LABELS,
   threadCountWords,
   threadCueLabel,
   threadJumpLabel,
@@ -99,33 +101,15 @@ const NO_REPLY_IMAGES: ImageAttachment[] = [];
  * thread's latest line above it (FI3-1130).
  */
 
-const WHO: Record<CardMessageWho, { label: string; color: string }> = {
-  captain: {
-    get label() {
-      return THREAD_WHO_LABELS.captain;
-    },
-    color: "var(--captain)",
-  },
-  crewmate: {
-    get label() {
-      return THREAD_WHO_LABELS.crewmate;
-    },
-    color: "var(--accent)",
-  },
-  firstmate: {
-    get label() {
-      return THREAD_WHO_LABELS.firstmate;
-    },
-    color: "var(--accent)",
-  },
+const WHO: Record<CardMessageWho, { color: string }> = {
+  captain: { color: "var(--captain)" },
+  crewmate: { color: "var(--accent)" },
+  firstmate: { color: "var(--accent)" },
   // The host is not a party to the conversation: no accent, the whole row quiet.
-  host: {
-    get label() {
-      return THREAD_WHO_LABELS.host;
-    },
-    color: "var(--fg-3)",
-  },
+  host: { color: "var(--fg-3)" },
 };
+
+const THREAD_WHOS: readonly CardMessageWho[] = ["captain", "crewmate", "firstmate", "host"];
 
 /**
  * A thread row's two columns. The who column is as wide as the longest who
@@ -141,15 +125,14 @@ const ROW_COLUMNS = "minmax(34px, max-content) minmax(0,1fr)";
  * the row's text, so a find, a copy or a read of the row sees one who.
  */
 function WhoCell({ who, color }: { who: CardMessageWho; color: string }) {
+  const names = useSavedNames();
   return (
     <span
       data-thread-who=""
-      data-thread-who-sizes={Object.values(WHO)
-        .map((each) => each.label)
-        .join("\n")}
+      data-thread-who-sizes={THREAD_WHOS.map((each) => threadWhoLabel(names, each)).join("\n")}
       style={{ fontFamily: "var(--font-mono)", fontSize: "var(--text-xs)", color, paddingTop: 1 }}
     >
-      {WHO[who].label}
+      {threadWhoLabel(names, who)}
     </span>
   );
 }
@@ -759,6 +742,7 @@ export function ThreadCue({
 }) {
   const messages = useShellStore((s) => s.threads[cardId]) ?? [];
   const notes = useShellStore((s) => s.replyNotes[cardId] ?? NO_NOTES);
+  const names = useSavedNames();
   const waiting = useThreadWait(card);
   const doing = useReplyDoing(card, messages, working === true);
   const keys = useCommandKeys("cards.thread");
@@ -780,6 +764,7 @@ export function ThreadCue({
       working={working}
       doing={doing}
       waiting={waiting}
+      names={names}
       keyShortcuts={keys["aria-keyshortcuts"]}
       onOpen={onOpen}
     />
@@ -801,6 +786,7 @@ export function LatestLine({
   working = false,
   doing,
   waiting,
+  names,
   keyShortcuts,
   onOpen,
 }: {
@@ -811,10 +797,13 @@ export function LatestLine({
   doing?: string | undefined;
   /** The waiting line; `working` wins while a turn runs. */
   waiting?: ThreadWaitLine;
+  /** Saved personal labels; callers that subscribe pass them, others read the current names. */
+  names?: DisplayNames;
   /** Every key of the command that does the same, for assistive technology. */
   keyShortcuts?: string | undefined;
   onOpen: (byKey: boolean) => void;
 }) {
+  const currentNames = names ?? savedNamesNow();
   const last = messages.at(-1);
   if (!last) return null;
   const waitingText = working ? doing : waiting?.text;
@@ -829,7 +818,7 @@ export function LatestLine({
       onClick={(event) => onOpen(byKey(event))}
     >
       <span data-thread-cue-who="" style={{ color: who.color }}>
-        {waitingText === undefined ? who.label : ""}
+        {waitingText === undefined ? threadWhoLabel(currentNames, last.who) : ""}
       </span>
       <span
         data-thread-cue-said=""
@@ -979,6 +968,9 @@ export function MessageList({
    */
   status?: string | undefined;
 }) {
+  const board = useBoardTasks();
+  const taskKeys = useMemo(() => new Map(board.map((task) => [task.id, task.key])), [board]);
+
   const listRef = useRef<HTMLDivElement>(null);
   const count = messages.length;
   const workingEntrance = useWorkingEntrance();
@@ -1120,11 +1112,23 @@ export function MessageList({
         }}
       >
         {earlier.map((message) => (
-          <Message key={message.id} message={message} />
+          <Message
+            key={message.id}
+            message={message}
+            taskKey={
+              message.contributor?.taskId ? taskKeys.get(message.contributor.taskId) : undefined
+            }
+          />
         ))}
         {ended}
         {later.map((message) => (
-          <Message key={message.id} message={message} />
+          <Message
+            key={message.id}
+            message={message}
+            taskKey={
+              message.contributor?.taskId ? taskKeys.get(message.contributor.taskId) : undefined
+            }
+          />
         ))}
         {pending}
         {status !== undefined ? <StatusLine version={status}>{tailRow}</StatusLine> : tailRow}
@@ -1309,7 +1313,8 @@ function pictureOnly(message: CardMessage): string {
  * task's key in them a link to that task, the card's own task's included
  * (FI3-1271), and every address the opener takes a link to that address.
  */
-function Message({ message }: { message: CardMessage }) {
+function Message({ message, taskKey }: { message: CardMessage; taskKey?: string }) {
+  const names = useSavedNames();
   const reveal = useMessageEntrance(message.id, message.at);
   const who = WHO[message.who];
   const host = message.who === "host";
@@ -1349,7 +1354,13 @@ function Message({ message }: { message: CardMessage }) {
           >
             {contributorWords({
               host,
-              ...(message.contributor ? { label: message.contributor.label } : {}),
+              ...(message.contributor
+                ? {
+                    label:
+                      contributorLabel(names, message.contributor, taskKey) ??
+                      message.contributor.label,
+                  }
+                : {}),
               ...(message.clarification ? { clarification: true } : {}),
             })}
           </span>

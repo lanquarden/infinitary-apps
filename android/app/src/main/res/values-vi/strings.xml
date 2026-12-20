@@ -944,6 +944,9 @@
     </plurals>
     <string name="cardConsentUsesLine">Sử dụng %1$s: %2$s</string>
     <string name="cardConsentUsesWhy">Lý do, theo lời mô tả: “%1$s”</string>
+    <string name="cardContributorCrewmateNamedOn">%2$s ở %1$s</string>
+    <string name="cardContributorCrewmateOn">thủy thủ ở %1$s</string>
+    <string name="cardContributorFirstMate">thuyền phó của bạn</string>
     <string name="cardCreditsKeepWaiting">Tiếp tục chờ</string>
     <string name="cardCrewRefusedHeld">Không có công việc mới nào của thủy thủ đoàn bắt đầu trên tài khoản này, và công việc đang có trên đó sẽ chờ, cho đến khi bạn tiếp tục nó. Tạm dừng hoặc gỡ tài khoản vẫn ở trong Cài đặt.</string>
     <string name="cardCrewRefusedKeep">Tiếp tục giữ lại</string>
@@ -1182,6 +1185,7 @@
     <string name="cardRecordSpend">Chi phí</string>
     <string name="cardRecordStillStarting">Vẫn đang khởi chạy. Bạn có thể tiếp tục làm việc.</string>
     <string name="cardRecordVerdict">Thuyền phó: %1$s</string>
+    <string name="cardRecordVerdictNamed">%1$s: %2$s</string>
     <string name="cardRecordWaitsOn">Đang chờ</string>
     <string name="cardRecordWhy">Lý do</string>
     <string name="cardRecordYouSaid">Bạn đã nói</string>
@@ -1732,11 +1736,13 @@
     <string name="correctionOfferYourCorrection">Chỉnh sửa của bạn</string>
     <string name="crewAPart">Một phần</string>
     <string name="crewFirstmateLabel">Thuyền phó - %1$s</string>
+    <string name="crewFirstmateLabelNamed">%1$s - %2$s</string>
     <string name="crewLabelReview">Rà soát: %1$s</string>
     <string name="crewLabels">Nhãn thủy thủ đoàn</string>
     <string name="crewNextComputers">Các máy tính tiếp theo</string>
     <string name="crewNextProjects">Các dự án tiếp theo</string>
     <string name="crewOrbitLabel">Thủy thủ đoàn - %2$s đang làm, %1$s đang nghỉ</string>
+    <string name="crewOrbitLabelNamed">%2$s - %3$s đang làm, %1$s đang nghỉ</string>
     <string name="crewOutOfReach">Ngoài tầm với</string>
     <string name="crewPartsCount">%1$s đã xong, %2$s đang chạy, %3$s đang chờ</string>
     <string name="crewPreviousComputers">Các máy tính trước</string>
@@ -2282,11 +2288,18 @@
     <string name="feedBuiltInPlace">Xây dựng tại chỗ</string>
     <string name="feedByCaptain">Thuyền trưởng ·\u0020</string>
     <string name="feedByCaptainInPanel">Thuyền trưởng, trong bảng %1$s ·\u0020</string>
+    <string name="feedByCaptainInPanelNamed">%1$s, trong bảng %2$s ·\u0020</string>
+    <string name="feedByCaptainNamed">%1$s ·\u0020</string>
     <string name="feedByFirstMate">Thuyền phó ·\u0020</string>
+    <string name="feedByFirstMateNamed">%1$s ·\u0020</string>
     <string name="feedCaptainImage">Thuyền trưởng: ảnh</string>
+    <string name="feedCaptainImageNamed">%1$s: ảnh</string>
     <string name="feedCaptainSaid">Thuyền trưởng: %1$s</string>
+    <string name="feedCaptainSaidNamed">%1$s: %2$s</string>
     <string name="feedCaptainSet">Thuyền trưởng · %1$s</string>
     <string name="feedCaptainSetInPanel">Thuyền trưởng, trong bảng %1$s · %2$s</string>
+    <string name="feedCaptainSetInPanelNamed">%1$s, trong bảng %2$s · %3$s</string>
+    <string name="feedCaptainSetNamed">%1$s · %2$s</string>
     <string name="feedCareQuick">Nhanh</string>
     <string name="feedCareReviewed">Cẩn thận</string>
     <string name="feedCareStandard">Mặc định</string>
@@ -2342,9 +2355,12 @@
     <string name="feedFirstMateMovedKeptConversation">Thuyền phó của bạn đã chuyển sang %2$s (%1$s); cuộc trò chuyện vẫn được giữ nguyên.</string>
     <string name="feedFirstMateMovedNewConversation">Thuyền phó của bạn đã chuyển sang %2$s (%1$s); nó sẽ bắt đầu một cuộc trò chuyện mới tại đó.</string>
     <string name="feedFirstMateProblem">Thuyền phó · sự cố: %1$s</string>
+    <string name="feedFirstMateProblemNamed">%1$s · sự cố: %2$s</string>
     <string name="feedFirstMateRenewedInstructions">Hướng dẫn của thuyền phó đã thay đổi, nên nó tiếp tục trong một cuộc trò chuyện mới trên %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Thuyền phó: %1$s</string>
+    <string name="feedFirstMateSaidNamed">%1$s: %2$s</string>
     <string name="feedFirstMateSet">Thuyền phó · %1$s</string>
+    <string name="feedFirstMateSetNamed">%1$s · %2$s</string>
     <string name="feedFirstmateStepFiled">Đã chuyển cho thuyền phó của bạn khi %1$s được gộp, đúng như thẻ gộp đã liệt kê</string>
     <string name="feedFirstmateStepFiledWhy">Đã chuyển cho thuyền phó của bạn khi %1$s được gộp, đúng như thẻ gộp đã liệt kê: %2$s</string>
     <string name="feedGuidanceKeepsPlace">Lệnh gộp \"%1$s\" của bạn vẫn được giữ, và thay đổi của nó giữ nguyên chỗ. Nó được gộp khi thủy thủ nói rằng lời mới của bạn để nguyên công việc bạn đã duyệt.</string>
@@ -2360,6 +2376,7 @@
     <string name="feedNoChecksRecorded">Dự án %1$s · không chạy các kiểm tra cho pull request, như thủy thủ của %2$s đã ghi nhận. Các thay đổi của dự án sẽ được gộp mà không chờ kiểm tra.</string>
     <string name="feedNoted">Đã ghi nhận: %1$s</string>
     <string name="feedPersonalized">Thuyền phó · đã cá nhân hóa: %1$s</string>
+    <string name="feedPersonalizedNamed">%1$s · đã cá nhân hóa: %2$s</string>
     <string name="feedProblem">Sự cố: %1$s</string>
     <string name="feedProblemFirstMateTold">đã có lỗi xảy ra - thuyền phó của bạn đã được báo</string>
     <string name="feedProblemNamedFirstMateTold">%1$s - thuyền phó của bạn đã được báo</string>
@@ -2378,6 +2395,7 @@
     <string name="feedPullOpened">Đã mở một pull request</string>
     <string name="feedReleased">Đã phát hành bên ngoài tác vụ này</string>
     <string name="feedRemembered">Thuyền phó · đã ghi nhớ: %1$s</string>
+    <string name="feedRememberedNamed">%1$s · đã ghi nhớ: %2$s</string>
     <plurals name="feedRepairsCapped">
         <item quantity="other">%1$s lần sửa chữa vẫn chưa giúp các kiểm tra đạt – thuyền phó của bạn sẽ hỏi bạn muốn làm gì</item>
     </plurals>
@@ -3235,6 +3253,11 @@
     <plurals name="modelWhyUnplaced">
         <item quantity="other">Thêm %1$s mô hình được cung cấp không thuộc mức nào</item>
     </plurals>
+    <string name="namesCaptain">Thuyền trưởng</string>
+    <string name="namesCrewTogether">Thủy thủ đoàn</string>
+    <string name="namesCrewmate">Thủy thủ</string>
+    <string name="namesCrewmateNumbered">%1$s %2$s</string>
+    <string name="namesFirstMate">Thuyền phó</string>
     <string name="noticeAskInProject">%1$s · %2$s</string>
     <string name="noticeReadyToMerge">Sẵn sàng gộp</string>
     <string name="noticeReply">Trả lời</string>
@@ -3996,6 +4019,7 @@
     <string name="phoneRecordFactRunsOn">Chạy trên</string>
     <string name="phoneRecordFirstMatePending">Thuyền phó của bạn chưa đưa ra nhận định.</string>
     <string name="phoneRecordFirstMateVerdict">Thuyền phó: %1$s</string>
+    <string name="phoneRecordFirstMateVerdictNamed">%1$s: %2$s</string>
     <string name="phoneRecordFoldFiled">Lý do đưa vào kho chờ</string>
     <plurals name="phoneRecordFoldFiledMessages">
         <item quantity="other">Lý do đưa vào kho chờ và %1$s tin nhắn của bạn</item>
@@ -4185,6 +4209,7 @@
     <string name="phoneSceneComputerFallback">Máy tính</string>
     <string name="phoneSceneHint">Vuốt để duyệt. Shift-Command-C bắt đầu duyệt thủy thủ đoàn; các phím mũi tên để di chuyển góc nhìn. Tab chọn một thủy thủ, Space mở tác vụ của họ và Escape dừng duyệt.</string>
     <string name="phoneSceneLabel">Khung cảnh thủy thủ đoàn</string>
+    <string name="phoneSceneLabelNamed">Khung cảnh %1$s</string>
     <string name="phoneSceneNotBrowsing">Không duyệt</string>
     <plurals name="phoneSceneProgramParts">
         <item quantity="other">Chương trình, %1$s phần đang chạy</item>
@@ -8231,7 +8256,9 @@
     <string name="shellGateFreshCheckPending">Đang kiểm tra…</string>
     <string name="shellGateFreshCheckTitle">Kiểm tra lại %1$s để bắt đầu</string>
     <string name="shellGateHomeTitle">Chào mừng đến với Infinitary, thuyền trưởng</string>
+    <string name="shellGateHomeTitleNamed">Chào mừng đến với Infinitary, %1$s</string>
     <string name="shellGateIntro">Tôi là thuyền phó của bạn. Tôi sẽ giúp bạn điều phối thủy thủ đoàn.</string>
+    <string name="shellGateIntroNamed">Tôi là %1$s. Tôi sẽ giúp bạn điều phối thủy thủ đoàn.</string>
     <string name="shellGateMoveLater">Bạn có thể chuyển tôi sang máy tính khác sau trong Cài đặt → Thiết bị.</string>
     <string name="shellGateRecoveryTitle">Thiết lập thuyền phó của bạn trên máy tính này</string>
     <string name="shellGateRunLine">Kết nối một tài khoản cho thuyền phó của bạn trên %1$s. Việc đăng nhập thực hiện từ đây.</string>

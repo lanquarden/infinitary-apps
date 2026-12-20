@@ -454,6 +454,7 @@
   "phoneRecordFactRunsOn": "Работает на",
   "phoneRecordFirstMatePending": "Ваш старпом пока ничего не сказал.",
   "phoneRecordFirstMateVerdict": "Старпом: {verdict}",
+  "phoneRecordFirstMateVerdictNamed": "{name}: {verdict}",
   "phoneRecordFoldFiled": "Почему её отложили в бэклог",
   "phoneRecordFoldFiledMessages": {
     "plural": "count",
@@ -675,6 +676,7 @@
   "phoneSceneComputerFallback": "Компьютер",
   "phoneSceneHint": "Смахивайте, чтобы просматривать. Shift-Command-C включает просмотр экипажа, клавиши со стрелками сдвигают вид. Tab выбирает члена экипажа, Space открывает его задачу, а Escape завершает просмотр.",
   "phoneSceneLabel": "Сцена экипажа",
+  "phoneSceneLabelNamed": "Сцена: {name}",
   "phoneSceneNotBrowsing": "Просмотр выключен",
   "phoneSceneProgramParts": {
     "plural": "count",

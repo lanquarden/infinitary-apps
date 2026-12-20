@@ -1,4 +1,5 @@
 import type { AutomationList } from "@shared/automation";
+import type { DisplayNames } from "@shared/displayNames";
 import type { KeptJobsView } from "@shared/keptJobs";
 import type { FrameTemplate } from "@shared/plugins/frameDocument";
 import {
@@ -117,11 +118,15 @@ function attributeEscaped(text: string): string {
  * the work declared it used. The record's words are worded here, in the
  * window's language as it draws, since the frame cannot read the catalog.
  */
-export function recordTemplate(taskId: string, knowledge = false): FrameTemplate {
+export function recordTemplate(
+  taskId: string,
+  knowledge = false,
+  names?: DisplayNames,
+): FrameTemplate {
   const escaped = attributeEscaped(taskId);
   const thisMac = useShellStore.getState().thisMac;
   const words = attributeEscaped(
-    JSON.stringify(recordWords(isView(thisMac) ? thisMac.name : undefined)),
+    JSON.stringify(recordWords(isView(thisMac) ? thisMac.name : undefined, names)),
   );
   return {
     // The words first, so a task id that names their slot never takes their place.

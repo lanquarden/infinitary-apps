@@ -37,6 +37,7 @@ import { keepWordsByFirstMate } from "./firstMateWords";
 import { followOverlayLending } from "./lendDraft";
 import { conversationFocus, projectFocus } from "./projectFocus";
 import { mirrorCardAnswers } from "./savedCardAnswers";
+import { startSavedNames } from "./savedNames";
 import { shownEntry, withoutKey } from "./stack";
 import { openNotifiedCard, type StackSlice, stackSlice } from "./stackActions";
 import { STRIP_ROUNDS } from "./strip";
@@ -609,6 +610,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
       .getDictation()
       .then(get().applyDictation)
       .catch(() => {});
+    startSavedNames();
     // What's new reads the notes the app showed (docs/release-notes.md).
     window.infinitary.releaseNotes.onChange((releaseNotes) => set({ releaseNotes }));
     window.infinitary.secrets.onChange(readSecretsShown);

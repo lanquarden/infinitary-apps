@@ -797,6 +797,9 @@
 "cardConsentUses" = "Использует";
 "cardConsentUsesLine" = "Использует %1$@: %2$@";
 "cardConsentUsesWhy" = "Зачем, по собственным словам: «%1$@»";
+"cardContributorCrewmateNamedOn" = "%2$@ в %1$@";
+"cardContributorCrewmateOn" = "член экипажа в %1$@";
+"cardContributorFirstMate" = "ваш старпом";
 "cardCreditsKeepWaiting" = "Ждать дальше";
 "cardCrewRefusedHeld" = "Пока вы не возобновите этот аккаунт, новая работа команды на нём не начнётся, а уже идущая работа команды будет ждать. Приостановить или удалить аккаунт по-прежнему можно в Настройках.";
 "cardCrewRefusedKeep" = "Оставить удержанным";
@@ -999,6 +1002,7 @@
 "cardRecordSpend" = "Расходы";
 "cardRecordStillStarting" = "Всё ещё запускается. Можно продолжать работу.";
 "cardRecordVerdict" = "Старпом: %1$@";
+"cardRecordVerdictNamed" = "%1$@: %2$@";
 "cardRecordWaitsOn" = "Ждёт";
 "cardRecordWhy" = "Зачем";
 "cardRecordYouSaid" = "Вы сказали";
@@ -1507,11 +1511,13 @@
 "correctionOfferYourCorrection" = "Ваша поправка";
 "crewAPart" = "Часть";
 "crewFirstmateLabel" = "Старпом — %1$@";
+"crewFirstmateLabelNamed" = "%1$@ — %2$@";
 "crewLabelReview" = "Ревью: %1$@";
 "crewLabels" = "Подписи экипажа";
 "crewNextComputers" = "Следующие компьютеры";
 "crewNextProjects" = "Следующие проекты";
 "crewOrbitLabel" = "Экипаж — работают: %2$@, свободны: %1$@";
+"crewOrbitLabelNamed" = "%2$@ — работают: %3$@, свободны: %1$@";
 "crewOutOfReach" = "Вне досягаемости";
 "crewPartsCount" = "Завершено: %1$@, выполняется: %2$@, ждёт: %3$@";
 "crewPreviousComputers" = "Предыдущие компьютеры";
@@ -2021,11 +2027,18 @@
 "feedBuiltInPlace" = "Собрана прямо в папке";
 "feedByCaptain" = "Капитан · ";
 "feedByCaptainInPanel" = "Капитан, в панели %1$@ · ";
+"feedByCaptainInPanelNamed" = "%1$@, в панели %2$@ · ";
+"feedByCaptainNamed" = "%1$@ · ";
 "feedByFirstMate" = "Старпом · ";
+"feedByFirstMateNamed" = "%1$@ · ";
 "feedCaptainImage" = "Капитан: изображение";
+"feedCaptainImageNamed" = "%1$@: изображение";
 "feedCaptainSaid" = "Капитан: %1$@";
+"feedCaptainSaidNamed" = "%1$@: %2$@";
 "feedCaptainSet" = "Капитан · %1$@";
 "feedCaptainSetInPanel" = "Капитан, в панели %1$@ · %2$@";
+"feedCaptainSetInPanelNamed" = "%1$@, в панели %2$@ · %3$@";
+"feedCaptainSetNamed" = "%1$@ · %2$@";
 "feedCareQuick" = "Быстро";
 "feedCareReviewed" = "Тщательно";
 "feedCareStandard" = "Стандартно";
@@ -2078,9 +2091,12 @@
 "feedFirstMateMovedKeptConversation" = "Старпом перешёл на %2$@ (%1$@); его разговор сохраняется.";
 "feedFirstMateMovedNewConversation" = "Старпом перешёл на %2$@ (%1$@); там он начнёт новый разговор.";
 "feedFirstMateProblem" = "Старпом · проблема: %1$@";
+"feedFirstMateProblemNamed" = "%1$@ · проблема: %2$@";
 "feedFirstMateRenewedInstructions" = "Инструкции старпома изменились, поэтому он продолжает в новом разговоре на %2$@ (%1$@).";
 "feedFirstMateSaid" = "Старпом: %1$@";
+"feedFirstMateSaidNamed" = "%1$@: %2$@";
 "feedFirstMateSet" = "Старпом · %1$@";
+"feedFirstMateSetNamed" = "%1$@ · %2$@";
 "feedFirstmateStepFiled" = "Записано для вашего старпома после слияния %1$@, как было указано в его карточке слияния";
 "feedFirstmateStepFiledWhy" = "Записано для вашего старпома после слияния %1$@, как было указано в его карточке слияния: %2$@";
 "feedGuidanceKeepsPlace" = "Ваше слияние «%1$@» сохранено, и его изменение остаётся на своём месте. Оно будет слито, как только член экипажа скажет, что ваши новые слова оставляют одобренную работу как есть.";
@@ -2096,6 +2112,7 @@
 "feedNoChecksRecorded" = "Проект %1$@ · не запускает проверок пул-реквестов — это выяснил член экипажа задачи %2$@. Его изменения сливаются без ожидания проверок.";
 "feedNoted" = "Заметка: %1$@";
 "feedPersonalized" = "Старпом · персонализация: %1$@";
+"feedPersonalizedNamed" = "%1$@ · персонализация: %2$@";
 "feedProblem" = "Проблема: %1$@";
 "feedProblemFirstMateTold" = "что-то пошло не так — ваш старпом в курсе";
 "feedProblemNamedFirstMateTold" = "%1$@ — ваш старпом в курсе";
@@ -2114,6 +2131,7 @@
 "feedPullOpened" = "Пул-реквест открыт";
 "feedReleased" = "Выпущена вне этой задачи";
 "feedRemembered" = "Старпом · запомнил: %1$@";
+"feedRememberedNamed" = "%1$@ · запомнил: %2$@";
 "feedReported" = "Отчёт: %1$@";
 "feedReportedBare" = "Отчёт отправлен";
 "feedRepositoryMoved" = "Перенесена в репозиторий %1$@";
@@ -2890,6 +2908,11 @@
 "modelWhyStepDifficulty" = "2 Сложность";
 "modelWhyStepKind" = "1 Вид";
 "modelWhyStepModel" = "3 Модель";
+"namesCaptain" = "Капитан";
+"namesCrewTogether" = "Экипаж";
+"namesCrewmate" = "Член экипажа";
+"namesCrewmateNumbered" = "%1$@ %2$@";
+"namesFirstMate" = "Старпом";
 "noticeAskInProject" = "%1$@ · %2$@";
 "noticeReadyToMerge" = "Готово к слиянию";
 "noticeReply" = "Ответ";
@@ -3579,6 +3602,7 @@
 "phoneRecordFactRunsOn" = "Работает на";
 "phoneRecordFirstMatePending" = "Ваш старпом пока ничего не сказал.";
 "phoneRecordFirstMateVerdict" = "Старпом: %1$@";
+"phoneRecordFirstMateVerdictNamed" = "%1$@: %2$@";
 "phoneRecordFoldFiled" = "Почему её отложили в бэклог";
 "phoneRecordFoldFiledPlan" = "Почему её отложили в бэклог и почему не было плана";
 "phoneRecordFoldPlan" = "Почему не было плана";
@@ -3744,6 +3768,7 @@
 "phoneSceneComputerFallback" = "Компьютер";
 "phoneSceneHint" = "Смахивайте, чтобы просматривать. Shift-Command-C включает просмотр экипажа, клавиши со стрелками сдвигают вид. Tab выбирает члена экипажа, Space открывает его задачу, а Escape завершает просмотр.";
 "phoneSceneLabel" = "Сцена экипажа";
+"phoneSceneLabelNamed" = "Сцена: %1$@";
 "phoneSceneNotBrowsing" = "Просмотр выключен";
 "phoneSceneSelected" = "Выбрано, %1$@";
 "phoneSceneWaitingBatchCheck" = "Ждёт проверки пакета";
@@ -7415,7 +7440,9 @@
 "shellGateFreshCheckPending" = "Проверка…";
 "shellGateFreshCheckTitle" = "Чтобы начать, проверьте %1$@ ещё раз";
 "shellGateHomeTitle" = "Добро пожаловать на борт Infinitary, капитан";
+"shellGateHomeTitleNamed" = "Добро пожаловать на борт Infinitary, %1$@";
 "shellGateIntro" = "Я ваш старпом. Я помогу вам управлять остальным экипажем.";
+"shellGateIntroNamed" = "Я %1$@. Я помогу вам управлять остальным экипажем.";
 "shellGateMoveLater" = "Позже вы сможете перенести меня на другой компьютер в разделе Настройки → Устройства.";
 "shellGateRecoveryTitle" = "Настройте старпома на этом компьютере";
 "shellGateRunLine" = "Подключите подписку для старпома на компьютере %1$@. Вход выполняется отсюда.";

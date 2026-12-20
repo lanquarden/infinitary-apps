@@ -108,6 +108,8 @@ fun CrewStage(
     /** Open task in a crewmate's summary: the workspace opens that task's record. */
     openTask: (String) -> Unit = {},
 ) {
+    val savedNames by session.savedNames.collectAsState()
+
     val palette = LocalPalette.current
     val dark = LocalDark.current
     val density = LocalDensity.current
@@ -324,7 +326,7 @@ fun CrewStage(
             .focusable()
             .border(1.5.dp, if (focused || browsing) palette.accent else Color.Transparent, RoundedCornerShape(PhoneTheme.controlRadius))
             .semantics {
-                contentDescription = PhoneMessages.`phoneSceneLabel`()
+                contentDescription = savedNames.sceneLabel()
                 stateDescription = if (browsing) PhoneMessages.`phoneSceneBrowsing`() else PhoneMessages.`phoneSceneNotBrowsing`()
             }
             .testTag("crew-scene"),

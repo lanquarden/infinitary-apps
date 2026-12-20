@@ -797,6 +797,9 @@
 "cardConsentUses" = "Usa";
 "cardConsentUsesLine" = "Usa %1$@: %2$@";
 "cardConsentUsesWhy" = "Por qué, en sus palabras: “%1$@”";
+"cardContributorCrewmateNamedOn" = "%2$@ en %1$@";
+"cardContributorCrewmateOn" = "el tripulante en %1$@";
+"cardContributorFirstMate" = "tu primer oficial";
 "cardCreditsKeepWaiting" = "Seguir esperando";
 "cardCrewRefusedHeld" = "No empieza trabajo nuevo de la tripulación en esta cuenta, y el que ya está en ella espera, hasta que la reanudes. Pausar o quitar la cuenta sigue en Ajustes.";
 "cardCrewRefusedKeep" = "Mantenerla retenida";
@@ -999,6 +1002,7 @@
 "cardRecordSpend" = "Gasto";
 "cardRecordStillStarting" = "Todavía se está iniciando. Puedes seguir trabajando.";
 "cardRecordVerdict" = "Primer oficial: %1$@";
+"cardRecordVerdictNamed" = "%1$@: %2$@";
 "cardRecordWaitsOn" = "Espera a";
 "cardRecordWhy" = "Por qué";
 "cardRecordYouSaid" = "Dijiste";
@@ -1507,11 +1511,13 @@
 "correctionOfferYourCorrection" = "Tu corrección";
 "crewAPart" = "Una parte";
 "crewFirstmateLabel" = "Primer oficial - %1$@";
+"crewFirstmateLabelNamed" = "%1$@ - %2$@";
 "crewLabelReview" = "Revisión: %1$@";
 "crewLabels" = "Etiquetas de la tripulación";
 "crewNextComputers" = "Computadoras siguientes";
 "crewNextProjects" = "Proyectos siguientes";
 "crewOrbitLabel" = "Tripulación - %2$@ trabajando, %1$@ en reposo";
+"crewOrbitLabelNamed" = "%2$@ - %3$@ trabajando, %1$@ en reposo";
 "crewOutOfReach" = "Fuera de alcance";
 "crewPartsCount" = "terminadas: %1$@, en ejecución: %2$@, en espera: %3$@";
 "crewPreviousComputers" = "Computadoras anteriores";
@@ -2021,11 +2027,18 @@
 "feedBuiltInPlace" = "Construida en el lugar";
 "feedByCaptain" = "Capitán · ";
 "feedByCaptainInPanel" = "Capitán, en el panel %1$@ · ";
+"feedByCaptainInPanelNamed" = "%1$@, en el panel %2$@ · ";
+"feedByCaptainNamed" = "%1$@ · ";
 "feedByFirstMate" = "Primer oficial · ";
+"feedByFirstMateNamed" = "%1$@ · ";
 "feedCaptainImage" = "Capitán: imagen";
+"feedCaptainImageNamed" = "%1$@: imagen";
 "feedCaptainSaid" = "Capitán: %1$@";
+"feedCaptainSaidNamed" = "%1$@: %2$@";
 "feedCaptainSet" = "Capitán · %1$@";
 "feedCaptainSetInPanel" = "Capitán, en el panel %1$@ · %2$@";
+"feedCaptainSetInPanelNamed" = "%1$@, en el panel %2$@ · %3$@";
+"feedCaptainSetNamed" = "%1$@ · %2$@";
 "feedCareQuick" = "Rápido";
 "feedCareReviewed" = "Cuidadoso";
 "feedCareStandard" = "Predeterminado";
@@ -2078,9 +2091,12 @@
 "feedFirstMateMovedKeptConversation" = "Tu primer oficial pasó a %2$@ (%1$@); conserva su conversación.";
 "feedFirstMateMovedNewConversation" = "Tu primer oficial pasó a %2$@ (%1$@); comienza una nueva conversación allí.";
 "feedFirstMateProblem" = "Primer oficial · problema: %1$@";
+"feedFirstMateProblemNamed" = "%1$@ · problema: %2$@";
 "feedFirstMateRenewedInstructions" = "Las instrucciones de tu primer oficial cambiaron, así que sigue en una nueva conversación en %2$@ (%1$@).";
 "feedFirstMateSaid" = "Primer oficial: %1$@";
+"feedFirstMateSaidNamed" = "%1$@: %2$@";
 "feedFirstMateSet" = "Primer oficial · %1$@";
+"feedFirstMateSetNamed" = "%1$@ · %2$@";
 "feedFirstmateStepFiled" = "Registrada para tu primer oficial cuando se fusionó %1$@, como indicaba su tarjeta de fusión";
 "feedFirstmateStepFiledWhy" = "Registrada para tu primer oficial cuando se fusionó %1$@, como indicaba su tarjeta de fusión: %2$@";
 "feedGuidanceKeepsPlace" = "Tu fusión de «%1$@» queda pendiente, y su cambio conserva su lugar. Se fusiona en cuanto su tripulante diga que tus palabras más recientes dejan el trabajo que aprobaste como estaba.";
@@ -2096,6 +2112,7 @@
 "feedNoChecksRecorded" = "Proyecto %1$@ · no ejecuta comprobaciones en las solicitudes de incorporación de cambios, según encontró el tripulante de %2$@. Sus cambios se fusionan sin esperar comprobaciones.";
 "feedNoted" = "Anotado: %1$@";
 "feedPersonalized" = "Primer oficial · personalizó: %1$@";
+"feedPersonalizedNamed" = "%1$@ · personalizó: %2$@";
 "feedProblem" = "Problema: %1$@";
 "feedProblemFirstMateTold" = "algo salió mal: tu primer oficial ya lo sabe";
 "feedProblemNamedFirstMateTold" = "%1$@: tu primer oficial ya lo sabe";
@@ -2114,6 +2131,7 @@
 "feedPullOpened" = "Abrió una solicitud de incorporación de cambios";
 "feedReleased" = "Publicada fuera de esta tarea";
 "feedRemembered" = "Primer oficial · recordó: %1$@";
+"feedRememberedNamed" = "%1$@ · recordó: %2$@";
 "feedReported" = "Informó: %1$@";
 "feedReportedBare" = "Informó";
 "feedRepositoryMoved" = "Se movió al repositorio %1$@";
@@ -2890,6 +2908,11 @@
 "modelWhyStepDifficulty" = "2 Dificultad";
 "modelWhyStepKind" = "1 Tipo";
 "modelWhyStepModel" = "3 Modelo";
+"namesCaptain" = "Capitán";
+"namesCrewTogether" = "Tripulación";
+"namesCrewmate" = "Tripulante";
+"namesCrewmateNumbered" = "%1$@ %2$@";
+"namesFirstMate" = "Primer oficial";
 "noticeAskInProject" = "%1$@ · %2$@";
 "noticeReadyToMerge" = "Listo para fusionar";
 "noticeReply" = "Respuesta";
@@ -3579,6 +3602,7 @@
 "phoneRecordFactRunsOn" = "Se ejecuta en";
 "phoneRecordFirstMatePending" = "Tu primer oficial aún no se ha pronunciado.";
 "phoneRecordFirstMateVerdict" = "Primer oficial: %1$@";
+"phoneRecordFirstMateVerdictNamed" = "%1$@: %2$@";
 "phoneRecordFoldFiled" = "Por qué se anotó";
 "phoneRecordFoldFiledPlan" = "Por qué se anotó y por qué no hubo plan";
 "phoneRecordFoldPlan" = "Por qué no hubo plan";
@@ -3744,6 +3768,7 @@
 "phoneSceneComputerFallback" = "Computadora";
 "phoneSceneHint" = "Desliza para explorar. Mayúsculas-Comando-C empieza a explorar la tripulación; las flechas la desplazan. Tab selecciona un tripulante, Espacio abre su tarea y Escape deja de explorar.";
 "phoneSceneLabel" = "Escena de la tripulación";
+"phoneSceneLabelNamed" = "Escena de %1$@";
 "phoneSceneNotBrowsing" = "Sin explorar";
 "phoneSceneSelected" = "Seleccionado, %1$@";
 "phoneSceneWaitingBatchCheck" = "Esperando la comprobación del lote";
@@ -7415,7 +7440,9 @@
 "shellGateFreshCheckPending" = "Comprobando...";
 "shellGateFreshCheckTitle" = "Vuelve a comprobar %1$@ para empezar";
 "shellGateHomeTitle" = "Te damos la bienvenida a bordo de Infinitary, capitán";
+"shellGateHomeTitleNamed" = "Te damos la bienvenida a bordo de Infinitary, %1$@";
 "shellGateIntro" = "Soy tu primer oficial. Te ayudaré a dirigir al resto de la tripulación.";
+"shellGateIntroNamed" = "Soy %1$@. Te ayudaré a dirigir al resto de la tripulación.";
 "shellGateMoveLater" = "Puedes mudarme a otra computadora más tarde, en Configuración → Dispositivos.";
 "shellGateRecoveryTitle" = "Configura tu primer oficial en esta computadora";
 "shellGateRunLine" = "Conecta una para tu primer oficial en %1$@. Inicia sesión desde aquí.";

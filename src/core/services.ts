@@ -468,7 +468,14 @@ export async function createServices(
   let crewCountsPass: () => void = () => {};
   let awakeBackgroundMoved: () => void = () => {};
   // Every event broadcast passes one seam (eventSeam.ts).
-  const eventSeam = createEventSeam({ tasks, activity, sharing, crewLive, emit });
+  const eventSeam = createEventSeam({
+    tasks,
+    activity,
+    sharing,
+    crewLive,
+    names: () => settings.getSavedNames(),
+    emit,
+  });
   const broadcastEvent = eventSeam.broadcastEvent;
   const modelLabel = (model: string) => slots.nameOf(parseOfferingKey(model));
   // The record's Activity, timeline and transcripts read what each crewmate did from its kept sessions.

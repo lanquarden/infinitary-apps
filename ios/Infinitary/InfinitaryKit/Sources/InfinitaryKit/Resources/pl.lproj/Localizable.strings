@@ -797,6 +797,9 @@
 "cardConsentUses" = "Używa";
 "cardConsentUsesLine" = "Używa integracji %1$@: %2$@";
 "cardConsentUsesWhy" = "Dlaczego, jej słowami: „%1$@”";
+"cardContributorCrewmateNamedOn" = "%2$@ przy %1$@";
+"cardContributorCrewmateOn" = "członek załogi przy %1$@";
+"cardContributorFirstMate" = "twój pierwszy oficer";
 "cardCreditsKeepWaiting" = "Czekaj dalej";
 "cardCrewRefusedHeld" = "Na tym koncie nie rusza żadna nowa praca załogi, a ta, która już na nim jest, czeka, dopóki jej nie wznowisz. Zapauzowanie lub usunięcie konta pozostaje w Ustawieniach.";
 "cardCrewRefusedKeep" = "Zostaw zablokowane";
@@ -999,6 +1002,7 @@
 "cardRecordSpend" = "Wydatki";
 "cardRecordStillStarting" = "Nadal się uruchamia. Możesz pracować dalej.";
 "cardRecordVerdict" = "Pierwszy oficer: %1$@";
+"cardRecordVerdictNamed" = "%1$@: %2$@";
 "cardRecordWaitsOn" = "Czeka na";
 "cardRecordWhy" = "Dlaczego";
 "cardRecordYouSaid" = "Twoje słowa";
@@ -1507,11 +1511,13 @@
 "correctionOfferYourCorrection" = "Twoja poprawka";
 "crewAPart" = "Część";
 "crewFirstmateLabel" = "Pierwszy oficer – %1$@";
+"crewFirstmateLabelNamed" = "%1$@ – %2$@";
 "crewLabelReview" = "Recenzja: %1$@";
 "crewLabels" = "Podpisy załogi";
 "crewNextComputers" = "Następne komputery";
 "crewNextProjects" = "Następne projekty";
 "crewOrbitLabel" = "Załoga – pracujący: %2$@, bezczynni: %1$@";
+"crewOrbitLabelNamed" = "%2$@ – pracujący: %3$@, bezczynni: %1$@";
 "crewOutOfReach" = "Poza zasięgiem";
 "crewPartsCount" = "ukończone: %1$@, działające: %2$@, oczekujące: %3$@";
 "crewPreviousComputers" = "Poprzednie komputery";
@@ -2021,11 +2027,18 @@
 "feedBuiltInPlace" = "Zbudowane bezpośrednio w folderze";
 "feedByCaptain" = "Kapitan · ";
 "feedByCaptainInPanel" = "Kapitan, w panelu %1$@ · ";
+"feedByCaptainInPanelNamed" = "%1$@, w panelu %2$@ · ";
+"feedByCaptainNamed" = "%1$@ · ";
 "feedByFirstMate" = "Pierwszy oficer · ";
+"feedByFirstMateNamed" = "%1$@ · ";
 "feedCaptainImage" = "Kapitan: obraz";
+"feedCaptainImageNamed" = "%1$@: obraz";
 "feedCaptainSaid" = "Kapitan: %1$@";
+"feedCaptainSaidNamed" = "%1$@: %2$@";
 "feedCaptainSet" = "Kapitan · %1$@";
 "feedCaptainSetInPanel" = "Kapitan, w panelu %1$@ · %2$@";
+"feedCaptainSetInPanelNamed" = "%1$@, w panelu %2$@ · %3$@";
+"feedCaptainSetNamed" = "%1$@ · %2$@";
 "feedCareQuick" = "Szybko";
 "feedCareReviewed" = "Starannie";
 "feedCareStandard" = "Standardowo";
@@ -2078,9 +2091,12 @@
 "feedFirstMateMovedKeptConversation" = "Twój pierwszy oficer przeszedł na %2$@ (%1$@); zachowuje swoją rozmowę.";
 "feedFirstMateMovedNewConversation" = "Twój pierwszy oficer przeszedł na %2$@ (%1$@); zaczyna tam nową rozmowę.";
 "feedFirstMateProblem" = "Pierwszy oficer · problem: %1$@";
+"feedFirstMateProblemNamed" = "%1$@ · problem: %2$@";
 "feedFirstMateRenewedInstructions" = "Instrukcje twojego pierwszego oficera się zmieniły, więc kontynuuje w nowej rozmowie na %2$@ (%1$@).";
 "feedFirstMateSaid" = "Pierwszy oficer: %1$@";
+"feedFirstMateSaidNamed" = "%1$@: %2$@";
 "feedFirstMateSet" = "Pierwszy oficer · %1$@";
+"feedFirstMateSetNamed" = "%1$@ · %2$@";
 "feedFirstmateStepFiled" = "Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$@, zgodnie z jej kartą scalenia";
 "feedFirstmateStepFiledWhy" = "Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$@, zgodnie z jej kartą scalenia: %2$@";
 "feedGuidanceKeepsPlace" = "Twoje scalenie zadania „%1$@” pozostaje w mocy, a jego zmiana zachowuje swoje miejsce. Zostanie scalona, gdy członek załogi potwierdzi, że twoje nowsze słowa nie zmieniają zatwierdzonej przez ciebie pracy.";
@@ -2096,6 +2112,7 @@
 "feedNoChecksRecorded" = "Projekt %1$@ · nie uruchamia kontroli pull requestów, co ustalił członek załogi zadania %2$@. Jego zmiany są scalane bez czekania na kontrole.";
 "feedNoted" = "Odnotowano: %1$@";
 "feedPersonalized" = "Pierwszy oficer · spersonalizowano: %1$@";
+"feedPersonalizedNamed" = "%1$@ · spersonalizowano: %2$@";
 "feedProblem" = "Problem: %1$@";
 "feedProblemFirstMateTold" = "coś poszło nie tak – twój pierwszy oficer już wie";
 "feedProblemNamedFirstMateTold" = "%1$@ – twój pierwszy oficer już wie";
@@ -2114,6 +2131,7 @@
 "feedPullOpened" = "Otwarto pull request";
 "feedReleased" = "Wydano poza tym zadaniem";
 "feedRemembered" = "Pierwszy oficer · zapamiętano: %1$@";
+"feedRememberedNamed" = "%1$@ · zapamiętano: %2$@";
 "feedReported" = "Zgłoszono: %1$@";
 "feedReportedBare" = "Zgłoszono";
 "feedRepositoryMoved" = "Przeniesiono do repozytorium %1$@";
@@ -2890,6 +2908,11 @@
 "modelWhyStepDifficulty" = "2 Trudność";
 "modelWhyStepKind" = "1 Rodzaj";
 "modelWhyStepModel" = "3 Model";
+"namesCaptain" = "Kapitan";
+"namesCrewTogether" = "Załoga";
+"namesCrewmate" = "Członek załogi";
+"namesCrewmateNumbered" = "%1$@ %2$@";
+"namesFirstMate" = "Pierwszy oficer";
 "noticeAskInProject" = "%1$@ · %2$@";
 "noticeReadyToMerge" = "Gotowe do scalenia";
 "noticeReply" = "Odpowiedz";
@@ -3579,6 +3602,7 @@
 "phoneRecordFactRunsOn" = "Działa na";
 "phoneRecordFirstMatePending" = "Twój pierwszy oficer jeszcze się nie wypowiedział.";
 "phoneRecordFirstMateVerdict" = "Pierwszy oficer: %1$@";
+"phoneRecordFirstMateVerdictNamed" = "%1$@: %2$@";
 "phoneRecordFoldFiled" = "Dlaczego trafiło do backlogu";
 "phoneRecordFoldFiledPlan" = "Dlaczego trafiło do backlogu i dlaczego nie było planu";
 "phoneRecordFoldPlan" = "Dlaczego nie było planu";
@@ -3744,6 +3768,7 @@
 "phoneSceneComputerFallback" = "Komputer";
 "phoneSceneHint" = "Przesuń palcem, aby przeglądać. Shift-Command-C włącza przeglądanie załogi; klawisze strzałek przesuwają widok. Tab wybiera członka załogi, spacja otwiera jego zadanie, a Escape kończy przeglądanie.";
 "phoneSceneLabel" = "Scena załogi";
+"phoneSceneLabelNamed" = "Scena: %1$@";
 "phoneSceneNotBrowsing" = "Przeglądanie wyłączone";
 "phoneSceneSelected" = "Wybrano, %1$@";
 "phoneSceneWaitingBatchCheck" = "Czeka na kontrolę pakietu";
@@ -7415,7 +7440,9 @@
 "shellGateFreshCheckPending" = "Sprawdzanie...";
 "shellGateFreshCheckTitle" = "Sprawdź ponownie %1$@, aby zacząć";
 "shellGateHomeTitle" = "Witaj na pokładzie Infinitary, Kapitanie";
+"shellGateHomeTitleNamed" = "Witaj na pokładzie Infinitary, %1$@";
 "shellGateIntro" = "Jestem twoim pierwszym oficerem. Pomogę ci kierować resztą załogi.";
+"shellGateIntroNamed" = "Jestem %1$@. Pomogę ci kierować resztą załogi.";
 "shellGateMoveLater" = "Możesz później przenieść mnie na inny komputer w sekcji Ustawienia → Urządzenia.";
 "shellGateRecoveryTitle" = "Skonfiguruj swojego pierwszego oficera na tym komputerze";
 "shellGateRunLine" = "Połącz subskrypcję dla swojego pierwszego oficera na komputerze %1$@. Logowanie odbywa się stąd.";

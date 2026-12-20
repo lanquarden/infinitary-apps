@@ -82,7 +82,7 @@ struct PhoneCrewScene: View {
                     .allowsHitTesting(false).accessibilityHidden(true)
             }
             .background { keyboardCommands(roster: roster, viewport: viewport) }
-            .accessibilityLabel(PhoneMessages.phoneSceneLabel())
+            .accessibilityLabel(session.savedNames.sceneLabel())
             .accessibilityValue(browsing ? PhoneMessages.phoneSceneBrowsing() : PhoneMessages.phoneSceneNotBrowsing())
             .accessibilityHint(PhoneMessages.phoneSceneHint())
             .accessibilityIdentifier("crew-scene")

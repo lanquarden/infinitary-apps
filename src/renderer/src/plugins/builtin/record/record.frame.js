@@ -903,6 +903,25 @@
     return [dt, dd];
   }
 
+  /**
+   * A stored assignee as the record's crewmate label: numbered crewmates keep
+   * `crewSessions.ts`'s number and take the saved crewmate name in the
+   * catalog's template, the first mate takes its saved name, and any older
+   * stored value shows as it was saved.
+   * @param {string} assignee
+   */
+  function assigneeLabel(assignee) {
+    if (assignee === "firstmate") return word("recordFirstMateLabel");
+    if (assignee === "crewmate") return word("recordCrewmateLabel");
+    const match = /^crewmate (\d+)$/.exec(assignee);
+    if (match)
+      return word("recordCrewmateNumbered", {
+        name: word("recordCrewmateLabel"),
+        number: Number(match[1]),
+      });
+    return assignee;
+  }
+
   /** @param {Detail} current */
   function paintFacts(current) {
     /** @type {Node[]} */
@@ -910,9 +929,10 @@
     if (current.deliverable === "operation")
       facts.push(...fact("deliverable", word("recordFactResult"), word("recordFactOperation")));
     if (current.assignee) {
+      const who = assigneeLabel(current.assignee);
       const crewmate = current.modelLabel
-        ? word("recordCrewmateOnModel", { crewmate: current.assignee, model: current.modelLabel })
-        : current.assignee;
+        ? word("recordCrewmateOnModel", { crewmate: who, model: current.modelLabel })
+        : who;
       facts.push(...fact("crewmate", word("recordFactCrewmate"), crewmate));
     }
     // The project is the Info tab's own row, above.

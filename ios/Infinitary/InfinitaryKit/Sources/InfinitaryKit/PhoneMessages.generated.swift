@@ -850,6 +850,9 @@ public enum PhoneMessages {
     public static func `cardConsentUsesEvents`(`count`: Int, `integration`: String, `names`: String) -> String { PhoneWords.format("cardConsentUsesEvents", [`count`, `integration`, `names`]) }
     public static func `cardConsentUsesLine`(`integration`: String, `names`: String) -> String { PhoneWords.format("cardConsentUsesLine", [`integration`, `names`]) }
     public static func `cardConsentUsesWhy`(`why`: String) -> String { PhoneWords.format("cardConsentUsesWhy", [`why`]) }
+    public static func `cardContributorCrewmateNamedOn`(`key`: String, `name`: String) -> String { PhoneWords.format("cardContributorCrewmateNamedOn", [`key`, `name`]) }
+    public static func `cardContributorCrewmateOn`(`key`: String) -> String { PhoneWords.format("cardContributorCrewmateOn", [`key`]) }
+    public static func `cardContributorFirstMate`() -> String { PhoneWords.format("cardContributorFirstMate", []) }
     public static func `cardCreditsKeepWaiting`() -> String { PhoneWords.format("cardCreditsKeepWaiting", []) }
     public static func `cardCrewRefusedHeld`() -> String { PhoneWords.format("cardCrewRefusedHeld", []) }
     public static func `cardCrewRefusedKeep`() -> String { PhoneWords.format("cardCrewRefusedKeep", []) }
@@ -1064,6 +1067,7 @@ public enum PhoneMessages {
     public static func `cardRecordSpend`() -> String { PhoneWords.format("cardRecordSpend", []) }
     public static func `cardRecordStillStarting`() -> String { PhoneWords.format("cardRecordStillStarting", []) }
     public static func `cardRecordVerdict`(`verdict`: String) -> String { PhoneWords.format("cardRecordVerdict", [`verdict`]) }
+    public static func `cardRecordVerdictNamed`(`name`: String, `verdict`: String) -> String { PhoneWords.format("cardRecordVerdictNamed", [`name`, `verdict`]) }
     public static func `cardRecordWaitsOn`() -> String { PhoneWords.format("cardRecordWaitsOn", []) }
     public static func `cardRecordWhy`() -> String { PhoneWords.format("cardRecordWhy", []) }
     public static func `cardRecordYouSaid`() -> String { PhoneWords.format("cardRecordYouSaid", []) }
@@ -1586,11 +1590,13 @@ public enum PhoneMessages {
     public static func `correctionOfferYourCorrection`() -> String { PhoneWords.format("correctionOfferYourCorrection", []) }
     public static func `crewAPart`() -> String { PhoneWords.format("crewAPart", []) }
     public static func `crewFirstmateLabel`(`state`: String) -> String { PhoneWords.format("crewFirstmateLabel", [`state`]) }
+    public static func `crewFirstmateLabelNamed`(`name`: String, `state`: String) -> String { PhoneWords.format("crewFirstmateLabelNamed", [`name`, `state`]) }
     public static func `crewLabelReview`(`name`: String) -> String { PhoneWords.format("crewLabelReview", [`name`]) }
     public static func `crewLabels`() -> String { PhoneWords.format("crewLabels", []) }
     public static func `crewNextComputers`() -> String { PhoneWords.format("crewNextComputers", []) }
     public static func `crewNextProjects`() -> String { PhoneWords.format("crewNextProjects", []) }
     public static func `crewOrbitLabel`(`idle`: String, `working`: String) -> String { PhoneWords.format("crewOrbitLabel", [`idle`, `working`]) }
+    public static func `crewOrbitLabelNamed`(`idle`: String, `name`: String, `working`: String) -> String { PhoneWords.format("crewOrbitLabelNamed", [`idle`, `name`, `working`]) }
     public static func `crewOutOfReach`() -> String { PhoneWords.format("crewOutOfReach", []) }
     public static func `crewPartsCount`(`finished`: String, `running`: String, `waiting`: String) -> String { PhoneWords.format("crewPartsCount", [`finished`, `running`, `waiting`]) }
     public static func `crewPreviousComputers`() -> String { PhoneWords.format("crewPreviousComputers", []) }
@@ -2112,11 +2118,18 @@ public enum PhoneMessages {
     public static func `feedBuiltInPlace`() -> String { PhoneWords.format("feedBuiltInPlace", []) }
     public static func `feedByCaptain`() -> String { PhoneWords.format("feedByCaptain", []) }
     public static func `feedByCaptainInPanel`(`panel`: String) -> String { PhoneWords.format("feedByCaptainInPanel", [`panel`]) }
+    public static func `feedByCaptainInPanelNamed`(`name`: String, `panel`: String) -> String { PhoneWords.format("feedByCaptainInPanelNamed", [`name`, `panel`]) }
+    public static func `feedByCaptainNamed`(`name`: String) -> String { PhoneWords.format("feedByCaptainNamed", [`name`]) }
     public static func `feedByFirstMate`() -> String { PhoneWords.format("feedByFirstMate", []) }
+    public static func `feedByFirstMateNamed`(`name`: String) -> String { PhoneWords.format("feedByFirstMateNamed", [`name`]) }
     public static func `feedCaptainImage`() -> String { PhoneWords.format("feedCaptainImage", []) }
+    public static func `feedCaptainImageNamed`(`name`: String) -> String { PhoneWords.format("feedCaptainImageNamed", [`name`]) }
     public static func `feedCaptainSaid`(`preview`: String) -> String { PhoneWords.format("feedCaptainSaid", [`preview`]) }
+    public static func `feedCaptainSaidNamed`(`name`: String, `preview`: String) -> String { PhoneWords.format("feedCaptainSaidNamed", [`name`, `preview`]) }
     public static func `feedCaptainSet`(`text`: String) -> String { PhoneWords.format("feedCaptainSet", [`text`]) }
     public static func `feedCaptainSetInPanel`(`panel`: String, `text`: String) -> String { PhoneWords.format("feedCaptainSetInPanel", [`panel`, `text`]) }
+    public static func `feedCaptainSetInPanelNamed`(`name`: String, `panel`: String, `text`: String) -> String { PhoneWords.format("feedCaptainSetInPanelNamed", [`name`, `panel`, `text`]) }
+    public static func `feedCaptainSetNamed`(`name`: String, `text`: String) -> String { PhoneWords.format("feedCaptainSetNamed", [`name`, `text`]) }
     public static func `feedCareQuick`() -> String { PhoneWords.format("feedCareQuick", []) }
     public static func `feedCareReviewed`() -> String { PhoneWords.format("feedCareReviewed", []) }
     public static func `feedCareStandard`() -> String { PhoneWords.format("feedCareStandard", []) }
@@ -2170,9 +2183,12 @@ public enum PhoneMessages {
     public static func `feedFirstMateMovedKeptConversation`(`model`: String, `provider`: String) -> String { PhoneWords.format("feedFirstMateMovedKeptConversation", [`model`, `provider`]) }
     public static func `feedFirstMateMovedNewConversation`(`model`: String, `provider`: String) -> String { PhoneWords.format("feedFirstMateMovedNewConversation", [`model`, `provider`]) }
     public static func `feedFirstMateProblem`(`problem`: String) -> String { PhoneWords.format("feedFirstMateProblem", [`problem`]) }
+    public static func `feedFirstMateProblemNamed`(`name`: String, `problem`: String) -> String { PhoneWords.format("feedFirstMateProblemNamed", [`name`, `problem`]) }
     public static func `feedFirstMateRenewedInstructions`(`model`: String, `provider`: String) -> String { PhoneWords.format("feedFirstMateRenewedInstructions", [`model`, `provider`]) }
     public static func `feedFirstMateSaid`(`text`: String) -> String { PhoneWords.format("feedFirstMateSaid", [`text`]) }
+    public static func `feedFirstMateSaidNamed`(`name`: String, `text`: String) -> String { PhoneWords.format("feedFirstMateSaidNamed", [`name`, `text`]) }
     public static func `feedFirstMateSet`(`text`: String) -> String { PhoneWords.format("feedFirstMateSet", [`text`]) }
+    public static func `feedFirstMateSetNamed`(`name`: String, `text`: String) -> String { PhoneWords.format("feedFirstMateSetNamed", [`name`, `text`]) }
     public static func `feedFirstmateStepFiled`(`change`: String) -> String { PhoneWords.format("feedFirstmateStepFiled", [`change`]) }
     public static func `feedFirstmateStepFiledWhy`(`change`: String, `why`: String) -> String { PhoneWords.format("feedFirstmateStepFiledWhy", [`change`, `why`]) }
     public static func `feedGuidanceKeepsPlace`(`task`: String) -> String { PhoneWords.format("feedGuidanceKeepsPlace", [`task`]) }
@@ -2188,6 +2204,7 @@ public enum PhoneMessages {
     public static func `feedNoChecksRecorded`(`name`: String, `task`: String) -> String { PhoneWords.format("feedNoChecksRecorded", [`name`, `task`]) }
     public static func `feedNoted`(`text`: String) -> String { PhoneWords.format("feedNoted", [`text`]) }
     public static func `feedPersonalized`(`text`: String) -> String { PhoneWords.format("feedPersonalized", [`text`]) }
+    public static func `feedPersonalizedNamed`(`name`: String, `text`: String) -> String { PhoneWords.format("feedPersonalizedNamed", [`name`, `text`]) }
     public static func `feedProblem`(`problem`: String) -> String { PhoneWords.format("feedProblem", [`problem`]) }
     public static func `feedProblemFirstMateTold`() -> String { PhoneWords.format("feedProblemFirstMateTold", []) }
     public static func `feedProblemNamedFirstMateTold`(`problem`: String) -> String { PhoneWords.format("feedProblemNamedFirstMateTold", [`problem`]) }
@@ -2206,6 +2223,7 @@ public enum PhoneMessages {
     public static func `feedPullOpened`() -> String { PhoneWords.format("feedPullOpened", []) }
     public static func `feedReleased`() -> String { PhoneWords.format("feedReleased", []) }
     public static func `feedRemembered`(`text`: String) -> String { PhoneWords.format("feedRemembered", [`text`]) }
+    public static func `feedRememberedNamed`(`name`: String, `text`: String) -> String { PhoneWords.format("feedRememberedNamed", [`name`, `text`]) }
     public static func `feedRepairsCapped`(`rounds`: Int) -> String { PhoneWords.format("feedRepairsCapped", [`rounds`]) }
     public static func `feedReported`(`summary`: String) -> String { PhoneWords.format("feedReported", [`summary`]) }
     public static func `feedReportedBare`() -> String { PhoneWords.format("feedReportedBare", []) }
@@ -3009,6 +3027,11 @@ public enum PhoneMessages {
     public static func `modelWhyStepKind`() -> String { PhoneWords.format("modelWhyStepKind", []) }
     public static func `modelWhyStepModel`() -> String { PhoneWords.format("modelWhyStepModel", []) }
     public static func `modelWhyUnplaced`(`count`: Int) -> String { PhoneWords.format("modelWhyUnplaced", [`count`]) }
+    public static func `namesCaptain`() -> String { PhoneWords.format("namesCaptain", []) }
+    public static func `namesCrewTogether`() -> String { PhoneWords.format("namesCrewTogether", []) }
+    public static func `namesCrewmate`() -> String { PhoneWords.format("namesCrewmate", []) }
+    public static func `namesCrewmateNumbered`(`name`: String, `number`: String) -> String { PhoneWords.format("namesCrewmateNumbered", [`name`, `number`]) }
+    public static func `namesFirstMate`() -> String { PhoneWords.format("namesFirstMate", []) }
     public static func `noticeAskInProject`(`ask`: String, `project`: String) -> String { PhoneWords.format("noticeAskInProject", [`ask`, `project`]) }
     public static func `noticeReadyToMerge`() -> String { PhoneWords.format("noticeReadyToMerge", []) }
     public static func `noticeReply`() -> String { PhoneWords.format("noticeReply", []) }
@@ -3722,6 +3745,7 @@ public enum PhoneMessages {
     public static func `phoneRecordFactRunsOn`() -> String { PhoneWords.format("phoneRecordFactRunsOn", []) }
     public static func `phoneRecordFirstMatePending`() -> String { PhoneWords.format("phoneRecordFirstMatePending", []) }
     public static func `phoneRecordFirstMateVerdict`(`verdict`: String) -> String { PhoneWords.format("phoneRecordFirstMateVerdict", [`verdict`]) }
+    public static func `phoneRecordFirstMateVerdictNamed`(`name`: String, `verdict`: String) -> String { PhoneWords.format("phoneRecordFirstMateVerdictNamed", [`name`, `verdict`]) }
     public static func `phoneRecordFoldFiled`() -> String { PhoneWords.format("phoneRecordFoldFiled", []) }
     public static func `phoneRecordFoldFiledMessages`(`count`: Int) -> String { PhoneWords.format("phoneRecordFoldFiledMessages", [`count`]) }
     public static func `phoneRecordFoldFiledPlan`() -> String { PhoneWords.format("phoneRecordFoldFiledPlan", []) }
@@ -3895,6 +3919,7 @@ public enum PhoneMessages {
     public static func `phoneSceneComputerFallback`() -> String { PhoneWords.format("phoneSceneComputerFallback", []) }
     public static func `phoneSceneHint`() -> String { PhoneWords.format("phoneSceneHint", []) }
     public static func `phoneSceneLabel`() -> String { PhoneWords.format("phoneSceneLabel", []) }
+    public static func `phoneSceneLabelNamed`(`name`: String) -> String { PhoneWords.format("phoneSceneLabelNamed", [`name`]) }
     public static func `phoneSceneNotBrowsing`() -> String { PhoneWords.format("phoneSceneNotBrowsing", []) }
     public static func `phoneSceneProgramParts`(`count`: Int) -> String { PhoneWords.format("phoneSceneProgramParts", [`count`]) }
     public static func `phoneSceneSelected`(`words`: String) -> String { PhoneWords.format("phoneSceneSelected", [`words`]) }
@@ -7691,7 +7716,9 @@ public enum PhoneMessages {
     public static func `shellGateFreshCheckPending`() -> String { PhoneWords.format("shellGateFreshCheckPending", []) }
     public static func `shellGateFreshCheckTitle`(`label`: String) -> String { PhoneWords.format("shellGateFreshCheckTitle", [`label`]) }
     public static func `shellGateHomeTitle`() -> String { PhoneWords.format("shellGateHomeTitle", []) }
+    public static func `shellGateHomeTitleNamed`(`name`: String) -> String { PhoneWords.format("shellGateHomeTitleNamed", [`name`]) }
     public static func `shellGateIntro`() -> String { PhoneWords.format("shellGateIntro", []) }
+    public static func `shellGateIntroNamed`(`name`: String) -> String { PhoneWords.format("shellGateIntroNamed", [`name`]) }
     public static func `shellGateMoveLater`() -> String { PhoneWords.format("shellGateMoveLater", []) }
     public static func `shellGateRecoveryTitle`() -> String { PhoneWords.format("shellGateRecoveryTitle", []) }
     public static func `shellGateRunLine`(`computer`: String) -> String { PhoneWords.format("shellGateRunLine", [`computer`]) }
@@ -9153,6 +9180,9 @@ extension PhoneWords {
         "cardConsentUsesEvents": ["count", "integration", "names"],
         "cardConsentUsesLine": ["integration", "names"],
         "cardConsentUsesWhy": ["why"],
+        "cardContributorCrewmateNamedOn": ["key", "name"],
+        "cardContributorCrewmateOn": ["key"],
+        "cardContributorFirstMate": [],
         "cardCreditsKeepWaiting": [],
         "cardCrewRefusedHeld": [],
         "cardCrewRefusedKeep": [],
@@ -9367,6 +9397,7 @@ extension PhoneWords {
         "cardRecordSpend": [],
         "cardRecordStillStarting": [],
         "cardRecordVerdict": ["verdict"],
+        "cardRecordVerdictNamed": ["name", "verdict"],
         "cardRecordWaitsOn": [],
         "cardRecordWhy": [],
         "cardRecordYouSaid": [],
@@ -9889,11 +9920,13 @@ extension PhoneWords {
         "correctionOfferYourCorrection": [],
         "crewAPart": [],
         "crewFirstmateLabel": ["state"],
+        "crewFirstmateLabelNamed": ["name", "state"],
         "crewLabelReview": ["name"],
         "crewLabels": [],
         "crewNextComputers": [],
         "crewNextProjects": [],
         "crewOrbitLabel": ["idle", "working"],
+        "crewOrbitLabelNamed": ["idle", "name", "working"],
         "crewOutOfReach": [],
         "crewPartsCount": ["finished", "running", "waiting"],
         "crewPreviousComputers": [],
@@ -10415,11 +10448,18 @@ extension PhoneWords {
         "feedBuiltInPlace": [],
         "feedByCaptain": [],
         "feedByCaptainInPanel": ["panel"],
+        "feedByCaptainInPanelNamed": ["name", "panel"],
+        "feedByCaptainNamed": ["name"],
         "feedByFirstMate": [],
+        "feedByFirstMateNamed": ["name"],
         "feedCaptainImage": [],
+        "feedCaptainImageNamed": ["name"],
         "feedCaptainSaid": ["preview"],
+        "feedCaptainSaidNamed": ["name", "preview"],
         "feedCaptainSet": ["text"],
         "feedCaptainSetInPanel": ["panel", "text"],
+        "feedCaptainSetInPanelNamed": ["name", "panel", "text"],
+        "feedCaptainSetNamed": ["name", "text"],
         "feedCareQuick": [],
         "feedCareReviewed": [],
         "feedCareStandard": [],
@@ -10473,9 +10513,12 @@ extension PhoneWords {
         "feedFirstMateMovedKeptConversation": ["model", "provider"],
         "feedFirstMateMovedNewConversation": ["model", "provider"],
         "feedFirstMateProblem": ["problem"],
+        "feedFirstMateProblemNamed": ["name", "problem"],
         "feedFirstMateRenewedInstructions": ["model", "provider"],
         "feedFirstMateSaid": ["text"],
+        "feedFirstMateSaidNamed": ["name", "text"],
         "feedFirstMateSet": ["text"],
+        "feedFirstMateSetNamed": ["name", "text"],
         "feedFirstmateStepFiled": ["change"],
         "feedFirstmateStepFiledWhy": ["change", "why"],
         "feedGuidanceKeepsPlace": ["task"],
@@ -10491,6 +10534,7 @@ extension PhoneWords {
         "feedNoChecksRecorded": ["name", "task"],
         "feedNoted": ["text"],
         "feedPersonalized": ["text"],
+        "feedPersonalizedNamed": ["name", "text"],
         "feedProblem": ["problem"],
         "feedProblemFirstMateTold": [],
         "feedProblemNamedFirstMateTold": ["problem"],
@@ -10509,6 +10553,7 @@ extension PhoneWords {
         "feedPullOpened": [],
         "feedReleased": [],
         "feedRemembered": ["text"],
+        "feedRememberedNamed": ["name", "text"],
         "feedRepairsCapped": ["rounds"],
         "feedReported": ["summary"],
         "feedReportedBare": [],
@@ -11312,6 +11357,11 @@ extension PhoneWords {
         "modelWhyStepKind": [],
         "modelWhyStepModel": [],
         "modelWhyUnplaced": ["count"],
+        "namesCaptain": [],
+        "namesCrewTogether": [],
+        "namesCrewmate": [],
+        "namesCrewmateNumbered": ["name", "number"],
+        "namesFirstMate": [],
         "noticeAskInProject": ["ask", "project"],
         "noticeReadyToMerge": [],
         "noticeReply": [],
@@ -12025,6 +12075,7 @@ extension PhoneWords {
         "phoneRecordFactRunsOn": [],
         "phoneRecordFirstMatePending": [],
         "phoneRecordFirstMateVerdict": ["verdict"],
+        "phoneRecordFirstMateVerdictNamed": ["name", "verdict"],
         "phoneRecordFoldFiled": [],
         "phoneRecordFoldFiledMessages": ["count"],
         "phoneRecordFoldFiledPlan": [],
@@ -12198,6 +12249,7 @@ extension PhoneWords {
         "phoneSceneComputerFallback": [],
         "phoneSceneHint": [],
         "phoneSceneLabel": [],
+        "phoneSceneLabelNamed": ["name"],
         "phoneSceneNotBrowsing": [],
         "phoneSceneProgramParts": ["count"],
         "phoneSceneSelected": ["words"],
@@ -15994,7 +16046,9 @@ extension PhoneWords {
         "shellGateFreshCheckPending": [],
         "shellGateFreshCheckTitle": ["label"],
         "shellGateHomeTitle": [],
+        "shellGateHomeTitleNamed": ["name"],
         "shellGateIntro": [],
+        "shellGateIntroNamed": ["name"],
         "shellGateMoveLater": [],
         "shellGateRecoveryTitle": [],
         "shellGateRunLine": ["computer"],

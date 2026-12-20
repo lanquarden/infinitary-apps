@@ -1,4 +1,5 @@
 import { type Card, cardAnswerer } from "./cards";
+import { crewmateDisplayLabel, type DisplayNames } from "./displayNames";
 import * as m from "./i18n/messages.generated.ts";
 import { formatResetText } from "./quota";
 import type { AccountHold, WorkPosture } from "./workPosture";
@@ -84,8 +85,17 @@ export function threadWaitWords(
   wait: ThreadWait,
   crewmate: string | undefined,
   now: number,
+  names?: DisplayNames,
 ): string {
-  const who = crewmate ?? "the crewmate";
+  const named =
+    crewmate === "firstmate"
+      ? names?.firstMate
+      : crewmate?.startsWith("crewmate")
+        ? names?.crewmate
+        : undefined;
+  const who = named
+    ? (crewmateDisplayLabel(names, crewmate) ?? crewmate ?? "the crewmate")
+    : (crewmate ?? "the crewmate");
   const Who = who.charAt(0).toUpperCase() + who.slice(1);
   switch (wait.on) {
     case "checks":

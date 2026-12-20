@@ -60,6 +60,7 @@ import com.getinfinitary.kit.PhoneLastTurn
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneRequest
+import com.getinfinitary.kit.PhoneSavedNames
 import com.getinfinitary.kit.PhoneSession
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -364,6 +365,7 @@ private object ConversationTime {
 @Composable
 private fun RoundView(session: PhoneSession, round: PhoneConversationRound, before: PhoneConversationRound?, working: Boolean, openCard: (String) -> Unit) {
     val palette = LocalPalette.current
+    val names by session.savedNames.collectAsState()
     var showsReplaced by remember(round.id) { mutableStateOf(false) }
     val newDay = round.at > 0 && (before?.let { !ConversationTime.sameDay(it.at, round.at) } ?: true)
     val newTime = round.at > 0 && (newDay || PhoneFormats.time(before?.at ?: 0.0) != PhoneFormats.time(round.at))
@@ -412,18 +414,18 @@ private fun RoundView(session: PhoneSession, round: PhoneConversationRound, befo
         val answer = round.answer
         val reply = round.reply
         when {
-            answer != null -> Mate(answer.text, problem = false, crewmate = answer.who == "crewmate", working = false)
-            reply != null -> Mate(reply.whole, problem = reply.problem == true, crewmate = false, working = false)
-            working -> Mate(null, problem = false, crewmate = false, working = true)
+            answer != null -> Mate(answer.text, problem = false, crewmate = answer.who == "crewmate", working = false, names = names)
+            reply != null -> Mate(reply.whole, problem = reply.problem == true, crewmate = false, working = false, names = names)
+            working -> Mate(null, problem = false, crewmate = false, working = true, names = names)
         }
     }
 }
 
 @Composable
-private fun Mate(words: String?, problem: Boolean, crewmate: Boolean, working: Boolean) {
+private fun Mate(words: String?, problem: Boolean, crewmate: Boolean, working: Boolean, names: PhoneSavedNames = PhoneSavedNames()) {
     val palette = LocalPalette.current
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-        if (crewmate) Text(PhoneMessages.`shellConversationCrewmate`(), style = PhoneFonts.mono, color = palette.muted)
+        if (crewmate) Text(names.crewmateWord, style = PhoneFonts.mono, color = palette.muted)
         else Box(Modifier.padding(top = 5.dp).size(10.dp).background(if (working) palette.hot else palette.accent, CircleShape))
         SelectionContainer(Modifier.weight(1f)) {
             Text(

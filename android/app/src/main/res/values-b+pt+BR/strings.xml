@@ -1040,6 +1040,9 @@
     </plurals>
     <string name="cardConsentUsesLine">Usa %1$s: %2$s</string>
     <string name="cardConsentUsesWhy">Por quê, nas palavras dele: “%1$s”</string>
+    <string name="cardContributorCrewmateNamedOn">%2$s em %1$s</string>
+    <string name="cardContributorCrewmateOn">o tripulante em %1$s</string>
+    <string name="cardContributorFirstMate">seu imediato</string>
     <string name="cardCreditsKeepWaiting">Continuar esperando</string>
     <string name="cardCrewRefusedHeld">Nenhum trabalho novo da tripulação começa nesta conta, e o que já está nela espera, até você retomá-la. Pausar ou remover a conta continua nos Ajustes.</string>
     <string name="cardCrewRefusedKeep">Manter retida</string>
@@ -1302,6 +1305,7 @@
     <string name="cardRecordSpend">Gasto</string>
     <string name="cardRecordStillStarting">Ainda começando. Você pode continuar trabalhando.</string>
     <string name="cardRecordVerdict">Imediato: %1$s</string>
+    <string name="cardRecordVerdictNamed">%1$s: %2$s</string>
     <string name="cardRecordWaitsOn">Aguarda</string>
     <string name="cardRecordWhy">Por quê</string>
     <string name="cardRecordYouSaid">Você disse</string>
@@ -1880,11 +1884,13 @@
     <string name="correctionOfferYourCorrection">Sua correção</string>
     <string name="crewAPart">Uma parte</string>
     <string name="crewFirstmateLabel">Imediato - %1$s</string>
+    <string name="crewFirstmateLabelNamed">%1$s - %2$s</string>
     <string name="crewLabelReview">Revisão: %1$s</string>
     <string name="crewLabels">Rótulos da tripulação</string>
     <string name="crewNextComputers">Próximos computadores</string>
     <string name="crewNextProjects">Próximos projetos</string>
     <string name="crewOrbitLabel">Tripulação - %2$s trabalhando, %1$s ociosos</string>
+    <string name="crewOrbitLabelNamed">%2$s - %3$s trabalhando, %1$s ociosos</string>
     <string name="crewOutOfReach">Fora de alcance</string>
     <string name="crewPartsCount">%1$s concluídas, %2$s em execução, %3$s aguardando</string>
     <string name="crewPreviousComputers">Computadores anteriores</string>
@@ -2454,11 +2460,18 @@
     <string name="feedBuiltInPlace">Feita no local</string>
     <string name="feedByCaptain">Capitão ·\u0020</string>
     <string name="feedByCaptainInPanel">Capitão, no painel %1$s ·\u0020</string>
+    <string name="feedByCaptainInPanelNamed">%1$s, no painel %2$s ·\u0020</string>
+    <string name="feedByCaptainNamed">%1$s ·\u0020</string>
     <string name="feedByFirstMate">Imediato ·\u0020</string>
+    <string name="feedByFirstMateNamed">%1$s ·\u0020</string>
     <string name="feedCaptainImage">Capitão: imagem</string>
+    <string name="feedCaptainImageNamed">%1$s: imagem</string>
     <string name="feedCaptainSaid">Capitão: %1$s</string>
+    <string name="feedCaptainSaidNamed">%1$s: %2$s</string>
     <string name="feedCaptainSet">Capitão · %1$s</string>
     <string name="feedCaptainSetInPanel">Capitão, no painel %1$s · %2$s</string>
+    <string name="feedCaptainSetInPanelNamed">%1$s, no painel %2$s · %3$s</string>
+    <string name="feedCaptainSetNamed">%1$s · %2$s</string>
     <string name="feedCareQuick">Rápido</string>
     <string name="feedCareReviewed">Cuidadoso</string>
     <string name="feedCareStandard">Padrão</string>
@@ -2516,9 +2529,12 @@
     <string name="feedFirstMateMovedKeptConversation">Seu imediato passou para %2$s (%1$s); ele mantém a conversa.</string>
     <string name="feedFirstMateMovedNewConversation">Seu imediato passou para %2$s (%1$s); ele começa uma nova conversa lá.</string>
     <string name="feedFirstMateProblem">Imediato · problema: %1$s</string>
+    <string name="feedFirstMateProblemNamed">%1$s · problema: %2$s</string>
     <string name="feedFirstMateRenewedInstructions">As instruções do seu imediato mudaram, então ele continua em uma nova conversa em %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Imediato: %1$s</string>
+    <string name="feedFirstMateSaidNamed">%1$s: %2$s</string>
     <string name="feedFirstMateSet">Imediato · %1$s</string>
+    <string name="feedFirstMateSetNamed">%1$s · %2$s</string>
     <string name="feedFirstmateStepFiled">Registrada para seu imediato quando %1$s foi mesclada, como o cartão de mesclagem listava</string>
     <string name="feedFirstmateStepFiledWhy">Registrada para seu imediato quando %1$s foi mesclada, como o cartão de mesclagem listava: %2$s</string>
     <string name="feedGuidanceKeepsPlace">Sua mesclagem de \"%1$s\" continua mantida, e a alteração mantém seu lugar. Ela é mesclada assim que o tripulante disser que suas palavras mais recentes deixam o trabalho aprovado como estava.</string>
@@ -2534,6 +2550,7 @@
     <string name="feedNoChecksRecorded">Projeto %1$s · não roda verificações nas solicitações de pull, como o tripulante de %2$s constatou. Suas alterações são mescladas sem esperar verificações.</string>
     <string name="feedNoted">Anotado: %1$s</string>
     <string name="feedPersonalized">Imediato · personalizou: %1$s</string>
+    <string name="feedPersonalizedNamed">%1$s · personalizou: %2$s</string>
     <string name="feedProblem">Problema: %1$s</string>
     <string name="feedProblemFirstMateTold">algo deu errado - seu imediato foi avisado</string>
     <string name="feedProblemNamedFirstMateTold">%1$s - seu imediato foi avisado</string>
@@ -2552,6 +2569,7 @@
     <string name="feedPullOpened">Abriu uma solicitação de pull</string>
     <string name="feedReleased">Publicada fora desta tarefa</string>
     <string name="feedRemembered">Imediato · lembrou: %1$s</string>
+    <string name="feedRememberedNamed">%1$s · lembrou: %2$s</string>
     <plurals name="feedRepairsCapped">
         <item quantity="one">%1$s tentativa de correção não fez as verificações passarem - seu imediato vai perguntar o que fazer</item>
         <item quantity="many">%1$s tentativas de correção não fizeram as verificações passarem - seu imediato vai perguntar o que fazer</item>
@@ -3463,6 +3481,11 @@
         <item quantity="many">Mais %1$s modelos oferecidos não têm nível</item>
         <item quantity="other">Mais %1$s modelos oferecidos não têm nível</item>
     </plurals>
+    <string name="namesCaptain">Capitão</string>
+    <string name="namesCrewTogether">Tripulação</string>
+    <string name="namesCrewmate">Tripulante</string>
+    <string name="namesCrewmateNumbered">%1$s %2$s</string>
+    <string name="namesFirstMate">Imediato</string>
     <string name="noticeAskInProject">%1$s · %2$s</string>
     <string name="noticeReadyToMerge">Pronto para mesclar</string>
     <string name="noticeReply">Resposta</string>
@@ -4272,6 +4295,7 @@
     <string name="phoneRecordFactRunsOn">Roda em</string>
     <string name="phoneRecordFirstMatePending">Seu imediato ainda não disse.</string>
     <string name="phoneRecordFirstMateVerdict">Imediato: %1$s</string>
+    <string name="phoneRecordFirstMateVerdictNamed">%1$s: %2$s</string>
     <string name="phoneRecordFoldFiled">Por que foi registrada</string>
     <plurals name="phoneRecordFoldFiledMessages">
         <item quantity="one">Por que foi registrada e sua %1$s mensagem</item>
@@ -4477,6 +4501,7 @@
     <string name="phoneSceneComputerFallback">Computador</string>
     <string name="phoneSceneHint">Deslize para navegar. Shift-Command-C começa a navegar pela tripulação; as setas a deslocam. Tab seleciona um tripulante, Espaço abre a tarefa dele e Esc para de navegar.</string>
     <string name="phoneSceneLabel">Cena da tripulação</string>
+    <string name="phoneSceneLabelNamed">Cena de %1$s</string>
     <string name="phoneSceneNotBrowsing">Sem navegar</string>
     <plurals name="phoneSceneProgramParts">
         <item quantity="one">Programa, %1$s parte em execução</item>
@@ -8773,7 +8798,9 @@
     <string name="shellGateFreshCheckPending">Verificando...</string>
     <string name="shellGateFreshCheckTitle">Verifique %1$s de novo para começar</string>
     <string name="shellGateHomeTitle">Bem-vindo a bordo do Infinitary, capitão</string>
+    <string name="shellGateHomeTitleNamed">Bem-vindo a bordo do Infinitary, %1$s</string>
     <string name="shellGateIntro">Sou seu imediato. Vou ajudar você a comandar o resto da tripulação.</string>
+    <string name="shellGateIntroNamed">Sou %1$s. Vou ajudar você a comandar o resto da tripulação.</string>
     <string name="shellGateMoveLater">Você pode me mudar para outro computador depois, em Ajustes → Dispositivos.</string>
     <string name="shellGateRecoveryTitle">Configure seu imediato neste computador</string>
     <string name="shellGateRunLine">Conecte uma para o seu imediato em %1$s. O login é feito daqui.</string>

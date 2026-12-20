@@ -1,4 +1,5 @@
 import { DECISION_CARDS_WORDS } from "@shared/decisionCards";
+import { crewmateLabel, type DisplayNames, firstMateLabel } from "@shared/displayNames";
 import { languageLocale } from "@shared/i18n/current";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -46,7 +47,7 @@ function plural(message: (input: { count: number }) => string): RecordWord {
  * `home` names the computer where the first mate lives, from a view of it;
  * absent, it is this computer.
  */
-export function recordWords(home?: string): RecordWords {
+export function recordWords(home?: string, names?: DisplayNames): RecordWords {
   return {
     locale: languageLocale(),
     words: {
@@ -80,6 +81,9 @@ export function recordWords(home?: string): RecordWords {
       recordFactResult: m.recordFactResult(),
       recordFactOperation: m.recordFactOperation(),
       recordFactCrewmate: m.recordFactCrewmate(),
+      recordCrewmateLabel: crewmateLabel(names),
+      recordFirstMateLabel: firstMateLabel(names),
+      recordCrewmateNumbered: m.namesCrewmateNumbered({ name: "{name}", number: "{number}" }),
       recordCrewmateOnModel: m.recordCrewmateOnModel({ crewmate: "{crewmate}", model: "{model}" }),
       recordFactBranch: m.recordFactBranch(),
       recordFactGoesInto: m.recordFactGoesInto(),

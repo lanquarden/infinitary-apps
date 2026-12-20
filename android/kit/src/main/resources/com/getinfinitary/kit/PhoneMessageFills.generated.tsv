@@ -844,6 +844,9 @@ cardConsentUsesActions	count,integration,names	count
 cardConsentUsesEvents	count,integration,names	count
 cardConsentUsesLine	integration,names	
 cardConsentUsesWhy	why	
+cardContributorCrewmateNamedOn	key,name	
+cardContributorCrewmateOn	key	
+cardContributorFirstMate		
 cardCreditsKeepWaiting		
 cardCrewRefusedHeld		
 cardCrewRefusedKeep		
@@ -1058,6 +1061,7 @@ cardRecordRunsOn
 cardRecordSpend		
 cardRecordStillStarting		
 cardRecordVerdict	verdict	
+cardRecordVerdictNamed	name,verdict	
 cardRecordWaitsOn		
 cardRecordWhy		
 cardRecordYouSaid		
@@ -1580,11 +1584,13 @@ correctionOfferUntilMerges	task
 correctionOfferYourCorrection		
 crewAPart		
 crewFirstmateLabel	state	
+crewFirstmateLabelNamed	name,state	
 crewLabelReview	name	
 crewLabels		
 crewNextComputers		
 crewNextProjects		
 crewOrbitLabel	idle,working	
+crewOrbitLabelNamed	idle,name,working	
 crewOutOfReach		
 crewPartsCount	finished,running,waiting	
 crewPreviousComputers		
@@ -2106,11 +2112,18 @@ feedBuildRowStarted	task,title
 feedBuiltInPlace		
 feedByCaptain		
 feedByCaptainInPanel	panel	
+feedByCaptainInPanelNamed	name,panel	
+feedByCaptainNamed	name	
 feedByFirstMate		
+feedByFirstMateNamed	name	
 feedCaptainImage		
+feedCaptainImageNamed	name	
 feedCaptainSaid	preview	
+feedCaptainSaidNamed	name,preview	
 feedCaptainSet	text	
 feedCaptainSetInPanel	panel,text	
+feedCaptainSetInPanelNamed	name,panel,text	
+feedCaptainSetNamed	name,text	
 feedCareQuick		
 feedCareReviewed		
 feedCareStandard		
@@ -2164,9 +2177,12 @@ feedFinished
 feedFirstMateMovedKeptConversation	model,provider	
 feedFirstMateMovedNewConversation	model,provider	
 feedFirstMateProblem	problem	
+feedFirstMateProblemNamed	name,problem	
 feedFirstMateRenewedInstructions	model,provider	
 feedFirstMateSaid	text	
+feedFirstMateSaidNamed	name,text	
 feedFirstMateSet	text	
+feedFirstMateSetNamed	name,text	
 feedFirstmateStepFiled	change	
 feedFirstmateStepFiledWhy	change,why	
 feedGuidanceKeepsPlace	task	
@@ -2182,6 +2198,7 @@ feedNoChecksEnded	change,check,name
 feedNoChecksRecorded	name,task	
 feedNoted	text	
 feedPersonalized	text	
+feedPersonalizedNamed	name,text	
 feedProblem	problem	
 feedProblemFirstMateTold		
 feedProblemNamedFirstMateTold	problem	
@@ -2200,6 +2217,7 @@ feedProjectSettingsCare	care,delivery,merging,name,who
 feedPullOpened		
 feedReleased		
 feedRemembered	text	
+feedRememberedNamed	name,text	
 feedRepairsCapped	rounds	rounds
 feedReported	summary	
 feedReportedBare		
@@ -3003,6 +3021,11 @@ modelWhyStepDifficulty
 modelWhyStepKind		
 modelWhyStepModel		
 modelWhyUnplaced	count	count
+namesCaptain		
+namesCrewTogether		
+namesCrewmate		
+namesCrewmateNumbered	name,number	
+namesFirstMate		
 noticeAskInProject	ask,project	
 noticeReadyToMerge		
 noticeReply		
@@ -3716,6 +3739,7 @@ phoneRecordFactRigor
 phoneRecordFactRunsOn		
 phoneRecordFirstMatePending		
 phoneRecordFirstMateVerdict	verdict	
+phoneRecordFirstMateVerdictNamed	name,verdict	
 phoneRecordFoldFiled		
 phoneRecordFoldFiledMessages	count	count
 phoneRecordFoldFiledPlan		
@@ -3889,6 +3913,7 @@ phoneSceneCloseComputerPreview
 phoneSceneComputerFallback		
 phoneSceneHint		
 phoneSceneLabel		
+phoneSceneLabelNamed	name	
 phoneSceneNotBrowsing		
 phoneSceneProgramParts	count	count
 phoneSceneSelected	words	
@@ -7685,7 +7710,9 @@ shellGateFreshCheckLine	count,label	count
 shellGateFreshCheckPending		
 shellGateFreshCheckTitle	label	
 shellGateHomeTitle		
+shellGateHomeTitleNamed	name	
 shellGateIntro		
+shellGateIntroNamed	name	
 shellGateMoveLater		
 shellGateRecoveryTitle		
 shellGateRunLine	computer	

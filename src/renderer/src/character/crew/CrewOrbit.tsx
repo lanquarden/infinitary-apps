@@ -1,4 +1,5 @@
 import { awayWord } from "@shared/devices";
+import { crewOrbitLabel } from "@shared/displayNames";
 import type { CrewWord } from "@shared/firstRun";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -16,6 +17,7 @@ import {
 import { createPortal } from "react-dom";
 import { useThemeColorsDrawn } from "../../app/colorTheme";
 import { useCommandKeys } from "../../app/keyHints";
+import { savedNamesNow, useSavedNames } from "../../app/savedNames";
 import { motionToken } from "../../design/motion";
 import { litTask, useLitTaskId } from "../../plugins/point/litTask";
 import { requestCharacterReceive, requestCharacterSendoff } from "../emoteSignal";
@@ -1077,7 +1079,7 @@ export function CrewOrbit({
           if (cue.kind === "sendoff") requestCharacterSendoff(cue.dx, cue.dy, cue.strength);
           else requestCharacterReceive();
         }
-        const label = m.crewOrbitLabel({
+        const label = crewOrbitLabel(savedNamesNow(), {
           working: formatNumber(frame.working),
           idle: formatNumber(frame.idle),
         });
@@ -1361,7 +1363,7 @@ export function CrewOrbit({
         if (cue.kind === "sendoff") requestCharacterSendoff(cue.dx, cue.dy, cue.strength);
         else requestCharacterReceive();
       }
-      const label = m.crewOrbitLabel({
+      const label = crewOrbitLabel(savedNamesNow(), {
         working: formatNumber(frame.working),
         idle: formatNumber(frame.idle),
       });
@@ -1548,7 +1550,7 @@ export function CrewOrbit({
           ref={nearRef}
           data-crew-layer="near"
           role="img"
-          aria-label={m.crewOrbitLabel({ working: formatNumber(0), idle: formatNumber(0) })}
+          aria-label={crewOrbitLabel(names, { working: formatNumber(0), idle: formatNumber(0) })}
           style={layerStyle}
         />
         <fieldset
@@ -1740,6 +1742,7 @@ function ComputerPageButton({
   onClick: () => void;
   children: React.ReactNode;
 }) {
+  const names = useSavedNames();
   const {
     keys,
     "aria-keyshortcuts": ariaKeys,

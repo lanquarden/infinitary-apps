@@ -432,6 +432,7 @@
   "phoneRecordFactRunsOn": "Runs on",
   "phoneRecordFirstMatePending": "Your first mate has not said yet.",
   "phoneRecordFirstMateVerdict": "First mate: {verdict}",
+  "phoneRecordFirstMateVerdictNamed": "{name}: {verdict}",
   "phoneRecordFoldFiled": "Why it was filed",
   "phoneRecordFoldFiledMessages": {
     "plural": "count",
@@ -637,6 +638,7 @@
   "phoneSceneComputerFallback": "Computer",
   "phoneSceneHint": "Swipe to browse. Shift-Command-C starts crew browsing; arrow keys pan it. Tab selects a crewmate, Space opens their task, and Escape stops browsing.",
   "phoneSceneLabel": "Crew scene",
+  "phoneSceneLabelNamed": "{name} scene",
   "phoneSceneNotBrowsing": "Not browsing",
   "phoneSceneProgramParts": {
     "plural": "count",

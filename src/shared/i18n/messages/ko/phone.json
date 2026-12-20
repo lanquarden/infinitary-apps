@@ -421,6 +421,7 @@
   "phoneRecordFactRunsOn": "실행 위치",
   "phoneRecordFirstMatePending": "일등항해사가 아직 말하지 않았어요.",
   "phoneRecordFirstMateVerdict": "일등항해사: {verdict}",
+  "phoneRecordFirstMateVerdictNamed": "{name}: {verdict}",
   "phoneRecordFoldFiled": "등록한 이유",
   "phoneRecordFoldFiledMessages": {
     "plural": "count",
@@ -618,6 +619,7 @@
   "phoneSceneComputerFallback": "컴퓨터",
   "phoneSceneHint": "쓸어서 둘러보세요. Shift-Command-C로 선원 둘러보기를 시작하고 화살표 키로 이동해요. Tab으로 선원을 선택하고, Space로 그 작업을 열고, Escape로 둘러보기를 멈춰요.",
   "phoneSceneLabel": "선원 장면",
+  "phoneSceneLabelNamed": "{name} 장면",
   "phoneSceneNotBrowsing": "둘러보지 않음",
   "phoneSceneProgramParts": {
     "plural": "count",

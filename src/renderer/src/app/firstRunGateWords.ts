@@ -3,6 +3,7 @@
  * spec can load, so it reads them from here rather than typing them. Each
  * is worded from the catalog when it is shown.
  */
+import type { DisplayNames } from "@shared/displayNames";
 import * as m from "@shared/i18n/messages.generated";
 
 export const GATE_TITLE = (): string => m.shellGateTitle();
@@ -16,8 +17,10 @@ export const GATE_TITLE = (): string => m.shellGateTitle();
  */
 export const GATE_HOME_TITLE = m.shellGateHomeTitle();
 
-export function gateHomeTitle(): string {
-  return m.shellGateHomeTitle();
+export function gateHomeTitle(names?: DisplayNames): string {
+  return names?.captain
+    ? m.shellGateHomeTitleNamed({ name: names.captain })
+    : m.shellGateHomeTitle();
 }
 
 /** The heading when a subscription is connected and still cannot answer. */
@@ -29,8 +32,8 @@ export function gateRecoveryTitle(): string {
  * The line under the first-screen heading, in the first mate's voice
  * (captain, INF-417); the always-on ask moved to the question under it.
  */
-export function gateIntro(): string {
-  return m.shellGateIntro();
+export function gateIntro(names?: DisplayNames): string {
+  return names?.firstMate ? m.shellGateIntroNamed({ name: names.firstMate }) : m.shellGateIntro();
 }
 
 /**

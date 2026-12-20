@@ -797,6 +797,9 @@
 "cardConsentUses" = "使用";
 "cardConsentUsesLine" = "%1$@ を使用: %2$@";
 "cardConsentUsesWhy" = "理由（パネル自身の言葉）:「%1$@」";
+"cardContributorCrewmateNamedOn" = "%1$@ の%2$@";
+"cardContributorCrewmateOn" = "%1$@ の乗組員";
+"cardContributorFirstMate" = "あなたの一等航海士";
 "cardCreditsKeepWaiting" = "このまま待つ";
 "cardCrewRefusedHeld" = "再開するまで、このアカウントでは新しい乗組員の作業は始まらず、すでに動いている乗組員の作業も待機します。アカウントの一時停止や削除は引き続き設定で行います。";
 "cardCrewRefusedKeep" = "保留のままにする";
@@ -999,6 +1002,7 @@
 "cardRecordSpend" = "費用";
 "cardRecordStillStarting" = "まだ開始中です。作業を続けられます。";
 "cardRecordVerdict" = "一等航海士：%1$@";
+"cardRecordVerdictNamed" = "%1$@：%2$@";
 "cardRecordWaitsOn" = "待機対象";
 "cardRecordWhy" = "理由";
 "cardRecordYouSaid" = "あなたの発言";
@@ -1507,11 +1511,13 @@
 "correctionOfferYourCorrection" = "あなたの訂正";
 "crewAPart" = "パート";
 "crewFirstmateLabel" = "一等航海士 - %1$@";
+"crewFirstmateLabelNamed" = "%1$@ - %2$@";
 "crewLabelReview" = "レビュー: %1$@";
 "crewLabels" = "乗組員のラベル";
 "crewNextComputers" = "次のコンピューター";
 "crewNextProjects" = "次のプロジェクト";
 "crewOrbitLabel" = "乗組員 - %2$@人が作業中、%1$@人が待機中";
+"crewOrbitLabelNamed" = "%2$@ - %3$@人が作業中、%1$@人が待機中";
 "crewOutOfReach" = "連絡がつきません";
 "crewPartsCount" = "%1$@件完了、%2$@件実行中、%3$@件待機中";
 "crewPreviousComputers" = "前のコンピューター";
@@ -2021,11 +2027,18 @@
 "feedBuiltInPlace" = "その場で作成";
 "feedByCaptain" = "船長 · ";
 "feedByCaptainInPanel" = "船長（%1$@ パネル）· ";
+"feedByCaptainInPanelNamed" = "%1$@（%2$@ パネル）· ";
+"feedByCaptainNamed" = "%1$@ · ";
 "feedByFirstMate" = "一等航海士 · ";
+"feedByFirstMateNamed" = "%1$@ · ";
 "feedCaptainImage" = "船長：画像";
+"feedCaptainImageNamed" = "%1$@：画像";
 "feedCaptainSaid" = "船長：%1$@";
+"feedCaptainSaidNamed" = "%1$@：%2$@";
 "feedCaptainSet" = "船長 · %1$@";
 "feedCaptainSetInPanel" = "船長（%1$@ パネル）· %2$@";
+"feedCaptainSetInPanelNamed" = "%1$@（%2$@ パネル）· %3$@";
+"feedCaptainSetNamed" = "%1$@ · %2$@";
 "feedCareQuick" = "クイック";
 "feedCareReviewed" = "慎重";
 "feedCareStandard" = "標準";
@@ -2078,9 +2091,12 @@
 "feedFirstMateMovedKeptConversation" = "一等航海士が %2$@ (%1$@) に移りました。会話はそのまま続きます。";
 "feedFirstMateMovedNewConversation" = "一等航海士が %2$@ (%1$@) に移りました。そこで新しい会話を始めます。";
 "feedFirstMateProblem" = "一等航海士 · 問題：%1$@";
+"feedFirstMateProblemNamed" = "%1$@ · 問題：%2$@";
 "feedFirstMateRenewedInstructions" = "一等航海士の指示が変わったため、%2$@ (%1$@) の新しい会話で続けます。";
 "feedFirstMateSaid" = "一等航海士：%1$@";
+"feedFirstMateSaidNamed" = "%1$@：%2$@";
 "feedFirstMateSet" = "一等航海士 · %1$@";
+"feedFirstMateSetNamed" = "%1$@ · %2$@";
 "feedFirstmateStepFiled" = "%1$@ のマージ時に、マージカードの記載どおり一等航海士の作業として登録";
 "feedFirstmateStepFiledWhy" = "%1$@ のマージ時に、マージカードの記載どおり一等航海士の作業として登録: %2$@";
 "feedGuidanceKeepsPlace" = "「%1$@」のマージは保たれ、その変更は順番を失いません。担当の乗組員があなたの新しい言葉で承認済みの作業は変わらないと答えると、マージされます。";
@@ -2096,6 +2112,7 @@
 "feedNoChecksRecorded" = "プロジェクト %1$@ · %2$@の乗組員が確認したとおり、プルリクエストのチェックを実行しません。変更はチェックを待たずにマージされます。";
 "feedNoted" = "メモ：%1$@";
 "feedPersonalized" = "一等航海士 · パーソナライズ：%1$@";
+"feedPersonalizedNamed" = "%1$@ · パーソナライズ：%2$@";
 "feedProblem" = "問題：%1$@";
 "feedProblemFirstMateTold" = "問題が発生しました - 一等航海士に伝えました";
 "feedProblemNamedFirstMateTold" = "%1$@ - 一等航海士に伝えました";
@@ -2114,6 +2131,7 @@
 "feedPullOpened" = "プルリクエストを作成しました";
 "feedReleased" = "このタスクの外でリリース済み";
 "feedRemembered" = "一等航海士 · 記憶：%1$@";
+"feedRememberedNamed" = "%1$@ · 記憶：%2$@";
 "feedReported" = "報告：%1$@";
 "feedReportedBare" = "報告";
 "feedRepositoryMoved" = "%1$@ リポジトリに移動";
@@ -2890,6 +2908,11 @@
 "modelWhyStepDifficulty" = "2 難易度";
 "modelWhyStepKind" = "1 種類";
 "modelWhyStepModel" = "3 モデル";
+"namesCaptain" = "船長";
+"namesCrewTogether" = "乗組員";
+"namesCrewmate" = "乗組員";
+"namesCrewmateNumbered" = "%1$@ %2$@";
+"namesFirstMate" = "一等航海士";
 "noticeAskInProject" = "%1$@ · %2$@";
 "noticeReadyToMerge" = "マージの準備完了";
 "noticeReply" = "返信";
@@ -3579,6 +3602,7 @@
 "phoneRecordFactRunsOn" = "実行先";
 "phoneRecordFirstMatePending" = "一等航海士はまだ判断を述べていません。";
 "phoneRecordFirstMateVerdict" = "一等航海士：%1$@";
+"phoneRecordFirstMateVerdictNamed" = "%1$@：%2$@";
 "phoneRecordFoldFiled" = "登録した理由";
 "phoneRecordFoldFiledPlan" = "登録した理由と計画がなかった理由";
 "phoneRecordFoldPlan" = "計画がなかった理由";
@@ -3744,6 +3768,7 @@
 "phoneSceneComputerFallback" = "コンピューター";
 "phoneSceneHint" = "スワイプして閲覧します。Shift-Command-C で乗組員の閲覧を開始し、矢印キーで移動します。Tab で乗組員を選択し、Space でそのタスクを開き、Escape で閲覧を終了します。";
 "phoneSceneLabel" = "乗組員のシーン";
+"phoneSceneLabelNamed" = "%1$@のシーン";
 "phoneSceneNotBrowsing" = "閲覧していません";
 "phoneSceneSelected" = "選択中、%1$@";
 "phoneSceneWaitingBatchCheck" = "一括チェックを待っています";
@@ -7415,7 +7440,9 @@
 "shellGateFreshCheckPending" = "確認中...";
 "shellGateFreshCheckTitle" = "始めるには %1$@ をもう一度確認してください";
 "shellGateHomeTitle" = "Infinitary へようこそ、船長";
+"shellGateHomeTitleNamed" = "Infinitary へようこそ、%1$@";
 "shellGateIntro" = "私はあなたの一等航海士です。ほかの乗組員のまとめ役をお手伝いします。";
+"shellGateIntroNamed" = "私は%1$@です。ほかの乗組員のまとめ役をお手伝いします。";
 "shellGateMoveLater" = "あとで「設定 → デバイス」から別のコンピューターへ私を移せます。";
 "shellGateRecoveryTitle" = "このコンピューターで一等航海士を準備";
 "shellGateRunLine" = "%1$@ の一等航海士用に1つ接続してください。サインインはここから行います。";

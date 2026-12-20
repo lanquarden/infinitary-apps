@@ -802,13 +802,13 @@ describe("compact task record frame", () => {
           value.text(),
         ]),
     ).toEqual([
-      ["crewmate", "Crewmate", "crewmate 21 on GPT-6 Sol"],
+      ["crewmate", "Crewmate", "Crewmate 21 on GPT-6 Sol"],
       ["branch", "Branch", "fm/task-ab12"],
       ["delivery", "Delivery", "As a pull request · rigor: Default"],
     ]);
     expect(frame.node("more-preview").text()).toBe("branch · delivery");
     const facts = frame.node("facts").text();
-    expect(facts).toContain("Crewmate crewmate 21 on GPT-6 Sol");
+    expect(facts).toContain("Crewmate Crewmate 21 on GPT-6 Sol");
     expect(facts).toContain("Branch fm/task-ab12");
     expect(facts).toContain("Delivery As a pull request · rigor: Default");
     expect(facts).not.toContain("openai/gpt-6-sol");

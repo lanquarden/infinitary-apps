@@ -421,6 +421,7 @@
   "phoneRecordFactRunsOn": "実行先",
   "phoneRecordFirstMatePending": "一等航海士はまだ判断を述べていません。",
   "phoneRecordFirstMateVerdict": "一等航海士：{verdict}",
+  "phoneRecordFirstMateVerdictNamed": "{name}：{verdict}",
   "phoneRecordFoldFiled": "登録した理由",
   "phoneRecordFoldFiledMessages": {
     "plural": "count",
@@ -618,6 +619,7 @@
   "phoneSceneComputerFallback": "コンピューター",
   "phoneSceneHint": "スワイプして閲覧します。Shift-Command-C で乗組員の閲覧を開始し、矢印キーで移動します。Tab で乗組員を選択し、Space でそのタスクを開き、Escape で閲覧を終了します。",
   "phoneSceneLabel": "乗組員のシーン",
+  "phoneSceneLabelNamed": "{name}のシーン",
   "phoneSceneNotBrowsing": "閲覧していません",
   "phoneSceneProgramParts": {
     "plural": "count",

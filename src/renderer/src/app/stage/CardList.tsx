@@ -1,5 +1,6 @@
 import { CARD_LEAVE, wordedNoteDone } from "@shared/cardLeave";
 import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
+import { crewmateLabel, firstMateLabel } from "@shared/displayNames";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { type KeyboardEvent, useId, useLayoutEffect, useRef, useState } from "react";
@@ -14,6 +15,7 @@ import { StatusDot } from "../../design/core/StatusDot";
 import { TaskPriorityMark } from "../../design/core/TaskPriorityMark";
 import { TaskKeyText } from "../../design/panel/TaskKey";
 import type { CommandKeys } from "../keyHints";
+import { savedNamesNow } from "../savedNames";
 import { isHeldEntry, pagedIndex, type StackEntry } from "../stack";
 import "./cardList.css";
 
@@ -80,7 +82,7 @@ function heldHeading(entry: StackEntry): Omit<RowFacts, "chip" | "projects"> {
   });
   if (entry.recordTaskId) return of(m.uiCardTaskRecord(), entry.recordTaskId);
   if (entry.browserTaskId) return of(m.cardBrowserWord(), entry.browserTaskId);
-  if (entry.crewmateTaskId) return of(m.taskTabCrewmate(), entry.crewmateTaskId);
+  if (entry.crewmateTaskId) return of(crewmateLabel(savedNamesNow()), entry.crewmateTaskId);
   if (entry.panelCard) return of(entry.panelCard.title, undefined);
   return of(entry.title || m.cardPastMeta(), undefined);
 }
@@ -359,7 +361,7 @@ function useCardRow(card: Card): RowFacts {
   const firstmate = firstmateOwnCard(card);
   return {
     chip: cardKindChip(card.ended ? "ended" : cardPresentation(card)),
-    key: firstmate ? m.crewmateFirstmate() : (task?.key ?? ""),
+    key: firstmate ? firstMateLabel(savedNamesNow()) : (task?.key ?? ""),
     ...(firstmate && card.projects
       ? { projects: card.projects.map((project) => project.key) }
       : {}),

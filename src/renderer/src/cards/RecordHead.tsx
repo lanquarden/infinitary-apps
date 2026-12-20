@@ -1,4 +1,5 @@
 import { DELIVERY_BASIS_WORDS, DELIVERY_FACTS_LABEL } from "@shared/deliveryFacts";
+import { filingVerdictLabel } from "@shared/displayNames";
 import { formatList, formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { nowGroupOf } from "@shared/nowPanel";
@@ -6,6 +7,7 @@ import { partWordOf, recordAttentionOf, recordClosedLineOf } from "@shared/recor
 import { taskStatusOf } from "@shared/taskPresentation";
 import type { TaskDetail, TaskView } from "@shared/tasks";
 import { type ReactNode, useRef, useState } from "react";
+import { useSavedNames } from "../app/savedNames";
 import { Age, useMinute } from "../design/core/TaskFacts";
 import { TaskStatusMark } from "../design/core/TaskStatusMark";
 import { openTaskFromKey } from "../plugins/point/openTask";
@@ -25,6 +27,7 @@ export function RecordAttention({
   detail: TaskDetail;
   onOpenChange: (url: string) => void;
 }) {
+  const names = useSavedNames();
   const now = useMinute();
   const attention = recordAttentionOf(detail, now);
   const closed = attention ? null : recordClosedLineOf(detail);
@@ -58,9 +61,7 @@ export function RecordAttention({
             {filing.why || m.cardRecordNoReason()}
           </p>
           <p className="verdict" data-record-verdict="">
-            {filing.verdict
-              ? m.cardRecordVerdict({ verdict: filing.verdict })
-              : m.cardRecordNoVerdict()}
+            {filing.verdict ? filingVerdictLabel(names, filing.verdict) : m.cardRecordNoVerdict()}
           </p>
         </section>
       )}
@@ -356,6 +357,7 @@ export function RecordGoal({
   open: boolean;
   onToggle: (open: boolean) => void;
 }) {
+  const names = useSavedNames();
   const now = useMinute();
   const fold = recordWordsFoldName(detail);
   if (!detail.goal && !fold) return null;
@@ -391,7 +393,7 @@ export function RecordGoal({
                   {!closed && (
                     <p className="verdict" data-record-filed-verdict="">
                       {filing.verdict
-                        ? m.cardRecordVerdict({ verdict: filing.verdict })
+                        ? filingVerdictLabel(names, filing.verdict)
                         : m.cardRecordNoVerdict()}
                     </p>
                   )}

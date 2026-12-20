@@ -6,6 +6,7 @@ import type {
   ConversationCard as RoundCard,
 } from "@shared/conversation";
 import { newerRound, sentAsMessage } from "@shared/conversation";
+import { crewmateLabel } from "@shared/displayNames";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { LastTurn } from "@shared/lastTurn";
@@ -37,6 +38,7 @@ import {
 import { MateMark } from "./LastTurn";
 import { conversationHeading } from "./lastTurnWords";
 import { conversationFocus, focusHoldsBack, useProjectFocus } from "./projectFocus";
+import { savedNamesNow } from "./savedNames";
 import type { ConversationEntry, ConversationView } from "./stack";
 import { useShellStore } from "./store";
 import { replyText } from "./takeBack";
@@ -255,7 +257,7 @@ function Mate({
       {who === "firstmate" ? (
         <MateMark working={working} />
       ) : (
-        <span className="conversation-crew">{m.shellConversationCrewmate()}</span>
+        <span className="conversation-crew">{crewmateLabel(savedNamesNow())}</span>
       )}
       <div
         className="conversation-words"

@@ -797,6 +797,9 @@
 "cardConsentUses" = "يستخدم";
 "cardConsentUsesLine" = "يستخدم %1$@: %2$@";
 "cardConsentUsesWhy" = "السبب، بكلماتها: «%1$@»";
+"cardContributorCrewmateNamedOn" = "%2$@ على %1$@";
+"cardContributorCrewmateOn" = "فرد الطاقم على %1$@";
+"cardContributorFirstMate" = "نائب القبطان";
 "cardCreditsKeepWaiting" = "متابعة الانتظار";
 "cardCrewRefusedHeld" = "لن يبدأ أي عمل جديد للطاقم على هذا الحساب، وسينتظر عمل الطاقم الجاري عليه، حتى تستأنفه. يبقى إيقاف الحساب مؤقتًا أو إزالته في الإعدادات.";
 "cardCrewRefusedKeep" = "إبقاؤه محتجزًا";
@@ -999,6 +1002,7 @@
 "cardRecordSpend" = "الإنفاق";
 "cardRecordStillStarting" = "لا تزال قيد البدء. يمكنك متابعة العمل.";
 "cardRecordVerdict" = "نائب القبطان: %1$@";
+"cardRecordVerdictNamed" = "%1$@: %2$@";
 "cardRecordWaitsOn" = "تنتظر";
 "cardRecordWhy" = "السبب";
 "cardRecordYouSaid" = "قلت";
@@ -1507,11 +1511,13 @@
 "correctionOfferYourCorrection" = "تصحيحك";
 "crewAPart" = "جزء";
 "crewFirstmateLabel" = "نائب القبطان - %1$@";
+"crewFirstmateLabelNamed" = "%1$@ - %2$@";
 "crewLabelReview" = "مراجعة: %1$@";
 "crewLabels" = "تسميات الطاقم";
 "crewNextComputers" = "الحواسيب التالية";
 "crewNextProjects" = "المشاريع التالية";
 "crewOrbitLabel" = "الطاقم - %2$@ قيد العمل، %1$@ خامل";
+"crewOrbitLabelNamed" = "%2$@ - %3$@ قيد العمل، %1$@ خامل";
 "crewOutOfReach" = "خارج المتناول";
 "crewPartsCount" = "%1$@ منتهٍ، %2$@ قيد التشغيل، %3$@ بالانتظار";
 "crewPreviousComputers" = "الحواسيب السابقة";
@@ -2021,11 +2027,18 @@
 "feedBuiltInPlace" = "بُنيت في مكانها";
 "feedByCaptain" = "القبطان · ";
 "feedByCaptainInPanel" = "القبطان، في لوحة %1$@ · ";
+"feedByCaptainInPanelNamed" = "%1$@، في لوحة %2$@ · ";
+"feedByCaptainNamed" = "%1$@ · ";
 "feedByFirstMate" = "نائب القبطان · ";
+"feedByFirstMateNamed" = "%1$@ · ";
 "feedCaptainImage" = "القبطان: صورة";
+"feedCaptainImageNamed" = "%1$@: صورة";
 "feedCaptainSaid" = "القبطان: %1$@";
+"feedCaptainSaidNamed" = "%1$@: %2$@";
 "feedCaptainSet" = "القبطان · %1$@";
 "feedCaptainSetInPanel" = "القبطان، في لوحة %1$@ · %2$@";
+"feedCaptainSetInPanelNamed" = "%1$@، في لوحة %2$@ · %3$@";
+"feedCaptainSetNamed" = "%1$@ · %2$@";
 "feedCareQuick" = "سريع";
 "feedCareReviewed" = "متأنٍّ";
 "feedCareStandard" = "افتراضي";
@@ -2078,9 +2091,12 @@
 "feedFirstMateMovedKeptConversation" = "انتقل نائب القبطان إلى %2$@ (%1$@)؛ ويحتفظ بمحادثته.";
 "feedFirstMateMovedNewConversation" = "انتقل نائب القبطان إلى %2$@ (%1$@)؛ ويبدأ محادثة جديدة هناك.";
 "feedFirstMateProblem" = "نائب القبطان · مشكلة: %1$@";
+"feedFirstMateProblemNamed" = "%1$@ · مشكلة: %2$@";
 "feedFirstMateRenewedInstructions" = "تغيّرت تعليمات نائب القبطان، فهو يتابع في محادثة جديدة على %2$@ (%1$@).";
 "feedFirstMateSaid" = "نائب القبطان: %1$@";
+"feedFirstMateSaidNamed" = "%1$@: %2$@";
 "feedFirstMateSet" = "نائب القبطان · %1$@";
+"feedFirstMateSetNamed" = "%1$@ · %2$@";
 "feedFirstmateStepFiled" = "سُجّلت لنائب القبطان عند دمج %1$@، كما ذكرت بطاقة الدمج";
 "feedFirstmateStepFiledWhy" = "سُجّلت لنائب القبطان عند دمج %1$@، كما ذكرت بطاقة الدمج: %2$@";
 "feedGuidanceKeepsPlace" = "دمجك لـ\"%1$@\" محفوظ، ويبقى تغييره في مكانه. يُدمج حالما يقول فرد الطاقم إن كلماتك الأحدث تُبقي العمل الذي وافقت عليه كما هو.";
@@ -2096,6 +2112,7 @@
 "feedNoChecksRecorded" = "المشروع %1$@ · لا يشغّل فحوصات طلبات السحب، كما وجد فرد طاقم %2$@. تُدمج تغييراته دون انتظار الفحوصات.";
 "feedNoted" = "ملاحظة: %1$@";
 "feedPersonalized" = "نائب القبطان · خصّص: %1$@";
+"feedPersonalizedNamed" = "%1$@ · خصّص: %2$@";
 "feedProblem" = "مشكلة: %1$@";
 "feedProblemFirstMateTold" = "حدث خطأ - أُبلغ نائب القبطان";
 "feedProblemNamedFirstMateTold" = "%1$@ - أُبلغ نائب القبطان";
@@ -2114,6 +2131,7 @@
 "feedPullOpened" = "فُتح طلب سحب";
 "feedReleased" = "أُصدرت خارج هذه المهمة";
 "feedRemembered" = "نائب القبطان · تذكّر: %1$@";
+"feedRememberedNamed" = "%1$@ · تذكّر: %2$@";
 "feedReported" = "التقرير: %1$@";
 "feedReportedBare" = "أُرسل تقرير";
 "feedRepositoryMoved" = "نُقلت إلى المستودع %1$@";
@@ -2890,6 +2908,11 @@
 "modelWhyStepDifficulty" = "2 الصعوبة";
 "modelWhyStepKind" = "1 النوع";
 "modelWhyStepModel" = "3 النموذج";
+"namesCaptain" = "القبطان";
+"namesCrewTogether" = "الطاقم";
+"namesCrewmate" = "فرد الطاقم";
+"namesCrewmateNumbered" = "%1$@ %2$@";
+"namesFirstMate" = "نائب القبطان";
 "noticeAskInProject" = "%1$@ · %2$@";
 "noticeReadyToMerge" = "جاهز للدمج";
 "noticeReply" = "رد";
@@ -3579,6 +3602,7 @@
 "phoneRecordFactRunsOn" = "تعمل على";
 "phoneRecordFirstMatePending" = "لم يُبدِ نائب القبطان رأيه بعد.";
 "phoneRecordFirstMateVerdict" = "نائب القبطان: %1$@";
+"phoneRecordFirstMateVerdictNamed" = "%1$@: %2$@";
 "phoneRecordFoldFiled" = "سبب إدراجها";
 "phoneRecordFoldFiledPlan" = "سبب إدراجها وسبب غياب الخطة";
 "phoneRecordFoldPlan" = "سبب غياب الخطة";
@@ -3744,6 +3768,7 @@
 "phoneSceneComputerFallback" = "حاسوب";
 "phoneSceneHint" = "اسحب للتصفح. يبدأ Shift-Command-C تصفح الطاقم، وتحرّكه مفاتيح الأسهم. يحدد Tab فرد طاقم، ويفتح Space مهمته، ويوقف Escape التصفح.";
 "phoneSceneLabel" = "مشهد الطاقم";
+"phoneSceneLabelNamed" = "مشهد %1$@";
 "phoneSceneNotBrowsing" = "لا يجري التصفح";
 "phoneSceneSelected" = "محدد، %1$@";
 "phoneSceneWaitingBatchCheck" = "في انتظار فحص الدفعة";
@@ -7415,7 +7440,9 @@
 "shellGateFreshCheckPending" = "جارٍ الفحص...";
 "shellGateFreshCheckTitle" = "افحص %1$@ مجددًا للبدء";
 "shellGateHomeTitle" = "مرحبًا بك على متن Infinitary أيها القبطان";
+"shellGateHomeTitleNamed" = "مرحبًا بك على متن Infinitary، %1$@";
 "shellGateIntro" = "أنا نائب القبطان. سأساعدك في إدارة بقية الطاقم.";
+"shellGateIntroNamed" = "أنا %1$@. سأساعدك في إدارة بقية الطاقم.";
 "shellGateMoveLater" = "يمكنك نقلي إلى حاسوب آخر لاحقًا من الإعدادات ← الأجهزة.";
 "shellGateRecoveryTitle" = "إعداد نائب القبطان على هذا الحاسوب";
 "shellGateRunLine" = "اربط اشتراكًا لنائب القبطان على %1$@. يُسجَّل الدخول إليه من هنا.";

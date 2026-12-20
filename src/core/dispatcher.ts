@@ -1043,7 +1043,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     // The feed is a view (task-system P3): the record's own feed-worthy
     // timeline events merged with the few task-less activity lines.
-    "inf:feed:recent": (read) => namedFor(read, recentFeed(services.tasks, services.activity, 200)),
+    "inf:feed:recent": (read) =>
+      namedFor(
+        read,
+        recentFeed(services.tasks, services.activity, 200, services.settings.getSavedNames()),
+      ),
 
     "inf:crew:counts": () => services.supervisor.facts.crewCounts(),
 
@@ -1181,6 +1185,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.settings.setDictation(setting);
       emit("inf:settings:dictation", services.settings.getDictation());
       return services.settings.getDictation();
+    },
+    "inf:settings:saved-names:get": () => services.settings.getSavedNames(),
+    "inf:settings:saved-names:set": (patch) => {
+      const next = services.settings.setSavedNames(patch);
+      emit("inf:settings:saved-names", next);
+      return next;
     },
     ...plainSettingsChannels(services),
     "inf:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
