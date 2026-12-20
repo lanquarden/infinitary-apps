@@ -1,5 +1,10 @@
 import { DECISION_CARDS_WORDS } from "@shared/decisionCards";
-import { crewmateLabel, type DisplayNames, firstMateLabel } from "@shared/displayNames";
+import {
+  crewmateLabel,
+  type DisplayNames,
+  directionIsolated,
+  firstMateLabel,
+} from "@shared/displayNames";
 import { languageLocale } from "@shared/i18n/current";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -83,7 +88,10 @@ export function recordWords(home?: string, names?: DisplayNames): RecordWords {
       recordFactCrewmate: m.recordFactCrewmate(),
       recordCrewmateLabel: crewmateLabel(names),
       recordFirstMateLabel: firstMateLabel(names),
-      recordCrewmateNumbered: m.namesCrewmateNumbered({ name: "{name}", number: "{number}" }),
+      recordCrewmateNumbered: m.namesCrewmateNumbered({
+        name: names?.crewmate ? directionIsolated("{name}") : "{name}",
+        number: "{number}",
+      }),
       recordCrewmateOnModel: m.recordCrewmateOnModel({ crewmate: "{crewmate}", model: "{model}" }),
       recordFactBranch: m.recordFactBranch(),
       recordFactGoesInto: m.recordFactGoesInto(),

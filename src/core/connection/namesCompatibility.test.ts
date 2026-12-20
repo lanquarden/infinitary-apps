@@ -199,7 +199,10 @@ describe("contributor task key capability", () => {
       }) as CoreDispatch,
     });
     const grant = await at.join();
-    const older = await connectClient(grant, { system: { system: "macos" } });
+    const older = await connectClient(grant, {
+      changes: ["saved-names"],
+      system: { system: "macos" },
+    });
     const named = await connectClient(grant, {
       changes: ["contributor-task-key"],
       system: { system: "macos" },

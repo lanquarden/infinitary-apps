@@ -170,7 +170,7 @@ test("saved names label a numbered crewmate in English and Spanish", async () =>
     await expect(recordTab(page, "crewmate")).toContainText("Manolito");
     await openRecordMore(page);
     const fact = recordFrame(page).locator('[data-record-fact="crewmate"]');
-    await expect(fact).toContainText("Manolito 21");
+    await expect(fact).toContainText("\u2068Manolito\u2069 21");
     await expect(fact).not.toContainText("crewmate 21");
     if (evidence) await page.screenshot({ path: join(evidence, "record-en-named.png") });
 
@@ -183,7 +183,7 @@ test("saved names label a numbered crewmate in English and Spanish", async () =>
     await expect(recordTab(page, "crewmate")).toContainText("Manolito");
     await openRecordMore(page);
     await expect(recordFrame(page).locator('[data-record-fact="crewmate"]')).toContainText(
-      "Manolito 21",
+      "\u2068Manolito\u2069 21",
     );
     await expect(recordFrame(page).locator('[data-record-fact="crewmate"]')).not.toContainText(
       "Tripulante 21",
@@ -296,7 +296,7 @@ test("saved names keep Activity and verdict history while current labels follow 
     await expect(recordTab(page, "crewmate")).toContainText("Manolito");
     await openRecordMore(page);
     await expect(recordFrame(page).locator('[data-record-fact="crewmate"]')).toContainText(
-      "Manolito 21",
+      "\u2068Manolito\u2069 21",
     );
     const words = recordCard(page).locator('[data-record-section="words"] > summary');
     if ((await words.count()) > 0) await words.evaluate((el) => (el as HTMLElement).click());
@@ -615,7 +615,8 @@ test("saved names keep right-to-left order and containment in an Arabic record a
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.locator("html")).toHaveAttribute("lang", "ar");
 
-    // The record facts read the mixed saved name before its crew number.
+    // Reading order: the isolated saved name reads whole before its number,
+    // so the whole name lies to the right of the number in Arabic.
     const arabic = <T>(read: () => T): T => inLanguage("ar", read);
     const expectedFact = arabic(() => numberedCrewmateLabel(names, 21));
     const numberText = formatNumber(21);
@@ -642,20 +643,12 @@ test("saved names keep right-to-left order and containment in an Arabic record a
     expect(factText.indexOf(names.crewmate)).toBeLessThan(factText.indexOf(numberText));
     const factNameBox = await textRunBox(fact, names.crewmate);
     const factNumberBox = await textRunBox(fact, numberText);
-    const factArabicBox = await textRunBox(fact, "ليلى");
-    const factLatinBox = await textRunBox(fact, "Manolo");
-    for (const box of [factNameBox, factNumberBox, factArabicBox, factLatinBox]) {
+    for (const box of [factNameBox, factNumberBox]) {
       expect(across(box, factBox)).toEqual([]);
       expect(within(box, bodyBox)).toEqual([]);
     }
-    // The mixed saved name's Arabic and Latin runs order right to left, with
-    // the number in its own gap between them and nothing overlapping.
-    expect(intersects(factLatinBox, factNumberBox)).toBe(false);
-    expect(intersects(factNumberBox, factArabicBox)).toBe(false);
-    expect(intersects(factArabicBox, factLatinBox)).toBe(false);
-    const center = (box: Rect) => box.x + box.width / 2;
-    expect(center(factLatinBox)).toBeLessThan(center(factNumberBox));
-    expect(center(factNumberBox)).toBeLessThan(center(factArabicBox));
+    expect(intersects(factNameBox, factNumberBox)).toBe(false);
+    expect(factNameBox.x).toBeGreaterThan(factNumberBox.x + factNumberBox.width);
     if (evidence) await page.screenshot({ path: join(evidence, "record-ar-named.png") });
   } finally {
     await launched.close();
@@ -890,7 +883,7 @@ test("a connected window catches up saved names after the home missed a rename",
     await expect(recordTab(page, "crewmate")).toContainText("Manolito");
     await openRecordMore(page);
     await expect(recordFrame(page).locator('[data-record-fact="crewmate"]')).toContainText(
-      "Manolito 21",
+      "\u2068Manolito\u2069 21",
     );
 
     // The home goes away; the rename is saved there while this window cannot hear it.
@@ -907,7 +900,7 @@ test("a connected window catches up saved names after the home missed a rename",
     await expect(top).toHaveAttribute("data-freshness", "live", { timeout: 30_000 });
     await expect(recordTab(page, "crewmate")).toContainText("Renata");
     await expect(recordFrame(page).locator('[data-record-fact="crewmate"]')).toContainText(
-      "Renata 21",
+      "\u2068Renata\u2069 21",
     );
     await expect(recordFrame(page).locator('[data-record-fact="crewmate"]')).not.toContainText(
       "Manolito",

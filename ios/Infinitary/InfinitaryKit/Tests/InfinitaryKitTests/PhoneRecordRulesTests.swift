@@ -255,7 +255,7 @@ struct PhoneRecordRulesTests {
         let names = PhoneSavedNames(crewmate: "Manolito")
         #expect(PhoneRecord.Tab.crewmate.label(names: names) == "Manolito")
         #expect(PhoneRecord.Tab.crewmate.id == "crewmate")
-        #expect(names.assigneeLabel("crewmate 21") == PhoneMessages.namesCrewmateNumbered(name: "Manolito", number: "21"))
+        #expect(names.assigneeLabel("crewmate 21") == PhoneMessages.namesCrewmateNumbered(name: "\u{2068}Manolito\u{2069}", number: "21"))
         for kept in ["crewmate 01", "crewmate 0", "crewmate -3", "crewmate 7.5", "crewmate 9007199254740992", "lead 21"] {
             #expect(names.assigneeLabel(kept) == kept)
         }

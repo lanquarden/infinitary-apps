@@ -31,12 +31,21 @@ export function crewmateNumber(assignee: string | undefined): number | null {
 }
 
 /**
+ * A saved name in a first-strong isolate, so a mixed-direction name stays
+ * one piece beside a following number or suffix instead of splitting around it.
+ */
+export function directionIsolated(text: string): string {
+  return `\u2068${text}\u2069`;
+}
+
+/**
  * A numbered crewmate from the role and the number `crewSessions.ts` stored
  * ("crewmate 7"), so saving a name or viewing in another language changes the
  * label and never the number or the stored assignee.
  */
 export function numberedCrewmateLabel(names: DisplayNames, number: number): string {
-  return m.namesCrewmateNumbered({ name: crewmateLabel(names), number: formatNumber(number) });
+  const name = names?.crewmate ? directionIsolated(names.crewmate) : crewmateLabel(names);
+  return m.namesCrewmateNumbered({ name, number: formatNumber(number) });
 }
 
 /**

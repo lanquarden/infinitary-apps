@@ -78,14 +78,21 @@ describe("saved display names in labels", () => {
     expect(crewmateNumber("crewmate 01")).toBeNull();
     expect(crewmateNumber("crewmate 99999999999999999999")).toBeNull();
     expect(crewmateNumber("crewmate")).toBeNull();
-    expect(numberedCrewmateLabel({ crewmate: "Manolito" }, 21)).toBe("Manolito 21");
+    expect(numberedCrewmateLabel({ crewmate: "Manolito" }, 21)).toBe("\u2068Manolito\u2069 21");
+    expect(numberedCrewmateLabel({ crewmate: "ليلى Manolo" }, 21)).toBe(
+      "\u2068ليلى Manolo\u2069 21",
+    );
     expect(numberedCrewmateLabel(undefined, 21)).toBe("Crewmate 21");
-    expect(crewmateDisplayLabel({ crewmate: "Manolito" }, "crewmate 21")).toBe("Manolito 21");
+    expect(crewmateDisplayLabel({ crewmate: "Manolito" }, "crewmate 21")).toBe(
+      "\u2068Manolito\u2069 21",
+    );
     expect(crewmateDisplayLabel(undefined, "crewmate 21")).toBe("Crewmate 21");
     expect(crewmateDisplayLabel(undefined, "firstmate")).toBe("First mate");
     expect(crewmateDisplayLabel({ firstMate: "Manolito" }, "firstmate")).toBe("Manolito");
     expect(crewmateDisplayLabel(undefined, "custom stored value")).toBe("custom stored value");
-    expect(crewmateSurfaceLabel({ crewmate: "Manolito" }, "crewmate 7")).toBe("Manolito 7");
+    expect(crewmateSurfaceLabel({ crewmate: "Manolito" }, "crewmate 7")).toBe(
+      "\u2068Manolito\u2069 7",
+    );
     expect(crewmateSurfaceLabel(undefined, null)).toBe("Crewmate");
   });
 

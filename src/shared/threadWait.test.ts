@@ -123,7 +123,7 @@ describe("the waiting line's words", () => {
         m.cardThreadWaitAuthor({ who: "Tripulante 7", wayOn: m.cardThreadPutAsideWayOn() }),
       );
       const literal = threadWaitWords({ on: "checks" }, "crewmate 7", NOW, { crewmate: "iManolo" });
-      expect(literal).toContain("Guardado. iManolo 7 está esperando");
+      expect(literal).toContain("Guardado. \u2068iManolo\u2069 7 está esperando");
       expect(literal).not.toContain("IManolo");
       const held = threadWaitWords(
         { on: "account", hold: { class: "no_headroom", provider: "Claude", resetsAt: AT_1_10 } },

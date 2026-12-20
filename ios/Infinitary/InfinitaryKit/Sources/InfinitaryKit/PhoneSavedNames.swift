@@ -56,7 +56,9 @@ public struct PhoneSavedNames: Sendable, Equatable {
             let rest = String(assignee.dropFirst(prefix.count))
             if let number = Int(rest), number > 0, number <= 9_007_199_254_740_991, String(number) == rest {
                 let formatted = number.formatted(.number.locale(PhoneFormats.locale))
-                return PhoneMessages.namesCrewmateNumbered(name: crewmateWord, number: formatted)
+                // Keep the saved name whole beside the number's direction.
+                let word = crewmate.map { "\u{2068}\($0)\u{2069}" } ?? PhoneMessages.namesCrewmate()
+                return PhoneMessages.namesCrewmateNumbered(name: word, number: formatted)
             }
         }
         return assignee

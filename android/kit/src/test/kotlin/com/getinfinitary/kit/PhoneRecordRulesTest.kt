@@ -227,7 +227,7 @@ class PhoneRecordRulesTest {
         val names = PhoneSavedNames(crewmate = "Manolito")
         assertEquals("Manolito", PhoneRecord.Tab.crewmate.labelFor(names))
         assertEquals("crewmate", PhoneRecord.Tab.crewmate.id)
-        assertEquals(PhoneMessages.namesCrewmateNumbered("Manolito", "21"), names.assigneeLabel("crewmate 21"))
+        assertEquals(PhoneMessages.namesCrewmateNumbered("\u2068Manolito\u2069", "21"), names.assigneeLabel("crewmate 21"))
         for (kept in listOf("crewmate 01", "crewmate 0", "crewmate -3", "crewmate 7.5", "crewmate 9007199254740992", "lead 21")) {
             assertEquals(kept, names.assigneeLabel(kept))
         }

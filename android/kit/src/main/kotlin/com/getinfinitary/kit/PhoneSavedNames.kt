@@ -49,7 +49,9 @@ data class PhoneSavedNames(
             val number = rest.toLongOrNull()
             if (number != null && number > 0 && number <= 9_007_199_254_740_991L && number.toString() == rest) {
                 val formatted = NumberFormat.getIntegerInstance(PhoneFormats.locale).format(number)
-                return PhoneMessages.namesCrewmateNumbered(crewmateWord, formatted)
+                // Keep the saved name whole beside the number's direction.
+                val word = crewmate?.let { "\u2068${it}\u2069" } ?: PhoneMessages.namesCrewmate()
+                return PhoneMessages.namesCrewmateNumbered(word, formatted)
             }
         }
         return assignee

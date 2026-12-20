@@ -781,7 +781,7 @@ describe("compact task record frame", () => {
     const firstmate = "Ana {toString}";
     const frame = mount({ names: { crewmate, firstMate: firstmate } });
     frame.push(task({ assignee: "crewmate 21" }));
-    expect(frame.node("facts").text()).toContain(`${crewmate} 21`);
+    expect(frame.node("facts").text()).toContain(`\u2068${crewmate}\u2069 21`);
     frame.push(task({ assignee: "firstmate" }));
     expect(frame.node("facts").text()).toContain(firstmate);
   });

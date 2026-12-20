@@ -159,6 +159,12 @@ extension PhoneJourney {
         let savedName = try XCTUnwrap(saved["name"] as? String)
         let renamed = try XCTUnwrap(saved["renamed"] as? String)
         let longName = try XCTUnwrap(saved["longName"] as? String)
+        // The phone may set the saved name apart as its own direction (U+2068 and U+2069).
+        let numbered = { (name: String) in
+            app.staticTexts.matching(
+                NSPredicate(format: "label IN %@", ["\(name) 21", "\u{2068}\(name)\u{2069} 21"])
+            ).firstMatch
+        }
         showCard(savedTitle)
         XCTAssertTrue(taskKey.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(taskKey)
@@ -168,18 +174,18 @@ extension PhoneJourney {
         XCTAssertEqual(crewmateTab.label, savedName)
         let moreRow = app.descendants(matching: .any).matching(identifier: "task-record-more").firstMatch
         revealOnRecord(moreRow); tapOnPhone(moreRow)
-        XCTAssertTrue(app.staticTexts["\(savedName) 21"].waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(numbered(savedName).waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(app.staticTexts["crewmate 21"].exists, "The record shows the saved word, not the stored assignee")
         _ = try await home("saved-names-rename")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in crewmateTab.label == renamed }, object: nil, timeout: 10), .completed,
                        "A live rename reaches the Crewmate tab\n\(app.debugDescription)")
-        XCTAssertTrue(app.staticTexts["\(renamed) 21"].waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertFalse(app.staticTexts["\(savedName) 21"].exists, "The old saved name is gone")
+        XCTAssertTrue(numbered(renamed).waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(numbered(savedName).exists, "The old saved name is gone")
         _ = try await home("saved-names-clear")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in crewmateTab.label == "Crewmate" }, object: nil, timeout: 10), .completed,
                        "Clearing saved names returns the localized word\n\(app.debugDescription)")
         XCTAssertTrue(app.staticTexts["Crewmate 21"].waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertFalse(app.staticTexts["\(renamed) 21"].exists)
+        XCTAssertFalse(numbered(renamed).exists)
         _ = try await home("saved-names-long-spanish")
         app.terminate()
         app.launchArguments = ["-AppleLanguages", "(es)", "-AppleLocale", "es_ES"]
@@ -194,9 +200,12 @@ extension PhoneJourney {
         XCTAssertEqual(spanishTab.label, longName)
         let moreSpanish = app.descendants(matching: .any).matching(identifier: "task-record-more").firstMatch
         revealOnRecord(moreSpanish); tapOnPhone(moreSpanish)
-        let longValue = app.staticTexts["\(longName) 21"]
+        let longValue = numbered(longName)
         revealOnRecord(longValue)
-        XCTAssertEqual(longValue.label, "\(longName) 21", "The fact cuts the long saved name")
+        XCTAssertTrue(
+            ["\(longName) 21", "\u{2068}\(longName)\u{2069} 21"].contains(longValue.label),
+            "The fact cuts the long saved name"
+        )
         XCTAssertFalse(app.staticTexts["Tripulante 21"].exists, "The Spanish default did not replace the saved name")
 
         // INF-14151: in Arabic with a region that writes Arabic digits, as Egypt's does, the viewer writes the picture's
