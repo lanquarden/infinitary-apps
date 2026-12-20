@@ -779,3 +779,25 @@ it("reads the first mate a waiting runbook change by its files, never their text
     expect(read).not.toMatch(/Tag it|Skip it/);
   }
 });
+
+it("catalogues saved names as an asked general setting that reads and writes the shared record", () => {
+  const action = ACTIONS["saved-names"];
+  expect(action.area).toBe("general");
+  expect(action.tier).toBe("asked");
+  expect(action.change).toBe("inf:settings:saved-names:set");
+  expect(action.current).toBe("inf:settings:saved-names:get");
+  expect(action.value.safeParse({ firstMate: "Manolito" }).success).toBe(true);
+  expect(action.value.safeParse({ firstMate: 3 }).success).toBe(false);
+  expect(action.value.safeParse({ captain: "Manolo", extra: "x" }).success).toBe(false);
+  const partial = { firstMate: "Manolito" };
+  expect(action.toRequest(partial, {}, (path) => path)).toEqual([partial]);
+  const saved = { captain: "Manolo", firstMate: "Manolito", crewTogether: "Manolitos" };
+  expect(action.readValue(saved)).toEqual(saved);
+  expect(action.done(saved)).toBe(
+    "names: captain Manolo, first mate Manolito, crew together Manolitos",
+  );
+  expect(action.done({})).toBe("names cleared");
+  expect(action.settled?.(saved, { captain: "Manolo", crewTogether: "Manolitos" })).toBe(
+    "names: first mate cleared",
+  );
+});

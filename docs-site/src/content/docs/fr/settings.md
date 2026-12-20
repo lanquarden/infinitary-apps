@@ -3,9 +3,9 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "08a7ecd211af637e"
+    "68f0531d5b016c12"
   "#general":
-    "4d08e39a17869528"
+    "7bd7e01a5bd4c9df"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -42,7 +42,7 @@ Des mots comme boîte de réception, thème ou dépenses trouvent le réglage m�
 
 | Section | Ce qu’elle contient | Plus |
 | --- | --- | --- |
-| **Général** | L’ouverture à la connexion, les notifications, la dictée, vos panneaux, la durée de conservation des fichiers de travail d’une tâche close, le Partage et la version que vous utilisez | [Ci-dessous](#general) |
+| **Général** | L’ouverture à la connexion, les notifications, la dictée, des noms facultatifs, vos panneaux, la durée de conservation des fichiers de travail d’une tâche close, le Partage et la version que vous utilisez | [Ci-dessous](#general) |
 | **Apparence** | La taille, les cartes, le thème, les polices, la langue et la musique d’ambiance | [Ci-dessous](#appearance) |
 | **Panneaux** | L’emplacement de chaque panneau sur les côtés de la fenêtre, ceux qui s’affichent, et le retrait des vôtres | [Panneaux](/fr/panels/#arrange-your-panels) |
 | **Clavier** | Votre jeu de touches, et les touches de chaque commande et **Afficher la touche lorsque le champ de saisie n’a pas le focus** | [Clavier](/fr/keyboard/) |
@@ -97,6 +97,9 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
   En dessous, Infinitary indique si vous êtes à jour, avec un bouton comme **Rechercher les mises à jour**.
   Sur un ordinateur qui pilote votre second, la zone de mise à jour s’ouvre plutôt sur l’ordinateur où vit votre second, puis sur chaque ordinateur qui suit sa version.
   Voir [Mettre à jour et supprimer Infinitary](/fr/update-and-remove/).
+- **Noms** enregistre des noms facultatifs pour vous, votre second, un équipier et toute l’équipe ; laissez un champ vide pour garder la valeur par défaut.
+  Avant d’enregistrer, il explique où voyagent les noms : votre second les partage entre vos ordinateurs et téléphones connectés et les transmet aux modèles qui écrivent ou parlent pour vous, y compris les équipiers pris en charge et la voix en direct ; Antigravity ne reçoit que les libellés de l’écran ; utilisez des surnoms si vous préférez la confidentialité.
+  Les noms changent l’apparence des personnes dans l’application, pas la personnalité de votre second, les autorisations, les descriptions de rôle ni les messages passés.
 
 Sur un ordinateur que gère votre organisation, Général affiche aussi **Défini par votre organisation** : ce que sa stratégie désactive, et d’où vient chaque réglage.
 Rien n’y peut être modifié dans l’app ; voir [Gérer Infinitary dans votre organisation](/fr/manage-in-your-organization/).

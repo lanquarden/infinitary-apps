@@ -6551,6 +6551,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "ambient-away": true,
     "card-size": true,
     language: true,
+    "saved-names": true,
     "usage-unit": true,
     "key-reminders": [
       "window",
@@ -103342,6 +103343,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Make your own copy of a runbook`;
   }
+  function panelChangeSavedNames() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسمك وأسماء طاقمك`;
+      case "de":
+        return `Dein Name und die Namen deiner Crew`;
+      case "es":
+        return `Tus nombres y los de tu tripulación`;
+      case "fr":
+        return `Votre nom et ceux de votre équipage`;
+      case "ja":
+        return `あなたと乗組員の名前`;
+      case "ko":
+        return `당신과 선원의 이름`;
+      case "pl":
+        return `Twoje imię i imiona załogi`;
+      case "pt-BR":
+        return `Seu nome e os da sua tripulação`;
+      case "ru":
+        return `Ваше имя и имена экипажа`;
+      case "vi":
+        return `Tên của bạn và thủy thủ đoàn`;
+      case "zh-Hans":
+        return `你和船员的名字`;
+      case "zh-Hant":
+        return `你和船員的名字`;
+      case "en-XA":
+        return `[Ýöûŕ áñð ýöûŕ çŕéŵ'š ñáɱéš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your and your crew's names‬`;
+    }
+    return `Your and your crew's names`;
+  }
   function panelChangeShowInDock() {
     switch (currentLanguage()) {
       case "ar":
@@ -184906,6 +184940,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `vim, emacs, tmux, shortcuts, keys`;
   }
+  function settingsPlaceWordsNames() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأسماء, القبطان, نائب القبطان, فرد الطاقم, الطاقم, لقب, كيف تُنادى`;
+      case "de":
+        return `Namen, Kapitän, erster Offizier, Crewmitglied, Crew, Spitzname, wie du heißt`;
+      case "es":
+        return `nombres, capitán, primer oficial, tripulante, tripulación, apodo, cómo te llamas`;
+      case "fr":
+        return `noms, capitaine, second, équipier, équipage, surnom, comment vous vous appelez`;
+      case "ja":
+        return `名前, 船長, 一等航海士, 乗組員, 呼び名`;
+      case "ko":
+        return `이름, 선장, 일등항해사, 선원, 별명, 어떻게 불릴지`;
+      case "pl":
+        return `nazwy, imiona, kapitan, pierwszy oficer, członek załogi, załoga, pseudonim, jak się nazywasz`;
+      case "pt-BR":
+        return `nomes, capitão, imediato, tripulante, tripulação, apelido, como você é chamado`;
+      case "ru":
+        return `имена, капитан, старпом, член экипажа, экипаж, прозвище, как вас называть`;
+      case "vi":
+        return `tên, thuyền trưởng, thuyền phó, thủy thủ, thủy thủ đoàn, biệt danh, cách gọi bạn`;
+      case "zh-Hans":
+        return `名字, 船长, 大副, 船员, 昵称, 称呼`;
+      case "zh-Hant":
+        return `名字, 船長, 大副, 船員, 暱稱, 稱呼`;
+      case "en-XA":
+        return `[ñáɱéš, çáþţáîñ, ƒîŕšţ ɱáţé, çŕéŵɱáţé, çŕéŵ, ñîçķñáɱé, ŵĥáţ ýöû áŕé çáļļéð ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮names, captain, first mate, crewmate, crew, nickname, what you are called‬`;
+    }
+    return `names, captain, first mate, crewmate, crew, nickname, what you are called`;
+  }
   function settingsPlaceWordsNotifications() {
     switch (currentLanguage()) {
       case "ar":
@@ -201154,6 +201221,605 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${message}‮ Could not reload the saved value. ‬${hint}`;
     }
     return `${message} Could not reload the saved value. ${hint}`;
+  }
+  function settingsSavedNamesClear() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسح`;
+      case "de":
+        return `Leeren`;
+      case "es":
+        return `Borrar`;
+      case "fr":
+        return `Effacer`;
+      case "ja":
+        return `クリア`;
+      case "ko":
+        return `지우기`;
+      case "pl":
+        return `Wyczyść`;
+      case "pt-BR":
+        return `Limpar`;
+      case "ru":
+        return `Очистить`;
+      case "vi":
+        return `Xóa`;
+      case "zh-Hans":
+        return `清除`;
+      case "zh-Hant":
+        return `清除`;
+      case "en-XA":
+        return `[Çļéáŕ ~~]`;
+      case "ar-XB":
+        return `‮Clear‬`;
+    }
+    return `Clear`;
+  }
+  function settingsSavedNamesClearField(input2) {
+    const field = input2.field;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسح: ${field}`;
+      case "de":
+        return `Leeren: ${field}`;
+      case "es":
+        return `Borrar: ${field}`;
+      case "fr":
+        return `Effacer : ${field}`;
+      case "ja":
+        return `クリア: ${field}`;
+      case "ko":
+        return `지우기: ${field}`;
+      case "pl":
+        return `Wyczyść: ${field}`;
+      case "pt-BR":
+        return `Limpar: ${field}`;
+      case "ru":
+        return `Очистить: ${field}`;
+      case "vi":
+        return `Xóa: ${field}`;
+      case "zh-Hans":
+        return `清除：${field}`;
+      case "zh-Hant":
+        return `清除：${field}`;
+      case "en-XA":
+        return `[Çļéáŕ: ${field} ~~~]`;
+      case "ar-XB":
+        return `‮Clear: ‬${field}`;
+    }
+    return `Clear: ${field}`;
+  }
+  function settingsSavedNamesCrewTogether() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم الطاقم كله`;
+      case "de":
+        return `Name der ganzen Crew`;
+      case "es":
+        return `Nombre de toda la tripulación`;
+      case "fr":
+        return `Nom de tout l’équipage`;
+      case "ja":
+        return `乗組員全体の名前`;
+      case "ko":
+        return `전체 선원들의 이름`;
+      case "pl":
+        return `Nazwa całej załogi`;
+      case "pt-BR":
+        return `Nome de toda a tripulação`;
+      case "ru":
+        return `Имя всего экипажа`;
+      case "vi":
+        return `Tên của cả thủy thủ đoàn`;
+      case "zh-Hans":
+        return `全体船员的名字`;
+      case "zh-Hant":
+        return `全體船員的名字`;
+      case "en-XA":
+        return `[Çŕéŵ ţöĝéţĥéŕ'š ñáɱé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crew together's name‬`;
+    }
+    return `Crew together's name`;
+  }
+  function settingsSavedNamesCrewmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم فرد من الطاقم`;
+      case "de":
+        return `Name eines Crewmitglieds`;
+      case "es":
+        return `Nombre de un tripulante`;
+      case "fr":
+        return `Nom d’un équipier`;
+      case "ja":
+        return `1 人の乗組員の名前`;
+      case "ko":
+        return `선원 한 명의 이름`;
+      case "pl":
+        return `Nazwa jednego członka załogi`;
+      case "pt-BR":
+        return `Nome de um tripulante`;
+      case "ru":
+        return `Имя одного члена экипажа`;
+      case "vi":
+        return `Tên của một thủy thủ`;
+      case "zh-Hans":
+        return `一名船员的名字`;
+      case "zh-Hant":
+        return `一名船員的名字`;
+      case "en-XA":
+        return `[Öñé çŕéŵɱáţé'š ñáɱé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮One crewmate's name‬`;
+    }
+    return `One crewmate's name`;
+  }
+  function settingsSavedNamesDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `احفظ أسماء اختيارية لك ولنائب القبطان وفرد من الطاقم وللطاقم كله. اترك الحقل فارغًا لاستخدام الافتراضي.`;
+      case "de":
+        return `Speichere optionale Namen für dich, deinen ersten Offizier, ein Crewmitglied und die Crew zusammen. Lass ein Feld leer, um die Standardeinstellung zu verwenden.`;
+      case "es":
+        return `Guarda nombres opcionales para ti, tu primer oficial, un tripulante y toda la tripulación. Deja un campo en blanco para usar el valor predeterminado.`;
+      case "fr":
+        return `Enregistrez des noms facultatifs pour vous, votre second, un équipier et l’équipage réuni. Laissez un champ vide pour utiliser la valeur par défaut.`;
+      case "ja":
+        return `あなた、一等航海士、1 人の乗組員、乗組員全体の呼び名を任意で保存します。既定のままにする項目は空白にしてください。`;
+      case "ko":
+        return `나, 일등항해사, 선원 한 명, 전체 선원들의 이름을 선택적으로 저장해요. 기본값으로 두려면 칸을 비워 두세요.`;
+      case "pl":
+        return `Zapisz opcjonalne nazwy dla siebie, swojego pierwszego oficera, jednego członka załogi i całej załogi. Pozostaw pole puste, aby użyć wartości domyślnej.`;
+      case "pt-BR":
+        return `Salve nomes opcionais para você, seu imediato, um tripulante e a tripulação junta. Deixe um campo em branco para usar o padrão.`;
+      case "ru":
+        return `Сохраните необязательные имена для вас, вашего старпома, одного члена экипажа и всего экипажа. Оставьте поле пустым, чтобы использовать значение по умолчанию.`;
+      case "vi":
+        return `Lưu tên tùy chọn cho bạn, thuyền phó, một thủy thủ và cả thủy thủ đoàn. Để trống một ô để dùng mặc định.`;
+      case "zh-Hans":
+        return `为你、你的大副、一名船员和全体船员保存可选的名字。留空某个字段即可使用默认值。`;
+      case "zh-Hant":
+        return `為你、你的大副、一名船員和全體船員儲存選用的名字。將欄位留空即可使用預設值。`;
+      case "en-XA":
+        return `[Šáṽé öþţîöñáļ ñáɱéš ƒöŕ ýöû, ýöûŕ ƒîŕšţ ɱáţé, öñé çŕéŵɱáţé áñð ţĥé çŕéŵ ţöĝéţĥéŕ. Ļéáṽé á ƒîéļð ƀļáñķ ţö ûšé ţĥé ðéƒáûļţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Save optional names for you, your first mate, one crewmate and the crew together. Leave a field blank to use the default.‬`;
+    }
+    return `Save optional names for you, your first mate, one crewmate and the crew together. Leave a field blank to use the default.`;
+  }
+  function settingsSavedNamesErrorControl(input2) {
+    const field = input2.field;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن أن يحتوي ${field} على أحرف تحكم.`;
+      case "de":
+        return `${field} darf keine Steuerzeichen enthalten.`;
+      case "es":
+        return `${field} no puede contener caracteres de control.`;
+      case "fr":
+        return `${field} ne peut pas contenir de caractères de contrôle.`;
+      case "ja":
+        return `${field}に制御文字は使えません。`;
+      case "ko":
+        return `${field}에 제어 문자를 넣을 수 없어요.`;
+      case "pl":
+        return `${field} nie może zawierać znaków kontrolnych.`;
+      case "pt-BR":
+        return `${field} não pode conter caracteres de controle.`;
+      case "ru":
+        return `${field} не может содержать управляющие символы.`;
+      case "vi":
+        return `${field} không được chứa ký tự điều khiển.`;
+      case "zh-Hans":
+        return `${field}不能包含控制字符。`;
+      case "zh-Hant":
+        return `${field}不能包含控制字元。`;
+      case "en-XA":
+        return `[${field} çáññöţ çöñţáîñ çöñţŕöļ çĥáŕáçţéŕš. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${field}‮ cannot contain control characters.‬`;
+    }
+    return `${field} cannot contain control characters.`;
+  }
+  function settingsSavedNamesErrorNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّر اسمًا واحدًا على الأقل قبل الحفظ.`;
+      case "de":
+        return `Ändere mindestens einen Namen, bevor du speicherst.`;
+      case "es":
+        return `Cambia al menos un nombre antes de guardar.`;
+      case "fr":
+        return `Modifiez au moins un nom avant d’enregistrer.`;
+      case "ja":
+        return `保存する前に、少なくとも 1 つの名前を変更してください。`;
+      case "ko":
+        return `저장하기 전에 이름을 하나 이상 바꿔 주세요.`;
+      case "pl":
+        return `Zmień co najmniej jedną nazwę przed zapisaniem.`;
+      case "pt-BR":
+        return `Altere pelo menos um nome antes de salvar.`;
+      case "ru":
+        return `Измените хотя бы одно имя перед сохранением.`;
+      case "vi":
+        return `Hãy thay đổi ít nhất một tên trước khi lưu.`;
+      case "zh-Hans":
+        return `保存前请至少更改一个名字。`;
+      case "zh-Hant":
+        return `儲存前請至少變更一個名字。`;
+      case "en-XA":
+        return `[Çĥáñĝé áţ ļéášţ öñé ñáɱé ƀéƒöŕé šáṽîñĝ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Change at least one name before saving.‬`;
+    }
+    return `Change at least one name before saving.`;
+  }
+  function settingsSavedNamesErrorReserved(input2) {
+    const field = input2.field;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${field} محجوز لدور أو أداة.`;
+      case "de":
+        return `${field} ist für eine Rolle oder ein Werkzeug reserviert.`;
+      case "es":
+        return `${field} está reservado para un rol o una herramienta.`;
+      case "fr":
+        return `${field} est réservé à un rôle ou à un outil.`;
+      case "ja":
+        return `${field}は役割またはツールの名前に予約されています。`;
+      case "ko":
+        return `${field}에 역할이나 도구 이름은 쓸 수 없어요.`;
+      case "pl":
+        return `${field} jest zarezerwowana dla roli lub narzędzia.`;
+      case "pt-BR":
+        return `${field} é reservado para uma função ou ferramenta.`;
+      case "ru":
+        return `${field} зарезервировано для роли или инструмента.`;
+      case "vi":
+        return `${field} được dành riêng cho vai trò hoặc công cụ.`;
+      case "zh-Hans":
+        return `${field}是角色或工具名称，不能使用。`;
+      case "zh-Hant":
+        return `${field}是角色或工具名稱，不能使用。`;
+      case "en-XA":
+        return `[${field} îš ŕéšéŕṽéð ƒöŕ á ŕöļé öŕ ţööļ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${field}‮ is reserved for a role or tool.‬`;
+    }
+    return `${field} is reserved for a role or tool.`;
+  }
+  function settingsSavedNamesErrorTooLong(input2) {
+    const field = input2.field;
+    const max = input2.max;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجب ألا يزيد ${field} على ${max} حرفًا.`;
+      case "de":
+        return `${field} darf höchstens ${max} Zeichen lang sein.`;
+      case "es":
+        return `${field} puede tener como máximo ${max} caracteres.`;
+      case "fr":
+        return `${field} peut contenir au maximum ${max} caractères.`;
+      case "ja":
+        return `${field}は ${max} 文字以内にしてください。`;
+      case "ko":
+        return `${field}에 최대 ${max}자까지 입력할 수 있어요.`;
+      case "pl":
+        return `${field} może mieć maksymalnie ${max} znaków.`;
+      case "pt-BR":
+        return `${field} pode ter no máximo ${max} caracteres.`;
+      case "ru":
+        return `${field} может быть не длиннее ${max} символов.`;
+      case "vi":
+        return `${field} dài tối đa ${max} ký tự.`;
+      case "zh-Hans":
+        return `${field}最多可为 ${max} 个字符。`;
+      case "zh-Hant":
+        return `${field}最多可為 ${max} 個字元。`;
+      case "en-XA":
+        return `[${field} çáñ ƀé áţ ɱöšţ ${max} çĥáŕáçţéŕš ļöñĝ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${field}‮ can be at most ‬${max}‮ characters long.‬`;
+    }
+    return `${field} can be at most ${max} characters long.`;
+  }
+  function settingsSavedNamesFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم نائب القبطان`;
+      case "de":
+        return `Name deines ersten Offiziers`;
+      case "es":
+        return `Nombre de tu primer oficial`;
+      case "fr":
+        return `Nom de votre second`;
+      case "ja":
+        return `一等航海士の名前`;
+      case "ko":
+        return `일등항해사의 이름`;
+      case "pl":
+        return `Nazwa twojego pierwszego oficera`;
+      case "pt-BR":
+        return `Nome do seu imediato`;
+      case "ru":
+        return `Имя вашего старпома`;
+      case "vi":
+        return `Tên của thuyền phó`;
+      case "zh-Hans":
+        return `大副的名字`;
+      case "zh-Hant":
+        return `大副的名字`;
+      case "en-XA":
+        return `[Ƒîŕšţ ɱáţé'š ñáɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮First mate's name‬`;
+    }
+    return `First mate's name`;
+  }
+  function settingsSavedNamesPlaceholder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتراضي`;
+      case "de":
+        return `Standard`;
+      case "es":
+        return `Predeterminado`;
+      case "fr":
+        return `Par défaut`;
+      case "ja":
+        return `既定`;
+      case "ko":
+        return `기본값`;
+      case "pl":
+        return `Domyślna`;
+      case "pt-BR":
+        return `Padrão`;
+      case "ru":
+        return `По умолчанию`;
+      case "vi":
+        return `Mặc định`;
+      case "zh-Hans":
+        return `默认`;
+      case "zh-Hant":
+        return `預設`;
+      case "en-XA":
+        return `[Ðéƒáûļţ ~~~]`;
+      case "ar-XB":
+        return `‮Default‬`;
+    }
+    return `Default`;
+  }
+  function settingsSavedNamesPrivacy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يشارك نائب القبطان الأسماء بين حواسيبك وهواتفك المتصلة. تصل الأسماء إلى النماذج التي تكتب أو تتحدث نيابةً عنك، بما فيها أفراد الطاقم المدعومون والصوت المباشر؛ ولا يتلقى Antigravity إلا التسميات على الشاشة. استخدم ألقابًا إن كنت تفضّل الخصوصية. تغيّر الأسماء كيف يظهر الأشخاص، لا شخصيتهم أو الأذونات أو أوصاف الأدوار أو الرسائل السابقة.`;
+      case "de":
+        return `Dein erster Offizier teilt die Namen mit deinen verbundenen Computern und Telefonen. Sie gelangen zu den Modellen, die für dich schreiben oder sprechen, auch zu unterstützten Crewmitgliedern und Live-Sprache; Antigravity erhält nur Bildschirmbeschriftungen. Verwende Spitznamen, wenn dir Privatsphäre wichtig ist. Namen ändern, wie Personen erscheinen, nicht ihre Persönlichkeit, Berechtigungen, Rollenbeschreibungen oder frühere Nachrichten.`;
+      case "es":
+        return `Tu primer oficial comparte los nombres con tus computadoras y teléfonos conectados. Llegan a los modelos que escriben o hablan por ti, incluidos los tripulantes compatibles y la voz en vivo; Antigravity solo recibe las etiquetas de pantalla. Usa apodos si prefieres privacidad. Los nombres cambian cómo aparecen las personas, no la personalidad de tu primer oficial, los permisos, las descripciones de rol ni los mensajes anteriores.`;
+      case "fr":
+        return `Votre second partage les noms avec vos ordinateurs et téléphones connectés. Ils parviennent aux modèles qui écrivent ou parlent pour vous, y compris les équipiers pris en charge et la voix en direct ; Antigravity ne reçoit que les étiquettes à l’écran. Utilisez des surnoms si vous préférez la confidentialité. Les noms changent l’apparence des personnes, pas leur personnalité, les autorisations, les descriptions de rôle ni les messages passés.`;
+      case "ja":
+        return `名前は、接続されたコンピューターとスマートフォンとの間で一等航海士が共有します。名前は、対応する乗組員やライブ音声を含め、あなたに代わって書いたり話したりするモデルに届きます。Antigravity には画面上のラベルのみが届きます。プライバシーを優先する場合はニックネームを使ってください。名前は人々の見え方を変えるもので、性格、権限、役割の説明、過去のメッセージは変えません。`;
+      case "ko":
+        return `일등항해사가 연결된 컴퓨터와 휴대폰 사이에서 이름을 공유해요. 이름은 지원되는 선원과 실시간 음성을 포함해 나를 대신해 글을 쓰거나 말하는 모델에 전달돼요. Antigravity에는 화면 라벨만 전달돼요. 개인 정보 보호를 원하면 별명을 사용하세요. 이름은 사람들이 보이는 방식을 바꿀 뿐 성격, 권한, 역할 설명, 지난 메시지는 바꾸지 않아요.`;
+      case "pl":
+        return `Twój pierwszy oficer udostępnia nazwy na podłączonych komputerach i telefonach. Trafiają one do modeli, które piszą lub mówią w twoim imieniu, w tym do obsługiwanych członków załogi i głosu na żywo; Antigravity otrzymuje tylko podpisy na ekranie. Użyj pseudonimów, jeśli zależy ci na prywatności. Nazwy zmieniają to, jak wyglądają osoby, a nie ich osobowość, uprawnienia, opisy ról ani wcześniejsze wiadomości.`;
+      case "pt-BR":
+        return `Seu imediato compartilha os nomes entre seus computadores e celulares conectados. Eles chegam aos modelos que escrevem ou falam por você, incluindo tripulantes compatíveis e voz ao vivo; o Antigravity recebe apenas os rótulos na tela. Use apelidos se preferir privacidade. Os nomes mudam como as pessoas aparecem, não a personalidade, as permissões, as descrições de função nem as mensagens anteriores.`;
+      case "ru":
+        return `Ваш старпом делится именами между подключёнными компьютерами и телефонами. Они попадают к моделям, которые пишут или говорят от вашего имени, включая поддерживаемых членов экипажа и живой голос; Antigravity получает только подписи на экране. Используйте прозвища, если хотите сохранить приватность. Имена меняют то, как выглядят люди, а не их характер, разрешения, описания ролей или прошлые сообщения.`;
+      case "vi":
+        return `Thuyền phó của bạn chia sẻ tên giữa các máy tính và điện thoại đã kết nối. Tên được gửi đến các mô hình viết hoặc nói thay cho bạn, bao gồm cả thủy thủ được hỗ trợ và giọng nói trực tiếp; Antigravity chỉ nhận nhãn trên màn hình. Hãy dùng biệt danh nếu bạn muốn riêng tư. Tên thay đổi cách mọi người xuất hiện, không phải tính cách, quyền, mô tả vai trò hay tin nhắn trước đây.`;
+      case "zh-Hans":
+        return `你的大副会在已连接的电脑和手机之间共享这些名字。名字会送达为你写作或说话所用的模型，包括受支持的船员和实时语音；Antigravity 只会收到屏幕标签。如果你更在意隐私，请使用昵称。名字只改变人的显示方式，不会改变性格、权限、角色描述或过去的消息。`;
+      case "zh-Hant":
+        return `你的大副會在已連線的電腦和手機之間分享這些名字。名字會傳送給為你寫作或說話的模型，包括受支援的船員和即時語音；Antigravity 只會收到螢幕標籤。如果你更重視隱私，請使用暱稱。名字只改變人的顯示方式，不會改變個性、權限、角色說明或過去的訊息。`;
+      case "en-XA":
+        return `[Ñáɱéš áŕé šĥáŕéð ƀý ýöûŕ ƒîŕšţ ɱáţé áçŕöšš ýöûŕ çöññéçţéð çöɱþûţéŕš áñð þĥöñéš. Ţĥéý ŕéáçĥ ţĥé ɱöðéļš ţĥáţ ŵŕîţé öŕ šþéáķ ƒöŕ ýöû, îñçļûðîñĝ šûþþöŕţéð çŕéŵɱáţéš áñð ļîṽé ṽöîçé; Åñţîĝŕáṽîţý ĝéţš šçŕééñ ļáƀéļš öñļý. Ûšé ñîçķñáɱéš îƒ ýöû þŕéƒéŕ þŕîṽáçý. Ñáɱéš çĥáñĝé ĥöŵ þéöþļé áþþéáŕ, ñöţ þéŕšöñáļîţý, þéŕɱîššîöñš, ŕöļé ðéšçŕîþţîöñš öŕ þášţ ɱéššáĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Names are shared by your first mate across your connected computers and phones. They reach the models that write or speak for you, including supported crewmates and live voice; Antigravity gets screen labels only. Use nicknames if you prefer privacy. Names change how people appear, not personality, permissions, role descriptions or past messages.‬`;
+    }
+    return `Names are shared by your first mate across your connected computers and phones. They reach the models that write or speak for you, including supported crewmates and live voice; Antigravity gets screen labels only. Use nicknames if you prefer privacy. Names change how people appear, not personality, permissions, role descriptions or past messages.`;
+  }
+  function settingsSavedNamesPrivacyTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلى أين تذهب الأسماء`;
+      case "de":
+        return `Wohin Namen gelangen`;
+      case "es":
+        return `A dónde viajan los nombres`;
+      case "fr":
+        return `Où vont les noms`;
+      case "ja":
+        return `名前の送り先`;
+      case "ko":
+        return `이름이 전달되는 곳`;
+      case "pl":
+        return `Dokąd trafiają nazwy`;
+      case "pt-BR":
+        return `Para onde os nomes vão`;
+      case "ru":
+        return `Куда попадают имена`;
+      case "vi":
+        return `Tên được gửi đi đâu`;
+      case "zh-Hans":
+        return `名字会发送到哪里`;
+      case "zh-Hant":
+        return `名字會傳送到哪裡`;
+      case "en-XA":
+        return `[Ŵĥéŕé ñáɱéš ţŕáṽéļ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Where names travel‬`;
+    }
+    return `Where names travel`;
+  }
+  function settingsSavedNamesResetAll() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة تعيين الكل`;
+      case "de":
+        return `Alle zurücksetzen`;
+      case "es":
+        return `Restablecer todo`;
+      case "fr":
+        return `Tout réinitialiser`;
+      case "ja":
+        return `すべてリセット`;
+      case "ko":
+        return `모두 재설정`;
+      case "pl":
+        return `Resetuj wszystko`;
+      case "pt-BR":
+        return `Redefinir tudo`;
+      case "ru":
+        return `Сбросить всё`;
+      case "vi":
+        return `Đặt lại tất cả`;
+      case "zh-Hans":
+        return `全部重置`;
+      case "zh-Hant":
+        return `全部重設`;
+      case "en-XA":
+        return `[Ŕéšéţ áļļ ~~~]`;
+      case "ar-XB":
+        return `‮Reset all‬`;
+    }
+    return `Reset all`;
+  }
+  function settingsSavedNamesSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ`;
+      case "de":
+        return `Speichern`;
+      case "es":
+        return `Guardar`;
+      case "fr":
+        return `Enregistrer`;
+      case "ja":
+        return `保存`;
+      case "ko":
+        return `저장`;
+      case "pl":
+        return `Zapisz`;
+      case "pt-BR":
+        return `Salvar`;
+      case "ru":
+        return `Сохранить`;
+      case "vi":
+        return `Lưu`;
+      case "zh-Hans":
+        return `保存`;
+      case "zh-Hant":
+        return `儲存`;
+      case "en-XA":
+        return `[Šáṽé ~~]`;
+      case "ar-XB":
+        return `‮Save‬`;
+    }
+    return `Save`;
+  }
+  function settingsSavedNamesSaveFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر حفظ الأسماء. حاول مرة أخرى.`;
+      case "de":
+        return `Namen konnten nicht gespeichert werden. Versuch es noch einmal.`;
+      case "es":
+        return `No se pudo guardar Nombres. Inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible d’enregistrer les noms. Veuillez réessayer.`;
+      case "ja":
+        return `名前を保存できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `이름을 저장할 수 없었어요. 다시 시도해 주세요.`;
+      case "pl":
+        return `Nie udało się zapisać nazw. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não foi possível salvar nomes. Tente de novo.`;
+      case "ru":
+        return `Не удалось сохранить имена. Попробуйте снова.`;
+      case "vi":
+        return `Không thể lưu tên. Vui lòng thử lại.`;
+      case "zh-Hans":
+        return `无法保存名字。请再试一次。`;
+      case "zh-Hant":
+        return `無法儲存名字。請再試一次。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ šáṽé Ñáɱéš. Ţŕý áĝáîñ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not save Names. Try again.‬`;
+    }
+    return `Could not save Names. Try again.`;
+  }
+  function settingsSavedNamesTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأسماء`;
+      case "de":
+        return `Namen`;
+      case "es":
+        return `Nombres`;
+      case "fr":
+        return `Noms`;
+      case "ja":
+        return `名前`;
+      case "ko":
+        return `이름`;
+      case "pl":
+        return `Nazwy`;
+      case "pt-BR":
+        return `Nomes`;
+      case "ru":
+        return `Имена`;
+      case "vi":
+        return `Tên`;
+      case "zh-Hans":
+        return `名字`;
+      case "zh-Hant":
+        return `名字`;
+      case "en-XA":
+        return `[Ñáɱéš ~~]`;
+      case "ar-XB":
+        return `‮Names‬`;
+    }
+    return `Names`;
+  }
+  function settingsSavedNamesYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسمك`;
+      case "de":
+        return `Dein Name`;
+      case "es":
+        return `Tu nombre`;
+      case "fr":
+        return `Votre nom`;
+      case "ja":
+        return `あなたの名前`;
+      case "ko":
+        return `내 이름`;
+      case "pl":
+        return `Twoja nazwa`;
+      case "pt-BR":
+        return `Seu nome`;
+      case "ru":
+        return `Ваше имя`;
+      case "vi":
+        return `Tên của bạn`;
+      case "zh-Hans":
+        return `你的名字`;
+      case "zh-Hant":
+        return `你的名字`;
+      case "en-XA":
+        return `[Ýöûŕ ñáɱé ~~~]`;
+      case "ar-XB":
+        return `‮Your name‬`;
+    }
+    return `Your name`;
   }
   function settingsScreenSections() {
     switch (currentLanguage()) {
@@ -258087,6 +258753,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeReleasePage,
     panelChangeRunbook,
     panelChangeRunbookCopy,
+    panelChangeSavedNames,
     panelChangeShowInDock,
     panelChangeShowWhatsNew,
     panelChangeSideBySideViews,
@@ -260305,6 +260972,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPlaceWordsDictation,
     settingsPlaceWordsInbox,
     settingsPlaceWordsKeyboardPreset,
+    settingsPlaceWordsNames,
     settingsPlaceWordsNotifications,
     settingsPlaceWordsPurge,
     settingsPlaceWordsReset,
@@ -260759,6 +261427,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSaveLoadFailed,
     settingsSaveRecoveryHint,
     settingsSaveReloadFailed,
+    settingsSavedNamesClear,
+    settingsSavedNamesClearField,
+    settingsSavedNamesCrewTogether,
+    settingsSavedNamesCrewmate,
+    settingsSavedNamesDescription,
+    settingsSavedNamesErrorControl,
+    settingsSavedNamesErrorNothing,
+    settingsSavedNamesErrorReserved,
+    settingsSavedNamesErrorTooLong,
+    settingsSavedNamesFirstMate,
+    settingsSavedNamesPlaceholder,
+    settingsSavedNamesPrivacy,
+    settingsSavedNamesPrivacyTitle,
+    settingsSavedNamesResetAll,
+    settingsSavedNamesSave,
+    settingsSavedNamesSaveFailed,
+    settingsSavedNamesTitle,
+    settingsSavedNamesYou,
     settingsScreenSections,
     settingsSecretsAdd,
     settingsSecretsAddedWithProgram,
@@ -264981,6 +265667,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeReleasePage": [],
     "panelChangeRunbook": [],
     "panelChangeRunbookCopy": [],
+    "panelChangeSavedNames": [],
     "panelChangeShowInDock": [],
     "panelChangeShowWhatsNew": [],
     "panelChangeSideBySideViews": [],
@@ -267199,6 +267886,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPlaceWordsDictation": [],
     "settingsPlaceWordsInbox": [],
     "settingsPlaceWordsKeyboardPreset": [],
+    "settingsPlaceWordsNames": [],
     "settingsPlaceWordsNotifications": [],
     "settingsPlaceWordsPurge": [],
     "settingsPlaceWordsReset": [],
@@ -267653,6 +268341,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSaveLoadFailed": [],
     "settingsSaveRecoveryHint": [],
     "settingsSaveReloadFailed": ["hint", "message"],
+    "settingsSavedNamesClear": [],
+    "settingsSavedNamesClearField": ["field"],
+    "settingsSavedNamesCrewTogether": [],
+    "settingsSavedNamesCrewmate": [],
+    "settingsSavedNamesDescription": [],
+    "settingsSavedNamesErrorControl": ["field"],
+    "settingsSavedNamesErrorNothing": [],
+    "settingsSavedNamesErrorReserved": ["field"],
+    "settingsSavedNamesErrorTooLong": ["field", "max"],
+    "settingsSavedNamesFirstMate": [],
+    "settingsSavedNamesPlaceholder": [],
+    "settingsSavedNamesPrivacy": [],
+    "settingsSavedNamesPrivacyTitle": [],
+    "settingsSavedNamesResetAll": [],
+    "settingsSavedNamesSave": [],
+    "settingsSavedNamesSaveFailed": [],
+    "settingsSavedNamesTitle": [],
+    "settingsSavedNamesYou": [],
     "settingsScreenSections": [],
     "settingsSecretsAdd": [],
     "settingsSecretsAddedWithProgram": [],

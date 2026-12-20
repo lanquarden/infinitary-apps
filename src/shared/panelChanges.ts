@@ -165,6 +165,7 @@ export const PANEL_CHANGES = {
   "ambient-away": true,
   "card-size": true,
   language: true,
+  "saved-names": true,
   "usage-unit": true,
   "key-reminders": [
     "window",

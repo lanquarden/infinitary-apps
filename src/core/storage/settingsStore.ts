@@ -96,6 +96,14 @@ import {
   releaseTrackingSchema,
   UNKNOWN_RELEASE_TRACKING,
 } from "@shared/releaseTracking";
+import {
+  applySavedNamesPatch,
+  readSavedNames,
+  type SavedNames,
+  SavedNamesError,
+  type SavedNamesPatch,
+  savedNamesRefusal,
+} from "@shared/savedNames";
 import { DEFAULT_SHARING, type Sharing, sharingSchema } from "@shared/sharing";
 import { DEFAULT_SUMMARY_POINT, type SummaryPoint, summaryPointSchema } from "@shared/summaryPoint";
 import { tagCheckReachSchema } from "@shared/tagCheck";
@@ -1025,6 +1033,36 @@ export class SettingsStore {
 
   setCrewApprovalMode(mode: ApprovalMode): void {
     this.set("crew-approval-mode", approvalModeSchema.parse(mode));
+  }
+
+  /**
+   * The optional names for the person, the first mate, one crewmate and the
+   * whole crew (docs/saved-names.md): one typed record per home under
+   * `saved-names`, never per device, account or project. An older build never
+   * reads or writes this row, so saving another setting or reconnecting keeps
+   * it. Omitted fields use the app's local defaults; nothing guesses a plural.
+   */
+  getSavedNames(): SavedNames {
+    return readSavedNames(this.get("saved-names")).names;
+  }
+
+  /**
+   * Saves a partial patch in one validated step: the whole patch is checked
+   * before anything is written, so a refusal keeps every prior value. Unknown
+   * fields a later build saved are preserved, and clearing every name removes
+   * the row once nothing remains.
+   */
+  setSavedNames(patch: SavedNamesPatch): SavedNames {
+    let next: ReturnType<typeof applySavedNamesPatch>;
+    try {
+      next = applySavedNamesPatch(this.get("saved-names"), patch);
+    } catch (error) {
+      if (error instanceof SavedNamesError) throw new Error(savedNamesRefusal(error.rejection));
+      throw error;
+    }
+    if (Object.keys(next.record).length === 0) this.remove("saved-names");
+    else this.set("saved-names", next.record);
+    return next.names;
   }
 
   /**

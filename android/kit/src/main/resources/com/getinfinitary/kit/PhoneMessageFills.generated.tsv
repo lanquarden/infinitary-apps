@@ -3226,6 +3226,7 @@ panelChangeRefreshUsage
 panelChangeReleasePage		
 panelChangeRunbook		
 panelChangeRunbookCopy		
+panelChangeSavedNames		
 panelChangeShowInDock		
 panelChangeShowWhatsNew		
 panelChangeSideBySideViews		
@@ -6282,6 +6283,7 @@ settingsPlaceWordsDiagnostics
 settingsPlaceWordsDictation		
 settingsPlaceWordsInbox		
 settingsPlaceWordsKeyboardPreset		
+settingsPlaceWordsNames		
 settingsPlaceWordsNotifications		
 settingsPlaceWordsPurge		
 settingsPlaceWordsReset		
@@ -6736,6 +6738,24 @@ settingsSaveFailed
 settingsSaveLoadFailed		
 settingsSaveRecoveryHint		
 settingsSaveReloadFailed	hint,message	
+settingsSavedNamesClear		
+settingsSavedNamesClearField	field	
+settingsSavedNamesCrewTogether		
+settingsSavedNamesCrewmate		
+settingsSavedNamesDescription		
+settingsSavedNamesErrorControl	field	
+settingsSavedNamesErrorNothing		
+settingsSavedNamesErrorReserved	field	
+settingsSavedNamesErrorTooLong	field,max	
+settingsSavedNamesFirstMate		
+settingsSavedNamesPlaceholder		
+settingsSavedNamesPrivacy		
+settingsSavedNamesPrivacyTitle		
+settingsSavedNamesResetAll		
+settingsSavedNamesSave		
+settingsSavedNamesSaveFailed		
+settingsSavedNamesTitle		
+settingsSavedNamesYou		
 settingsScreenSections		
 settingsSecretsAdd		
 settingsSecretsAddedWithProgram		

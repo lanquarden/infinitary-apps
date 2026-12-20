@@ -25,7 +25,7 @@ Words such as inbox, theme or spending find the setting even where its name lack
 
 | Section | What it holds | More |
 | --- | --- | --- |
-| **General** | Start at login, notifications, dictation, your panels, how long a closed task's working files stay, Sharing, and the version you run | [Below](#general) |
+| **General** | Start at login, notifications, dictation, optional names, your panels, how long a closed task's working files stay, Sharing, and the version you run | [Below](#general) |
 | **Appearance** | Size, cards, theme, fonts, language and ambient music | [Below](#appearance) |
 | **Panels** | Where each panel sits on the sides of the window, which ones show, and removing your own | [Panels](/panels/#arrange-your-panels) |
 | **Keyboard** | Your set of keys, keys for each command, and **Show key hint when input is out of focus** | [Keyboard](/keyboard/) |
@@ -81,6 +81,9 @@ See [Your other computers](/your-other-computers/).
   Under it, Infinitary says whether you are up to date, with a button such as **Check for updates**.
   On a computer that controls your first mate, the update area opens with the computer where your first mate lives instead, then each computer that follows its version.
   See [Update and remove Infinitary](/update-and-remove/).
+- **Names** saves optional names for you, your first mate, one crewmate and the crew together; leave a field blank to keep the default.
+  Before you save, it explains where names travel: shared by the first mate across your connected computers and phones, reaching models that write or speak for you, including supported crewmates and live voice; Antigravity gets screen labels only; use nicknames if you prefer privacy.
+  Names change how people appear in the app, not your first mate's personality, permissions, role descriptions or past messages.
 
 On a computer your organization manages, General also shows **Set by your organization**: what its policy turns off, and where each setting comes from.
 Nothing there can be changed in the app; see [Manage Infinitary in your organization](/manage-in-your-organization/).

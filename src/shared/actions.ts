@@ -75,6 +75,7 @@ import {
   runsOnSaid,
 } from "./repos";
 import { type RunbookView, runbooksForFirstmate } from "./runbooks";
+import { savedNamesLines } from "./savedNamesActions";
 import { savedResetLines } from "./savedResetActions";
 import { settingsActs } from "./settingsActs";
 import { costLimitValue, enabledValue, fontsValue, panelsSwitchValue } from "./settingValues";
@@ -1537,6 +1538,7 @@ const actionLines = {
   ...handoverLines,
   ...showLines,
   ...summaryPointLines,
+  ...savedNamesLines,
   ...crewActionsLines,
   ...keptFilesLines,
   ...settingsActs,

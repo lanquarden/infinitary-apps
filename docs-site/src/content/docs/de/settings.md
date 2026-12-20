@@ -3,9 +3,9 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "08a7ecd211af637e"
+    "68f0531d5b016c12"
   "#general":
-    "4d08e39a17869528"
+    "7bd7e01a5bd4c9df"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -42,7 +42,7 @@ Wörter wie Posteingang, Design oder Ausgaben finden die Einstellung, auch wenn 
 
 | Bereich | Was er enthält | Mehr |
 | --- | --- | --- |
-| **Allgemein** | Start bei Anmeldung, Benachrichtigungen, Diktat, deine Panels, wie lange die Arbeitsdateien abgeschlossener Aufgaben bleiben, Teilen und die Version, die du nutzt | [Unten](#general) |
+| **Allgemein** | Start bei Anmeldung, Benachrichtigungen, Diktat, optionale Namen, deine Panels, wie lange die Arbeitsdateien abgeschlossener Aufgaben bleiben, Teilen und die Version, die du nutzt | [Unten](#general) |
 | **Erscheinungsbild** | Größe, Karten, Design, Schriften, Sprache und Ambient-Musik | [Unten](#appearance) |
 | **Panels** | Wo jedes Panel an den Seiten des Fensters sitzt, welche angezeigt werden, und deine eigenen entfernen | [Panels](/de/panels/#arrange-your-panels) |
 | **Tastatur** | Deine Tastenbelegung und die Tasten für jeden Befehl und **Tastenhinweis anzeigen, wenn das Eingabefeld nicht im Fokus ist** | [Tastatur](/de/keyboard/) |
@@ -97,6 +97,9 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
   Darunter sagt Infinitary, ob du auf dem neuesten Stand bist, mit einer Schaltfläche wie **Nach Updates suchen**.
   Auf einem Computer, der deinen ersten Offizier steuert, beginnt der Update-Bereich stattdessen mit dem Computer, auf dem dein erster Offizier lebt, und zeigt danach jeden Computer, der seiner Version folgt.
   Siehe [Infinitary aktualisieren und entfernen](/de/update-and-remove/).
+- **Namen** speichert optionale Namen für dich, deinen ersten Offizier, ein Crewmitglied und die Crew zusammen; lass ein Feld leer, um bei der Standardeinstellung zu bleiben.
+  Vor dem Speichern erklärt es, wohin Namen gelangen: dein erster Offizier teilt sie über deine verbundenen Computer und Telefone und reicht sie an Modelle weiter, die für dich schreiben oder sprechen, einschließlich unterstützter Crewmitglieder und Live-Sprache; Antigravity erhält nur Bildschirmbeschriftungen; verwende Spitznamen, wenn du Privatsphäre bevorzugst.
+  Namen ändern, wie Personen in der App erscheinen, nicht die Persönlichkeit deines ersten Offiziers, Berechtigungen, Rollenbeschreibungen oder frühere Nachrichten.
 
 Auf einem Computer, den deine Organisation verwaltet, zeigt Allgemein außerdem **Von deiner Organisation festgelegt**: was ihre Richtlinie ausschaltet und woher jede Einstellung kommt.
 Dort lässt sich in der App nichts ändern; siehe [Infinitary in deiner Organisation verwalten](/de/manage-in-your-organization/).

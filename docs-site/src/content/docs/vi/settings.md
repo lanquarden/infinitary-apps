@@ -3,9 +3,9 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "08a7ecd211af637e"
+    "68f0531d5b016c12"
   "#general":
-    "4d08e39a17869528"
+    "7bd7e01a5bd4c9df"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -42,7 +42,7 @@ Các từ như hộp thư, chế độ tối hay chi tiêu tìm được cài đ
 
 | Mục | Chứa gì | Thêm |
 | --- | --- | --- |
-| **Chung** | Khởi chạy khi đăng nhập, thông báo, nhập giọng nói, bảng của bạn, thời gian giữ tệp làm việc của tác vụ đã đóng, Chia sẻ, và phiên bản bạn đang chạy | [Bên dưới](#general) |
+| **Chung** | Khởi chạy khi đăng nhập, thông báo, nhập giọng nói, tên tùy chọn, bảng của bạn, thời gian giữ tệp làm việc của tác vụ đã đóng, Chia sẻ, và phiên bản bạn đang chạy | [Bên dưới](#general) |
 | **Giao diện** | Kích thước, thẻ, chủ đề, phông chữ, ngôn ngữ và nhạc nền | [Bên dưới](#appearance) |
 | **Bảng** | Vị trí của mỗi bảng ở hai bên cửa sổ, những bảng nào hiện, và gỡ bỏ bảng của riêng bạn | [Bảng](/vi/panels/#arrange-your-panels) |
 | **Bàn phím** | Bộ phím của bạn, phím cho từng lệnh, và **Hiện gợi ý phím khi không chọn ô nhập** | [Bàn phím](/vi/keyboard/) |
@@ -98,6 +98,9 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
   Bên dưới, Infinitary cho biết bạn đã cập nhật mới nhất hay chưa, kèm một nút như **Kiểm tra bản cập nhật**.
   Trên một máy tính điều khiển thuyền phó của bạn, khu vực cập nhật sẽ mở ra với máy tính nơi thuyền phó của bạn ở, rồi đến từng máy tính theo phiên bản của máy đó.
   Xem [Cập nhật và gỡ bỏ Infinitary](/vi/update-and-remove/).
+- **Tên** lưu tên tùy chọn cho bạn, thuyền phó, một thủy thủ và cả thủy thủ đoàn; để trống một ô nếu muốn giữ mặc định.
+  Trước khi lưu, mục này giải thích tên đi tới đâu: thuyền phó chia sẻ tên giữa các máy tính và điện thoại đã kết nối, và tên đến các mô hình viết hoặc nói thay bạn, gồm cả thủy thủ được hỗ trợ và giọng nói trực tiếp; Antigravity chỉ nhận nhãn trên màn hình; hãy dùng biệt danh nếu bạn muốn riêng tư.
+  Tên thay đổi cách mọi người xuất hiện trong ứng dụng, không thay đổi tính cách của thuyền phó, quyền hạn, mô tả vai trò hay tin nhắn cũ.
 
 Trên máy tính do tổ chức của bạn quản lý, Chung cũng hiển thị **Do tổ chức của bạn đặt**: những gì chính sách của tổ chức tắt, và mỗi cài đặt đến từ đâu.
 Không có gì ở đó có thể thay đổi trong ứng dụng; xem [Quản lý Infinitary trong tổ chức của bạn](/vi/manage-in-your-organization/).

@@ -516,6 +516,12 @@ The move writes the row, so an older build with the choice shows Short title too
 A computer showing another's first mate keeps the same choice beside its own look in `crew-labels.json` (`docs/view.md`), since an older version reads `appearance.json` strictly, and moves it once under `crew-labels-short.json` beside it (`JoinedHome.look`): a look this version saves writes that marker when it is missing, first for a Model look, whose save fails when it cannot, and a move it cannot save still answers Short title and tries again at the next read, as the 40% wash move does.
 The appearance it hands a view carries `crewLabels` only for a view whose hello lists the `crew-labels` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## Optional saved names
+
+Optional names for you, the first mate, one crewmate and the crew together (`docs/saved-names.md`) are the `saved-names` row in the `settings` table on the computer where the first mate lives: one typed record per home, never in the user-written `userData/settings.json` or in the appearance row.
+The optional fields are `captain`, `firstMate`, `crewmate` and `crewTogether`; an absent field reads as the local default, so a profile with nothing saved needs no migration and no plural is guessed.
+An older build never reads or writes the row, so saving the look or another setting there keeps it, and the appearance it hands a view carries no field for names.
+A view reads and patches it only through the optional `inf:settings:saved-names:get` and `inf:settings:saved-names:set` requests; an older home does not answer them, and an older view or phone calls neither, so no strict older client sees a field it does not know.
 ## The card list view
 
 The card list view (`docs/renderer.md`, "The list view") is the `card-view` settings row, written only while it is `list`, so a profile with nothing chosen needs no migration and an older build ignores the row and shows the stack.
