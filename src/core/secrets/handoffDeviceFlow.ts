@@ -76,8 +76,22 @@ export class HandoffDeviceFlow {
     return this.channel.approvals({ device: this.device.device, at, signature });
   }
 
-  /** Present the exact use to the confirmation boundary and act only on its explicit choice. */
-  async confirm(view: HandoffApprovalView): Promise<HandoffDecisionAnswer> {
+  /**
+   * Resolve the selected request from current authoritative pending views, keep
+   * one private snapshot of that exact use, present it to the confirmation
+   * boundary and act only on its explicit choice. A caller-held view object is
+   * read once for its request id and never reread after the prompt.
+   */
+  async confirm(selection: HandoffApprovalView | string): Promise<HandoffDecisionAnswer> {
+    const request = typeof selection === "string" ? selection : selection.request;
+    const pending = await this.pending();
+    if (pending.state !== "views") {
+      const why = pending.state === "refused" ? "decision" : pending.state;
+      return { state: "refused", why };
+    }
+    const selected = pending.views.find((one) => one.request === request);
+    if (!selected) return { state: "refused", why: "not-waiting" };
+    const view: HandoffApprovalView = { ...selected };
     const prompt: HandoffConfirmationPrompt = {
       authority: view.authority,
       request: view.request,

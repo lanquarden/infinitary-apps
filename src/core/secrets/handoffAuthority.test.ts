@@ -1205,6 +1205,141 @@ describe("protected approval handoff authority", () => {
       ),
     ).toMatchObject({ state: "grant" });
 
+    const bindingAllow = await submit(world, { request: randomUUID() });
+    const bindingDecoy = await submit(world, { request: randomUUID() });
+    const bindingViews = await flow.pending();
+    if (bindingViews.state !== "views") throw new Error("no binding views");
+    const bindingTargetView = bindingViews.views.find(
+      (one) => one.request === bindingAllow.request.request,
+    );
+    const bindingDecoyView = bindingViews.views.find(
+      (one) => one.request === bindingDecoy.request.request,
+    );
+    if (!bindingTargetView || !bindingDecoyView) throw new Error("binding view missing");
+    let shownPrompt: (prompt: HandoffConfirmationPrompt) => void = () => {};
+    let choosePrompt: (choice: HandoffConfirmationChoice) => void = () => {};
+    const bindingFlow = new HandoffDeviceFlow({
+      channel: world.authority,
+      device: signerFor(1),
+      confirmation: {
+        present: (prompt) => {
+          shownPrompt(prompt);
+          return new Promise<HandoffConfirmationChoice>((resolve) => {
+            choosePrompt = resolve;
+          });
+        },
+      },
+      now: () => world.clock.now,
+    });
+    const tamperedAllowView = {
+      ...bindingTargetView,
+      reason: "A different displayed reason",
+      alias: "onepassword.other.password",
+      aliasRevision: "rev-9",
+      operation: "write-field",
+      destination: "https://vault.example/v1/other",
+    };
+    const allowPrompt = new Promise<HandoffConfirmationPrompt>((resolve) => {
+      shownPrompt = resolve;
+    });
+    const decisionsBeforeBinding = signDecisionCalls;
+    const allowPending = bindingFlow.confirm(tamperedAllowView);
+    const allowShown = await allowPrompt;
+    expect(allowShown).toEqual({
+      authority: AUTHORITY_HOME,
+      request: bindingAllow.request.request,
+      digest: bindingAllow.digest,
+      home: HOME,
+      owner: OWNER,
+      task: TASK,
+      caller: CALLER,
+      reason: "Read the pilot vault password for the crew's request.",
+      alias: ALIAS,
+      aliasRevision: REVISION,
+      operation: OPERATION,
+      destination: DESTINATION,
+      requestedAt: NOW,
+      expiresAt: NOW + LIFETIME,
+    });
+    Object.assign(tamperedAllowView, bindingDecoyView, {
+      reason: "Selection changed while the prompt was open",
+    });
+    choosePrompt("allow");
+    expect(await allowPending).toMatchObject({
+      state: "approved",
+      request: bindingAllow.request.request,
+      digest: bindingAllow.digest,
+    });
+    expect(signDecisionCalls).toBe(decisionsBeforeBinding + 1);
+    const allowedGrant = await world.authority.claim(
+      claimEnvelope(world, bindingAllow.request.request, bindingAllow.digest),
+    );
+    expect(allowedGrant.state).toBe("grant");
+    if (allowedGrant.state !== "grant") throw new Error("expected binding grant");
+    expect(allowedGrant.grant.request).toBe(bindingAllow.request.request);
+    expect(allowedGrant.grant.digest).toBe(bindingAllow.digest);
+    expect(
+      await world.authority.claim(
+        claimEnvelope(world, bindingDecoy.request.request, bindingDecoy.digest),
+      ),
+    ).toEqual({ state: "waiting" });
+
+    const bindingDenyDecoy = await submit(world, { request: randomUUID() });
+    const denyBindingViews = await flow.pending();
+    if (denyBindingViews.state !== "views") throw new Error("no deny binding views");
+    const denyTargetView = denyBindingViews.views.find(
+      (one) => one.request === bindingDecoy.request.request,
+    );
+    const denyDecoyView = denyBindingViews.views.find(
+      (one) => one.request === bindingDenyDecoy.request.request,
+    );
+    if (!denyTargetView || !denyDecoyView) throw new Error("deny binding view missing");
+    const tamperedDenyView = {
+      ...denyTargetView,
+      reason: "A different displayed denial",
+      alias: "onepassword.other.password",
+    };
+    const denyPrompt = new Promise<HandoffConfirmationPrompt>((resolve) => {
+      shownPrompt = resolve;
+    });
+    const denyPending = bindingFlow.confirm(tamperedDenyView);
+    const denyShown = await denyPrompt;
+    expect(denyShown).toEqual({
+      authority: AUTHORITY_HOME,
+      request: bindingDecoy.request.request,
+      digest: bindingDecoy.digest,
+      home: HOME,
+      owner: OWNER,
+      task: TASK,
+      caller: CALLER,
+      reason: "Read the pilot vault password for the crew's request.",
+      alias: ALIAS,
+      aliasRevision: REVISION,
+      operation: OPERATION,
+      destination: DESTINATION,
+      requestedAt: NOW,
+      expiresAt: NOW + LIFETIME,
+    });
+    Object.assign(tamperedDenyView, denyDecoyView, {
+      reason: "Changed selection during denial prompt",
+    });
+    choosePrompt("deny");
+    expect(await denyPending).toEqual({
+      state: "denied",
+      request: bindingDecoy.request.request,
+    });
+    expect(signDecisionCalls).toBe(decisionsBeforeBinding + 2);
+    expect(
+      await world.authority.claim(
+        claimEnvelope(world, bindingDecoy.request.request, bindingDecoy.digest),
+      ),
+    ).toEqual({ state: "denied" });
+    expect(
+      await world.authority.claim(
+        claimEnvelope(world, bindingDenyDecoy.request.request, bindingDenyDecoy.digest),
+      ),
+    ).toEqual({ state: "waiting" });
+
     const toDecide = await submit(world, { request: randomUUID() });
     const decidePending = await flow.pending();
     if (decidePending.state !== "views") throw new Error("no views");
