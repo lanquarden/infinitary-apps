@@ -950,6 +950,33 @@ A key Windows Hello lost, as after Windows Hello was reset, counts as none, so t
 Copy value stays a Mac's, under Touch ID, and a move carries only a Mac's approval key ("Approving devices in a move").
 Linux windows do not approve: the Secret Service hands a key to any program running as the person.
 
+## Protected approval handoff
+
+The opt-in protected approval handoff lets a custom-profile headless home request one allowlisted use from a broker, such as Manolo's 1Password field read, only after an enrolled device approves the exact request.
+The stock custom profile still gets no native Secrets custody (`src/main/host/nativeSecrets.ts`); the handoff is a separate core authority a headless deployment opens with its own isolated `SecretCustody` and directory.
+`HandoffAuthority` (`src/core/secrets/handoffAuthority.ts`) keeps the authority record, enrolled devices, caller and broker trust roots, its own sealed P-256 signing key and the decision journal in `HandoffStore` (`src/core/secrets/handoffStore.ts`), under one custody head in the `authority-head` slot.
+Changing or rolling back the authority record or journal, losing the root beside stored data, or locked or unavailable custody refuses to open; an uncertain journal or head write refuses all later use of that opening.
+No secret value ever reaches the authority, the approval view or the grant.
+
+A custom-profile home signs a caller context with `prepareHandoffContext` (`src/core/secrets/handoffRequester.ts`): home, owner, task and caller come only from the host-authenticated context passed to it, and the agent's request contributes only its reason, as untrusted display text.
+The broker builds the exact-use `HandoffRequest` with `buildHandoffRequest` from that context, its alias allowlist revision, fixed operation, destination and checked input digest, then signs the request digest and guarantees a unique request id.
+`HandoffAuthority.submit` accepts it only when the broker signature, the caller context signature and every context-to-request field agree, the lifetime is at most five minutes from `requestedAt` to `expiresAt` and the expiry is still in the future.
+A replayed request id is refused; a broker denial or cancellation, expiry or a failed journal write leaves no usable grant.
+
+An enrolled device reads `HandoffAuthority.approvals` with its own signed query and receives the view's task, caller, reason, alias, alias revision, operation, destination, request id, digest, expiry and one-use challenge nonce.
+The view is structured data: the reason stays one display line and the approval grants only the exact typed fields under the signed digest.
+`HandoffAuthority.approve` accepts only the existing one-use `decisionMessage` signature (`docs/secrets.md`, "Remote decisions") from a current device at its current generation, so P-256 and Windows Hello RSA-2048 enrolled keys keep their verification path and decision format.
+A denial needs no signature and grants nothing.
+After a valid decision, the authority signs a `HandoffGrant` with `attempt: 1` and journals the commitment, fsynced and covered by the custody head, before the grant is claimable.
+`claim` delivers that grant once and journals delivery before returning it; a second claim reports `delivered` with no grant, and a waiting request from a stopped process becomes `invalidated` on reopen.
+A claimed grant is bound to the authority home, request digest, exact use fields, device and five-minute expiry; the authority verifies its own signature before recording it.
+
+The wire shapes and signed messages live in `src/shared/handoff.ts`: request, caller context, broker submit, approvals query, one-use device decision, control, status, claim and the authority-signed grant.
+`serveHandoffAuthority` (`src/core/secrets/handoffServer.ts`) serves those routes over TLS 1.3 on loopback behind the deployment's local proxy, with a persisted authority TLS identity whose pin the broker config pins; `HandoffAuthorityClient` waits for the pinned peer certificate before sending a body.
+The server never logs request bodies, reasons or grants, caps request bodies and refuses unknown routes, wrong methods and malformed JSON without touching authority state.
+`HandoffAuthority` has no default host wiring and performs no pairing, sign-in, 1Password access or rollout; the Manolo broker and inactive home packaging are separate changes.
+`tests/helpers/disposableCustody.ts` and generated keys prove the authority's state machine, tamper, rollback, expiry and pinned transport cases in `src/core/secrets/handoffAuthority.test.ts`, `src/core/secrets/handoffRequester.test.ts` and `src/core/secrets/handoffServer.test.ts`; real platform custody, deployment network policy and device pairing remain deployment proof.
+
 ## History
 
 History is the journal read as metadata: what was asked, which secrets, the bound program, the requester's reason shown as theirs, how it was approved and how it ended.
