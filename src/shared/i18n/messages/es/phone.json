@@ -443,6 +443,7 @@
   "phoneRecordFactRunsOn": "Se ejecuta en",
   "phoneRecordFirstMatePending": "Tu primer oficial aún no se ha pronunciado.",
   "phoneRecordFirstMateVerdict": "Primer oficial: {verdict}",
+  "phoneRecordFirstMateVerdictNamed": "{name}: {verdict}",
   "phoneRecordFoldFiled": "Por qué se anotó",
   "phoneRecordFoldFiledMessages": {
     "plural": "count",
@@ -656,6 +657,7 @@
   "phoneSceneComputerFallback": "Computadora",
   "phoneSceneHint": "Desliza para explorar. Mayúsculas-Comando-C empieza a explorar la tripulación; las flechas la desplazan. Tab selecciona un tripulante, Espacio abre su tarea y Escape deja de explorar.",
   "phoneSceneLabel": "Escena de la tripulación",
+  "phoneSceneLabelNamed": "Escena de {name}",
   "phoneSceneNotBrowsing": "Sin explorar",
   "phoneSceneProgramParts": {
     "plural": "count",

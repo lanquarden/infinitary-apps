@@ -189,13 +189,15 @@ export class PlacedAccounts
     return this.options.saidSignIns(key.deviceId) !== null;
   }
 
-  accountPlace(account: string): { provider: string; where: string } | undefined {
+  accountPlace(account: string): ReturnType<CrewMachines["accountPlace"]> {
     const key = parseAccountKey(account);
     if (!key) return undefined;
     const providerId = this.accountRow(account)?.providerId;
+    const place = this.options.placeOf(key.deviceId);
     return {
       provider: providerWord(providerId),
-      where: this.options.placeOf(key.deviceId).where,
+      where: place.where,
+      whereSaid: place.said.where,
     };
   }
 

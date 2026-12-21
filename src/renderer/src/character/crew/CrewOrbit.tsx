@@ -1,4 +1,5 @@
 import { awayWord } from "@shared/devices";
+import { crewOrbitLabel } from "@shared/displayNames";
 import type { CrewWord } from "@shared/firstRun";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -16,6 +17,7 @@ import {
 import { createPortal } from "react-dom";
 import { useThemeColorsDrawn } from "../../app/colorTheme";
 import { useCommandKeys } from "../../app/keyHints";
+import { useSavedNames } from "../../app/savedNames";
 import { motionToken } from "../../design/motion";
 import { litTask, useLitTaskId } from "../../plugins/point/litTask";
 import { requestCharacterReceive, requestCharacterSendoff } from "../emoteSignal";
@@ -399,6 +401,7 @@ export function CrewOrbit({
 }: CrewOrbitProps) {
   // A command bumps the version: the loop restarts on it, so a reduced-motion
   // still repaints the new roster.
+  const savedNames = useSavedNames();
   const version = useSyncExternalStore(model.subscribe, () => model.version);
   const computers = model instanceof ComputerOrbits && model.multiple ? model : null;
   const clusters = computers?.labeled() ?? [];
@@ -1077,7 +1080,7 @@ export function CrewOrbit({
           if (cue.kind === "sendoff") requestCharacterSendoff(cue.dx, cue.dy, cue.strength);
           else requestCharacterReceive();
         }
-        const label = m.crewOrbitLabel({
+        const label = crewOrbitLabel(savedNames, {
           working: formatNumber(frame.working),
           idle: formatNumber(frame.idle),
         });
@@ -1361,7 +1364,7 @@ export function CrewOrbit({
         if (cue.kind === "sendoff") requestCharacterSendoff(cue.dx, cue.dy, cue.strength);
         else requestCharacterReceive();
       }
-      const label = m.crewOrbitLabel({
+      const label = crewOrbitLabel(savedNames, {
         working: formatNumber(frame.working),
         idle: formatNumber(frame.idle),
       });
@@ -1413,7 +1416,7 @@ export function CrewOrbit({
         meteors,
       );
     },
-    `${extent}:${version}:${viewportWidth}:${viewportHeight}:${roomKey}:${nameKey}:${shownColors}:${lit.project ?? ""}`,
+    `${extent}:${version}:${viewportWidth}:${viewportHeight}:${roomKey}:${nameKey}:${shownColors}:${lit.project ?? ""}:${savedNames.captain ?? ""}:${savedNames.firstMate ?? ""}:${savedNames.crewmate ?? ""}:${savedNames.crewTogether ?? ""}`,
     { followsCards: true },
   );
   // While the loop is stopped, each change to the crew steps it once, so the
@@ -1548,7 +1551,10 @@ export function CrewOrbit({
           ref={nearRef}
           data-crew-layer="near"
           role="img"
-          aria-label={m.crewOrbitLabel({ working: formatNumber(0), idle: formatNumber(0) })}
+          aria-label={crewOrbitLabel(savedNames, {
+            working: formatNumber(0),
+            idle: formatNumber(0),
+          })}
           style={layerStyle}
         />
         <fieldset

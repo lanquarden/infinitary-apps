@@ -1,11 +1,13 @@
 {
   "crewAPart": "Một phần",
   "crewFirstmateLabel": "Thuyền phó - {state}",
+  "crewFirstmateLabelNamed": "{name} - {state}",
   "crewLabelReview": "Rà soát: {name}",
   "crewLabels": "Nhãn thủy thủ đoàn",
   "crewNextComputers": "Các máy tính tiếp theo",
   "crewNextProjects": "Các dự án tiếp theo",
   "crewOrbitLabel": "Thủy thủ đoàn - {working} đang làm, {idle} đang nghỉ",
+  "crewOrbitLabelNamed": "{name} - {working} đang làm, {idle} đang nghỉ",
   "crewOutOfReach": "Ngoài tầm với",
   "crewPartsCount": "{finished} đã xong, {running} đang chạy, {waiting} đang chờ",
   "crewPreviousComputers": "Các máy tính trước",

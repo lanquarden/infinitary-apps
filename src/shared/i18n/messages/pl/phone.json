@@ -454,6 +454,7 @@
   "phoneRecordFactRunsOn": "Działa na",
   "phoneRecordFirstMatePending": "Twój pierwszy oficer jeszcze się nie wypowiedział.",
   "phoneRecordFirstMateVerdict": "Pierwszy oficer: {verdict}",
+  "phoneRecordFirstMateVerdictNamed": "{name}: {verdict}",
   "phoneRecordFoldFiled": "Dlaczego trafiło do backlogu",
   "phoneRecordFoldFiledMessages": {
     "plural": "count",
@@ -675,6 +676,7 @@
   "phoneSceneComputerFallback": "Komputer",
   "phoneSceneHint": "Przesuń palcem, aby przeglądać. Shift-Command-C włącza przeglądanie załogi; klawisze strzałek przesuwają widok. Tab wybiera członka załogi, spacja otwiera jego zadanie, a Escape kończy przeglądanie.",
   "phoneSceneLabel": "Scena załogi",
+  "phoneSceneLabelNamed": "Scena: {name}",
   "phoneSceneNotBrowsing": "Przeglądanie wyłączone",
   "phoneSceneProgramParts": {
     "plural": "count",

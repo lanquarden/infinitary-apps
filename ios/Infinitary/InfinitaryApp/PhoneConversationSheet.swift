@@ -165,6 +165,7 @@ struct PhoneConversationSheet: View {
                     let before = index > 0 ? oldestFirst[index - 1] : nil
                     PhoneConversationRoundView(round: round, before: before,
                                                working: session.firstmateBusy && round.id == newestMessage,
+                                               names: session.savedNames,
                                                openCard: openCard)
                         .id(round.id)
                 }
@@ -254,6 +255,7 @@ private struct PhoneConversationRoundView: View {
     let round: PhoneConversationRound
     let before: PhoneConversationRound?
     let working: Bool
+    let names: PhoneSavedNames
     let openCard: (String) -> Void
     @State private var showsReplaced = false
 
@@ -339,7 +341,7 @@ private struct PhoneConversationRoundView: View {
     private func mate(_ words: String?, problem: Bool, crewmate: Bool) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: PhoneTheme.space2) {
             if crewmate {
-                Text(PhoneMessages.shellConversationCrewmate()).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
+                Text(names.crewmateWord).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
             } else {
                 MateMark(working: working, still: false).frame(width: 16, height: 16).alignmentGuide(.firstTextBaseline) { $0[.bottom] - 3 }
             }

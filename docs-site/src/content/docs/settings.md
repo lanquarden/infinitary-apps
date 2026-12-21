@@ -84,6 +84,7 @@ See [Your other computers](/your-other-computers/).
 - **Names** saves optional names for you, your first mate, one crewmate and the crew together; leave a field blank to keep the default.
   Before you save, it explains where names travel: shared by the first mate across your connected computers and phones, reaching models that write or speak for you, including supported crewmates and live voice; Antigravity gets screen labels only; use nicknames if you prefer privacy.
   Names change how people appear in the app, not your first mate's personality, permissions, role descriptions or past messages.
+  Saved names replace the short role labels, greetings, crew animation labels, Activity and card author lines across the desktop and phone apps; the common noun “first mate” and the roles themselves stay unchanged.
 
 On a computer your organization manages, General also shows **Set by your organization**: what its policy turns off, and where each setting comes from.
 Nothing there can be changed in the app; see [Manage Infinitary in your organization](/manage-in-your-organization/).

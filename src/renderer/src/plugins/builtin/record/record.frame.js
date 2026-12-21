@@ -182,19 +182,12 @@
         : entry;
     if (typeof template !== "string") return name;
     return template.replace(/\{(\w+)\}/g, (whole, key) => {
+      // Only own fills substitute: a saved label such as "Ana {constructor}" is literal data.
+      if (!Object.hasOwn(fills, key)) return whole;
       const fill = fills[key];
       if (fill === undefined) return whole;
       return typeof fill === "number" ? fill.toLocaleString(wordsLocale) : fill;
     });
-  }
-
-  /** @param {number} at */
-  function ago(at) {
-    const minutes = Math.max(0, Math.floor((Date.now() - at) / 60_000));
-    if (minutes < 1) return word("recordAgeJustNow");
-    if (minutes < 60) return word("recordAgeMinutes", { count: minutes });
-    if (minutes < 1440) return word("recordAgeHours", { count: Math.floor(minutes / 60) });
-    return word("recordAgeDays", { count: Math.floor(minutes / 1440) });
   }
 
   /** The activity gutter's short form, as the feed paints its ages. @param {number} at */
@@ -903,6 +896,28 @@
     return [dt, dd];
   }
 
+  /**
+   * A stored assignee as the record's crewmate label: numbered crewmates keep
+   * `crewSessions.ts`'s number and take the saved crewmate name in the
+   * catalog's template, the first mate takes its saved name, and any older
+   * stored value shows as it was saved.
+   * @param {string} assignee
+   */
+  function assigneeLabel(assignee) {
+    if (assignee === "firstmate") return word("recordFirstMateLabel");
+    if (assignee === "crewmate") return word("recordCrewmateLabel");
+    // The shared rule (`src/shared/displayNames.ts`): only a canonical positive
+    // safe integer is numbered; legacy strings such as `crewmate 01` stay as stored.
+    const match = /^crewmate ([1-9]\d*)$/.exec(assignee);
+    const number = match ? Number(match[1]) : Number.NaN;
+    if (match && Number.isSafeInteger(number))
+      return word("recordCrewmateNumbered", {
+        name: word("recordCrewmateLabel"),
+        number,
+      });
+    return assignee;
+  }
+
   /** @param {Detail} current */
   function paintFacts(current) {
     /** @type {Node[]} */
@@ -910,9 +925,10 @@
     if (current.deliverable === "operation")
       facts.push(...fact("deliverable", word("recordFactResult"), word("recordFactOperation")));
     if (current.assignee) {
+      const who = assigneeLabel(current.assignee);
       const crewmate = current.modelLabel
-        ? word("recordCrewmateOnModel", { crewmate: current.assignee, model: current.modelLabel })
-        : current.assignee;
+        ? word("recordCrewmateOnModel", { crewmate: who, model: current.modelLabel })
+        : who;
       facts.push(...fact("crewmate", word("recordFactCrewmate"), crewmate));
     }
     // The project is the Info tab's own row, above.

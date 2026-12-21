@@ -226,6 +226,10 @@ class PhoneSession(
     private val _homeGroupsCrew = MutableStateFlow(false)
     /** The computer answers its grouping, so the phone's Appearance offers its own choice. */
     val homeGroupsCrew: StateFlow<Boolean> = _homeGroupsCrew.asStateFlow()
+    private val _savedNames = MutableStateFlow(PhoneSavedNames())
+    /** The home's optional names for the person, first mate and crew, read at each reach and in each push. */
+    val savedNames: StateFlow<PhoneSavedNames> = _savedNames.asStateFlow()
+    private var homeReadsSavedNames = false
     /** The computer takes the scene's settled level: it lists the Android device kinds and the event's change. */
     private var homeTakesSceneLevel = false
     private val usageWaiting = PhoneDiagnosticsQueue()
@@ -872,6 +876,8 @@ class PhoneSession(
         homeTakesSceneLevel = PhoneContract.androidSystem in changes && PhoneContract.phoneSceneLevel in changes
         _homeGroupsCrew.value = PhoneContract.crewGrouping in changes
         if (!_homeGroupsCrew.value) _crewGrouping.value = null
+        homeReadsSavedNames = PhoneContract.savedNames in changes
+        if (!homeReadsSavedNames) _savedNames.value = PhoneSavedNames()
         _homeTakesTailscale.value = PhoneContract.phoneTailscale in changes
         moveReach.homeKeepsGivenAddresses = PhoneContract.homeAddedAddresses in changes
         _homeTakesPictureSets.value = PhoneContract.pictureSets in changes
@@ -993,6 +999,9 @@ class PhoneSession(
             if (_homeGroupsCrew.value && channel == "inf:shell:preferences") (payload["appearance"] as? JsonObject)?.let { look ->
                 _crewGrouping.value = look["crewGrouping"].text ?: "computer"
             }
+            if (homeReadsSavedNames && channel == "inf:settings:saved-names" && payload != null) {
+                _savedNames.value = PhoneSavedNames.read(payload)
+            }
             if ((onPanelPush != null || readPages.isNotEmpty()) && _servesPanels.value && channel != null &&
                 channel in PhonePanelRequest.pushes && payload != null
             ) {
@@ -1094,6 +1103,7 @@ class PhoneSession(
             wakeReachWaiters()
             readDrafts()
             readCrewGrouping()
+            readSavedNames()
             handUsage()
             attention.sendOwedSightings()
             strip.reached()
@@ -1600,6 +1610,15 @@ class PhoneSession(
         scope.launch {
             val value = runCatching { read(PhoneRequest.`crewGrouping`.raw) }.getOrNull() ?: return@launch
             if (_homeGroupsCrew.value) value["grouping"].text?.let { _crewGrouping.value = it }
+        }
+    }
+
+    /** Reads the home's saved display names at each reach; the `inf:settings:saved-names` push carries each change. */
+    private fun readSavedNames() {
+        if (!homeReadsSavedNames || contact != PhoneReach.InReach) return
+        scope.launch {
+            val value = runCatching { read(PhoneRequest.`savedNames`.raw) }.getOrNull() ?: return@launch
+            if (homeReadsSavedNames) _savedNames.value = PhoneSavedNames.read(value)
         }
     }
 

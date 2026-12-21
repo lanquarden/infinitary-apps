@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "68f0531d5b016c12"
   "#general":
-    "7bd7e01a5bd4c9df"
+    "0fe871c45da0972e"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -101,6 +101,7 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 - **Tên** lưu tên tùy chọn cho bạn, thuyền phó, một thủy thủ và cả thủy thủ đoàn; để trống một ô nếu muốn giữ mặc định.
   Trước khi lưu, mục này giải thích tên đi tới đâu: thuyền phó chia sẻ tên giữa các máy tính và điện thoại đã kết nối, và tên đến các mô hình viết hoặc nói thay bạn, gồm cả thủy thủ được hỗ trợ và giọng nói trực tiếp; Antigravity chỉ nhận nhãn trên màn hình; hãy dùng biệt danh nếu bạn muốn riêng tư.
   Tên thay đổi cách mọi người xuất hiện trong ứng dụng, không thay đổi tính cách của thuyền phó, quyền hạn, mô tả vai trò hay tin nhắn cũ.
+  Tên đã lưu thay thế các nhãn vai trò ngắn, lời chào, nhãn hoạt cảnh đội, dòng hoạt động và dòng tác giả thẻ trong ứng dụng máy tính và điện thoại; danh từ chung “thuyền phó” và bản thân các vai trò không thay đổi.
 
 Trên máy tính do tổ chức của bạn quản lý, Chung cũng hiển thị **Do tổ chức của bạn đặt**: những gì chính sách của tổ chức tắt, và mỗi cài đặt đến từ đâu.
 Không có gì ở đó có thể thay đổi trong ứng dụng; xem [Quản lý Infinitary trong tổ chức của bạn](/vi/manage-in-your-organization/).

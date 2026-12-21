@@ -290,7 +290,7 @@ describe("card thread waiting line", () => {
     expect(markup).toContain('data-thread-hold="refused"');
     expect(markup).toContain('role="status"');
     expect(markup).toContain("color:var(--fg-3)");
-    expect(markup).toContain("It goes to crewmate 7");
+    expect(markup).toContain("It goes to Crewmate 7");
     expect(markup).not.toContain("data-thread-working");
   });
 
@@ -339,7 +339,7 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
       <LatestLine cardId="c" messages={thread} keyShortcuts={"Meta+\\"} onOpen={() => {}} />,
     );
     expect(markup).toMatch(/^<button type="button" data-thread-cue="c"/);
-    expect(markup).toContain('aria-label="Show thread, 3 messages"');
+    expect(markup).toContain('aria-label="Show thread, 3 messages, crew"');
     expect(markup).toContain('aria-keyshortcuts="Meta+\\"');
     expect(markup).toMatch(/data-thread-cue-who="" style="color:var\(--accent\)">crew</);
     expect(markup).toContain(">Done in the preview. The headings read Fixes, Features, Other.<");
@@ -369,7 +369,7 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
     const one = renderToStaticMarkup(
       <LatestLine cardId="c" messages={thread.slice(0, 1)} onOpen={() => {}} />,
     );
-    expect(one).toContain('aria-label="Show thread, 1 message"');
+    expect(one).toContain('aria-label="Show thread, 1 message, you"');
     expect(one).toMatch(/style="color:var\(--captain\)">you</);
     expect(renderToStaticMarkup(<LatestLine cardId="c" messages={[]} onOpen={() => {}} />)).toBe(
       "",
@@ -394,7 +394,7 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
     const working = renderToStaticMarkup(
       <LatestLine cardId="c" messages={asked} working waiting={waiting} onOpen={() => {}} />,
     );
-    expect(working).toContain('aria-label="Show thread, author working"');
+    expect(working).toContain('aria-label="Show thread, author working, you"');
     expect(working).toContain('data-thread-cue-state="">working<');
     expect(working).toContain(">can each fix link to its pull request?<");
     const held = renderToStaticMarkup(
@@ -402,7 +402,7 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
     );
     expect(held).toMatch(/data-thread-cue-who="" style="[^"]*"><\/span>/);
     expect(held).toContain('data-thread-cue-said="" data-quiet="">');
-    expect(held).toContain("It goes to crewmate 7");
+    expect(held).toContain("It goes to Crewmate 7");
     expect(held).not.toContain("can each fix link to its pull request?");
     expect(held).toContain('data-thread-cue-state="">4 messages<');
   });

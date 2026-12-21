@@ -1,3 +1,4 @@
+import { cardThreadSchema } from "@shared/cards";
 import type { SavedNamesPatch } from "@shared/savedNames";
 import { describe, expect, it } from "vitest";
 import { connectClient } from "../../../tests/helpers/connectionClient";
@@ -164,5 +165,63 @@ describe("saved names across connected devices and homes", () => {
     } finally {
       db.close();
     }
+  });
+});
+
+// contributor-task-key.md: only a view that lists contributor-task-key gets a
+// shared contributor's typed task key, which an older strict contributor
+// schema refuses; a prior view that lists saved-names alone gets answers and
+// pushes without it.
+describe("contributor task key capability", () => {
+  it("keeps the contributor task key for a view that lists contributor-task-key and strips it for one that lists saved-names alone", async () => {
+    const thread = cardThreadSchema.parse({
+      cardId: "card-saved-names",
+      messages: [
+        {
+          id: 1,
+          cardId: "card-saved-names",
+          who: "crewmate",
+          text: "Closed.",
+          at: 1,
+          contributor: {
+            actor: "crewmate",
+            taskId: "t-closed",
+            taskKey: "APP-37",
+            label: "the crewmate on APP-37",
+          },
+        },
+      ],
+    });
+    const at = await home({
+      dispatch: (async (channel: string) => {
+        if (channel === "inf:cards:thread") return thread;
+        throw new Error(`Unexpected request ${channel}`);
+      }) as CoreDispatch,
+    });
+    const grant = await at.join();
+    const older = await connectClient(grant, {
+      changes: ["saved-names"],
+      system: { system: "macos" },
+    });
+    const named = await connectClient(grant, {
+      changes: ["contributor-task-key"],
+      system: { system: "macos" },
+    });
+    const olderAnswer = (await older.invoke("inf:cards:thread", [thread.cardId])) as typeof thread;
+    expect(olderAnswer.messages[0]?.contributor).toEqual({
+      actor: "crewmate",
+      taskId: "t-closed",
+      label: "the crewmate on APP-37",
+    });
+    expect(await named.invoke("inf:cards:thread", [thread.cardId])).toEqual(thread);
+    at.events.emit("inf:cards:thread", thread);
+    const olderPush = await older.push((push) => push.channel === "inf:cards:thread");
+    expect((olderPush.payload as typeof thread).messages[0]?.contributor).not.toHaveProperty(
+      "taskKey",
+    );
+    const namedPush = await named.push((push) => push.channel === "inf:cards:thread");
+    expect(namedPush.payload).toEqual(thread);
+    await older.close();
+    await named.close();
   });
 });

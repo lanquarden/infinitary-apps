@@ -145,7 +145,6 @@ import { startHomeUpdateChecker } from "./update/homeUpdateChecker";
 import { homeOrgTelemetry } from "./usageReport/homeUsageReport";
 import { adoptBundledGit } from "./workspace/bundledGit";
 import { sshHostName } from "./workspace/sshHostName";
-
 /**
  * The core composition root (daemon study D1,
  * data/fm3000-daemon-process-study-s1 section 4.5).
@@ -367,12 +366,14 @@ export async function createServices(
   // dev boot assertion is strict off a packaged build.
   let readTaskFacts = <T>(read: () => T): T =>
     settings.readProjection(() => repos.readProjection(read));
+  const namesOf = () => settings.getSavedNames();
   const tasks = new TaskService({
     db,
     repos,
     strict: !host.app.packaged,
     now: ticker.now,
     readFacts: (read) => readTaskFacts(read),
+    names: namesOf,
   });
   // What a task's push may move (docs/forge.md, "Crew git through the app"):
   // its recorded branch and each branch it named through the app by
@@ -468,7 +469,7 @@ export async function createServices(
   let crewCountsPass: () => void = () => {};
   let awakeBackgroundMoved: () => void = () => {};
   // Every event broadcast passes one seam (eventSeam.ts).
-  const eventSeam = createEventSeam({ tasks, activity, sharing, crewLive, emit });
+  const eventSeam = createEventSeam({ tasks, activity, sharing, crewLive, emit, names: namesOf });
   const broadcastEvent = eventSeam.broadcastEvent;
   const modelLabel = (model: string) => slots.nameOf(parseOfferingKey(model));
   // The record's Activity, timeline and transcripts read what each crewmate did from its kept sessions.
@@ -1132,7 +1133,6 @@ export async function createServices(
   holdUpdates = presentation.holdUpdates;
   scheduleWorkPresentation = presentation.scheduleWorkPresentation;
   crewCountsPass = presentation.crewCountsPass;
-
   // The microphone note an earlier version raised on the first hold to talk
   // is a line under the input now (docs/composer.md, "Voice"); one still on
   // the stack comes down.

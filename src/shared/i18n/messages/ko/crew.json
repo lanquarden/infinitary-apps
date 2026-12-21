@@ -1,11 +1,13 @@
 {
   "crewAPart": "부분",
   "crewFirstmateLabel": "일등항해사 - {state}",
+  "crewFirstmateLabelNamed": "{name} - {state}",
   "crewLabelReview": "검토: {name}",
   "crewLabels": "선원 라벨",
   "crewNextComputers": "다음 컴퓨터",
   "crewNextProjects": "다음 프로젝트",
   "crewOrbitLabel": "선원들 - 작업 중 {working}, 대기 {idle}",
+  "crewOrbitLabelNamed": "{name} - 작업 중 {working}, 대기 {idle}",
   "crewOutOfReach": "연락 닿지 않음",
   "crewPartsCount": "끝남 {finished}, 실행 중 {running}, 대기 {waiting}",
   "crewPreviousComputers": "이전 컴퓨터",

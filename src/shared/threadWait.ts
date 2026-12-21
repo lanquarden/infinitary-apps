@@ -1,6 +1,8 @@
 import { type Card, cardAnswerer } from "./cards";
+import { crewmateDisplayLabel, crewmateLabel, type DisplayNames } from "./displayNames";
+import { formatDate, formatTime } from "./i18n/format";
 import * as m from "./i18n/messages.generated.ts";
-import { formatResetText } from "./quota";
+import { wordSaid } from "./i18n/said";
 import type { AccountHold, WorkPosture } from "./workPosture";
 
 /**
@@ -66,14 +68,17 @@ export function threadWait(
   }
 }
 
-/** The way on while a hold stands, beside the line the hold's class gives. */
-const SOONER = "To go on sooner, ask your first mate to move the work to another model.";
-
-/**
- * The way on while the author answers (INF-770): a reply never moves its
- * card, and Put aside brings it back on its own when the answer lands.
- */
-export const PUT_ASIDE_WAY_ON = "Put the card aside to go on; it comes back when the answer lands.";
+/** When a held allowance comes back, worded in the window's own language. */
+function resetWords(resetsAtMs: number, now: number): string | undefined {
+  if (!Number.isFinite(resetsAtMs)) return undefined;
+  const reset = new Date(resetsAtMs);
+  const nowDate = new Date(now);
+  return reset.toDateString() === nowDate.toDateString()
+    ? m.cardThreadWaitResetsAt({
+        time: formatTime(resetsAtMs, { hour: "numeric", minute: "2-digit" }),
+      })
+    : m.cardThreadWaitResetsDay({ day: formatDate(resetsAtMs, { weekday: "short" }) });
+}
 
 /**
  * The one line the thread shows for a wait: that the reply is saved, what
@@ -84,18 +89,31 @@ export function threadWaitWords(
   wait: ThreadWait,
   crewmate: string | undefined,
   now: number,
+  names?: DisplayNames,
 ): string {
-  const who = crewmate ?? "the crewmate";
-  const Who = who.charAt(0).toUpperCase() + who.slice(1);
+  // The stored assignee takes the localized role word even when no name is
+  // saved; a saved name is inserted literally and never uppercased.
+  const who =
+    crewmate === undefined
+      ? crewmateLabel(undefined)
+      : (crewmateDisplayLabel(names, crewmate) ?? crewmate);
+  const named =
+    crewmate === "firstmate"
+      ? Boolean(names?.firstMate)
+      : crewmate?.startsWith("crewmate")
+        ? Boolean(names?.crewmate)
+        : false;
+  const Who = named ? who : who.charAt(0).toUpperCase() + who.slice(1);
+  const wayOn = m.cardThreadPutAsideWayOn();
   switch (wait.on) {
     case "checks":
-      return `Saved. ${Who} is waiting for the checks to finish, then answers. ${PUT_ASIDE_WAY_ON}`;
+      return m.cardThreadWaitChecks({ who: Who, wayOn });
     case "background":
-      return `Saved. ${Who} is waiting for its background work to finish, then answers. ${PUT_ASIDE_WAY_ON}`;
+      return m.cardThreadWaitBackground({ who: Who, wayOn });
     case "finishing":
-      return `Saved. ${Who} is finishing the task, then answers. ${PUT_ASIDE_WAY_ON}`;
+      return m.cardThreadWaitFinishing({ who: Who, wayOn });
     case "author":
-      return `Saved. ${Who} has not answered yet. ${PUT_ASIDE_WAY_ON}`;
+      return m.cardThreadWaitAuthor({ who: Who, wayOn });
     case "account":
       return heldWords(wait.hold, who, now);
     case "rework":
@@ -106,24 +124,26 @@ export function threadWaitWords(
 }
 
 function heldWords(hold: AccountHold | undefined, who: string, now: number): string {
-  if (!hold) {
-    return `Saved, not sent yet: the work is paused until its plan's allowance resets. It goes to ${who} then, on its own. ${SOONER}`;
-  }
+  const sooner = m.cardThreadWaitSooner();
+  if (!hold) return m.cardThreadWaitHeld({ who, sooner });
   const provider = hold.provider;
   // A task on another Mac waits on that Mac's own sign-in, which is where
-  // the captain signs in again.
-  const there = hold.where ? ` ${hold.where}` : "";
+  // the captain signs in again: typed place words word it in the viewer's
+  // language, and an older home's English words stay as they are.
+  const place = hold.whereSaid ? wordSaid(hold.whereSaid) : undefined;
+  const whereWords = place ?? hold.where;
+  const where = whereWords ? ` ${whereWords}` : "";
   switch (hold.class) {
     case "no_headroom": {
-      if (hold.model) return `${m.cardThreadWaitModelCredits({ provider, who })} ${SOONER}`;
-      const reset = hold.resetsAt !== undefined ? formatResetText(hold.resetsAt, now) : undefined;
+      if (hold.model) return `${m.cardThreadWaitModelCredits({ provider, who })} ${sooner}`;
+      const reset = hold.resetsAt !== undefined ? resetWords(hold.resetsAt, now) : undefined;
       return reset
-        ? `Saved, not sent yet: your ${provider} plan's allowance${there} is used up and ${reset}. It goes to ${who} then, on its own. ${SOONER}`
-        : `Saved, not sent yet: your ${provider} plan's allowance${there} is used up. It goes to ${who} once it resets, on its own. ${SOONER}`;
+        ? m.cardThreadWaitHeadroomReset({ provider, where, reset, who, sooner })
+        : m.cardThreadWaitHeadroomNoReset({ provider, where, who, sooner });
     }
     case "signed_out":
-      return `Saved, not sent yet: ${provider} needs you to sign in again${there}. Sign in from Settings, under Intelligence, and it goes to ${who}.`;
+      return m.cardThreadWaitSignedOut({ provider, where, who });
     case "refused":
-      return `Saved, not sent yet: ${provider} is refusing this sign-in${there}. It goes to ${who} once you sign in to another ${provider} account${there} or update ${provider}. ${SOONER}`;
+      return m.cardThreadWaitRefused({ provider, where, who, sooner });
   }
 }

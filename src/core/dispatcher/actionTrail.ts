@@ -74,7 +74,7 @@ export function createActionTrail(
     const said =
       settledText === undefined
         ? ACTIONS[name].doneSaid?.(value, {
-            who: byWho("captain", panel),
+            who: byWho("captain", panel, services.settings.getSavedNames()),
             ...(computer ? { computer } : {}),
           })
         : undefined;
@@ -146,7 +146,11 @@ export function createActionTrail(
     const computer = actor.window?.name;
     const text = `${ACTIONS[name].done(value)}${computer ? ` on ${computer}` : ""}`;
     const said = ACTIONS[name].doneSaid?.(value, {
-      who: byWho(actor.kind, actor.kind === "captain" ? actor.panel : undefined),
+      who: byWho(
+        actor.kind,
+        actor.kind === "captain" ? actor.panel : undefined,
+        services.settings.getSavedNames(),
+      ),
       ...(computer ? { computer } : {}),
     });
     const row = services.tasks.capture.fileOperation({

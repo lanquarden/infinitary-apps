@@ -39347,6 +39347,11 @@
                           "minLength": 1,
                           "maxLength": 64
                         },
+                        "taskKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
                         "label": {
                           "type": "string",
                           "minLength": 1,
@@ -40175,6 +40180,11 @@
                       ]
                     },
                     "taskId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "taskKey": {
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 64
@@ -43493,6 +43503,11 @@
                           "minLength": 1,
                           "maxLength": 64
                         },
+                        "taskKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
                         "label": {
                           "type": "string",
                           "minLength": 1,
@@ -45434,6 +45449,11 @@
                       "minLength": 1,
                       "maxLength": 64
                     },
+                    "taskKey": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
                     "label": {
                       "type": "string",
                       "minLength": 1,
@@ -46640,6 +46660,11 @@
                       ]
                     },
                     "taskId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "taskKey": {
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 64
@@ -83896,6 +83921,44 @@
                         },
                         "where": {
                           "type": "string"
+                        },
+                        "whereSaid": {
+                          "type": "object",
+                          "properties": {
+                            "m": {
+                              "type": "string"
+                            },
+                            "a": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "m"
+                          ]
                         }
                       },
                       "required": [
@@ -86320,6 +86383,44 @@
                   },
                   "where": {
                     "type": "string"
+                  },
+                  "whereSaid": {
+                    "type": "object",
+                    "properties": {
+                      "m": {
+                        "type": "string"
+                      },
+                      "a": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "time": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "time"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "m"
+                    ]
                   }
                 },
                 "required": [
@@ -88648,6 +88749,44 @@
                         },
                         "where": {
                           "type": "string"
+                        },
+                        "whereSaid": {
+                          "type": "object",
+                          "properties": {
+                            "m": {
+                              "type": "string"
+                            },
+                            "a": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "m"
+                          ]
                         }
                       },
                       "required": [
@@ -90952,6 +91091,44 @@
                         },
                         "where": {
                           "type": "string"
+                        },
+                        "whereSaid": {
+                          "type": "object",
+                          "properties": {
+                            "m": {
+                              "type": "string"
+                            },
+                            "a": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "m"
+                          ]
                         }
                       },
                       "required": [
@@ -98609,6 +98786,44 @@
                     },
                     "where": {
                       "type": "string"
+                    },
+                    "whereSaid": {
+                      "type": "object",
+                      "properties": {
+                        "m": {
+                          "type": "string"
+                        },
+                        "a": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "time": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "time"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "m"
+                      ]
                     }
                   },
                   "required": [
@@ -100935,6 +101150,44 @@
                     },
                     "where": {
                       "type": "string"
+                    },
+                    "whereSaid": {
+                      "type": "object",
+                      "properties": {
+                        "m": {
+                          "type": "string"
+                        },
+                        "a": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "time": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "time"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "m"
+                      ]
                     }
                   },
                   "required": [
@@ -137326,6 +137579,11 @@
                             "minLength": 1,
                             "maxLength": 64
                           },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
                           "label": {
                             "type": "string",
                             "minLength": 1,
@@ -151837,6 +152095,11 @@
                         "minLength": 1,
                         "maxLength": 64
                       },
+                      "taskKey": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
                       "label": {
                         "type": "string",
                         "minLength": 1,
@@ -164995,6 +165258,46 @@
                                         },
                                         "where": {
                                           "type": "string"
+                                        },
+                                        "whereSaid": {
+                                          "type": "object",
+                                          "properties": {
+                                            "m": {
+                                              "type": "string"
+                                            },
+                                            "a": {
+                                              "type": "object",
+                                              "propertyNames": {
+                                                "type": "string"
+                                              },
+                                              "additionalProperties": {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "string"
+                                                  },
+                                                  {
+                                                    "type": "number"
+                                                  },
+                                                  {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "time": {
+                                                        "type": "number"
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "time"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          },
+                                          "required": [
+                                            "m"
+                                          ],
+                                          "additionalProperties": false
                                         }
                                       },
                                       "required": [
@@ -172162,6 +172465,44 @@
                       },
                       "where": {
                         "type": "string"
+                      },
+                      "whereSaid": {
+                        "type": "object",
+                        "properties": {
+                          "m": {
+                            "type": "string"
+                          },
+                          "a": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "time": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "time"
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "m"
+                        ]
                       }
                     },
                     "required": [
@@ -174670,6 +175011,11 @@
                       "minLength": 1,
                       "maxLength": 64
                     },
+                    "taskKey": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
                     "label": {
                       "type": "string",
                       "minLength": 1,
@@ -176225,6 +176571,44 @@
                         },
                         "where": {
                           "type": "string"
+                        },
+                        "whereSaid": {
+                          "type": "object",
+                          "properties": {
+                            "m": {
+                              "type": "string"
+                            },
+                            "a": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "m"
+                          ]
                         }
                       },
                       "required": [
@@ -178600,6 +178984,44 @@
                         },
                         "where": {
                           "type": "string"
+                        },
+                        "whereSaid": {
+                          "type": "object",
+                          "properties": {
+                            "m": {
+                              "type": "string"
+                            },
+                            "a": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "m"
+                          ]
                         }
                       },
                       "required": [
@@ -182652,6 +183074,33 @@
           "enabled",
           "key"
         ]
+      }
+    },
+    "inf:settings:saved-names": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "captain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "firstMate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "crewmate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "crewTogether": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
       }
     },
     "inf:shell:preferences": {

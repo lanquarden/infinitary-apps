@@ -1094,6 +1094,7 @@ export class CardService {
             ? {
                 contributor: {
                   ...(facts.contributor.taskId ? { taskId: facts.contributor.taskId } : {}),
+                  ...(facts.contributor.taskKey ? { taskKey: facts.contributor.taskKey } : {}),
                   label: facts.contributor.label,
                 },
               }

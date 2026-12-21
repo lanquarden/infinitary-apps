@@ -910,6 +910,8 @@ export type RevisionShown = z.infer<typeof revisionShownSchema>;
 export const cardContributorSchema = z.strictObject({
   actor: z.enum(["crewmate", "firstmate"]),
   taskId: z.string().min(1).max(64).optional(),
+  /** The task's typed key, saved with the line so closed work still words its contributor. */
+  taskKey: z.string().min(1).max(64).optional(),
   label: z.string().min(1).max(160),
 });
 export type CardContributor = z.infer<typeof cardContributorSchema>;

@@ -222,7 +222,8 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
       // a row on its task (`data.feedLine`), is said as it was written,
       // with the fact its writer saved beside it, if any.
       const why = text(data.why);
-      if (text(data.ledger) === "verdict") fact = said("feedFirstMateSaid", { text: event.text });
+      if (text(data.ledger) === "verdict")
+        fact = savedSaid(data.said) ?? said("feedFirstMateSaid", { text: event.text });
       else if (typeof data.undelivered === "number" && why) fact = said("feedUndelivered", { why });
       else if (text(data.servedModel) || data.feedLine === true) {
         fact = savedSaid(data.said);

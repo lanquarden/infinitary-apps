@@ -278,6 +278,10 @@ struct PhoneBrowserRow: View {
 struct PhoneCardThread: View {
     let messages: [PhoneJSON]
     let working: Bool
+    /// The home's saved display names, for the writer labels and contributors (docs/saved-names.md).
+    var names = PhoneSavedNames()
+    /// The task keys the contributor labels name by their task's id.
+    var taskKeys: [String: String] = [:]
     /// INF-3296's phone piece: a sent note's press lights it in the card's body.
     var onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)? = nil
 
@@ -289,7 +293,7 @@ struct PhoneCardThread: View {
     var body: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space3) {
             ForEach(Array(messages.enumerated()), id: \.offset) { index, message in
-                PhoneThreadMessage(message: message, onNote: onNote).id(index)
+                PhoneThreadMessage(message: message, names: names, taskKeys: taskKeys, onNote: onNote).id(index)
             }
             if working {
                 HStack(spacing: PhoneTheme.space2) {
@@ -312,6 +316,8 @@ struct PhoneThreadScroller: View {
     let bounce: ScrollBounceBehavior
     let onHeight: (CGFloat) -> Void
     let onPhase: (ScrollPhase) -> Void
+    var names = PhoneSavedNames()
+    var taskKeys: [String: String] = [:]
     var onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Whether the thread follows: true at its foot, false once the captain leaves it or a long reply opens at its start.
@@ -334,7 +340,7 @@ struct PhoneThreadScroller: View {
     var body: some View {
         ScrollViewReader { scroller in
             ScrollView {
-                PhoneCardThread(messages: messages, working: working, onNote: onNote)
+                PhoneCardThread(messages: messages, working: working, names: names, taskKeys: taskKeys, onNote: onNote)
                     .padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space3)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .id(Self.content)
@@ -461,6 +467,8 @@ private struct ThreadFoot: Equatable {
 
 private struct PhoneThreadMessage: View {
     let message: PhoneJSON
+    let names: PhoneSavedNames
+    let taskKeys: [String: String]
     let onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)?
     @State private var settingsOpen = false
 
@@ -474,7 +482,7 @@ private struct PhoneThreadMessage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: PhoneTheme.space2) {
-                Text(PhoneCardWords.threadWho[who] ?? who).font(PhoneFont.mono).foregroundStyle(color)
+                Text(names.threadWho(who) ?? PhoneCardWords.threadWho[who] ?? who).font(PhoneFont.mono).foregroundStyle(color)
                 // INF-2553: a reply the computer has not carried yet is marked sending where its time will be.
                 if message["sending"].flag {
                     Text(PhoneMessages.phoneCommonSendingEllipsis()).font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("thread-sending")
@@ -491,9 +499,14 @@ private struct PhoneThreadMessage: View {
             }
             if !message["notes"].list.isEmpty { PhoneThreadNotes(notes: message["notes"].list, onReveal: onNote) }
             PhoneSentRows(sent: sent, files: files)
+            let rawContributor = message["contributor"]
             let contributor = PhoneCardWords.contributor(
                 host: who == "host",
-                label: message["contributor"]["label"].text,
+                label: names.contributor(
+                    actor: rawContributor["actor"].text,
+                    taskKey: rawContributor["taskKey"].text ?? rawContributor["taskId"].text.flatMap { taskKeys[$0] },
+                    fallback: rawContributor["label"].text
+                ),
                 clarification: message["clarification"].flag
             )
             if !contributor.isEmpty {

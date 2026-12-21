@@ -7,6 +7,7 @@ import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.UiObject2
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.regex.Pattern
 
 /**
  * The `task-files` part (scripts/android-test-plan.ts), what the iPhone's `testTaskFiles` checks (INF-9315's plan, part
@@ -120,6 +121,79 @@ class TaskFilesJourney : TalkJourney() {
         // The open card's link shows that card on Home, as its Cards row does.
         find(By.res("task-files-card-link").text(newerTitle), "the open card's link").click()
         cardTitle(newerTitle)
+
+        // docs/saved-names.md: the phone record names its Crewmate tab and crewmate fact from the home's saved names,
+        // follows a live rename and clear, and keeps a long Spanish name whole after relaunching in Spanish.
+        val saved = home("saved-names-fixture")
+        val savedTitle = saved.getString("title")
+        val savedName = saved.getString("name")
+        val renamed = saved.getString("renamed")
+        val longName = saved.getString("longName")
+        // The phone may set the saved name apart as its own direction (U+2068 and U+2069).
+        fun numbered(name: String): BySelector =
+            By.text(Pattern.compile("\u2068?${Regex.escape(name)}\u2069? 21"))
+        showCard(savedTitle)
+        requireVisible(By.res("card-task-key"), "the saved-names card's task key").click()
+        requireVisible(By.res("task-record-title"), "the saved names task record")
+        val crewmateTab = requireVisible(By.res("record-tab-crewmate"), "the Crewmate tab")
+        requireThat(wordsIn(crewmateTab) == savedName, "The Crewmate tab shows the saved name: ${wordsIn(crewmateTab)}")
+        revealMoreInRecord().click()
+        requireVisible(By.res("task-record-more-crewmate").hasDescendant(numbered(savedName)), "the crewmate fact with the saved name")
+        requireAbsent(By.text("crewmate 21"), "The record shows the saved word, not the stored assignee")
+        home("saved-names-rename")
+        requireSoon("A live rename reaches the Crewmate tab") {
+            device.findObject(By.res("record-tab-crewmate"))?.let { wordsIn(it) == renamed } == true
+        }
+        requireVisible(By.res("task-record-more-crewmate").hasDescendant(numbered(renamed)), "the crewmate fact after the rename")
+        requireAbsent(numbered(savedName), "The old saved name is gone")
+        home("saved-names-clear")
+        requireSoon("Clearing saved names returns the localized word") {
+            device.findObject(By.res("record-tab-crewmate"))?.let { wordsIn(it) == "Crewmate" } == true
+        }
+        requireVisible(By.res("task-record-more-crewmate").hasDescendant(By.text("Crewmate 21")), "the crewmate fact after clearing")
+        requireAbsent(numbered(renamed), "The cleared name is gone")
+        home("saved-names-long-spanish")
+        speak("es")
+        showCard(savedTitle)
+        requireVisible(By.res("card-task-key"), "the saved-names card's task key in Spanish").click()
+        requireVisible(By.res("task-record-title"), "the saved names task record in Spanish")
+        val spanishTab = requireVisible(By.res("record-tab-crewmate"), "the Spanish Crewmate tab")
+        requireThat(wordsIn(spanishTab) == longName, "The Spanish Crewmate tab shows the long name whole: ${wordsIn(spanishTab)}")
+        revealMoreInRecord().click()
+        val longFact = revealRecordFact(longName)
+        requireThat(wordsIn(longFact).contains(longName), "The fact shows the long saved name whole: ${wordsIn(longFact)}")
+        requireAbsent(By.text("Tripulante 21"), "The Spanish default did not replace the saved name")
+    }
+
+    /** Scrolls the record until its More row is on screen, choosing the tallest scrollable so the tab strip is not scrolled. */
+    private fun revealMoreInRecord(): UiObject2 {
+        val more = By.res("task-record-more")
+        repeat(6) {
+            device.findObject(more)?.let { found ->
+                if (found.visibleBounds.width() > 0 && found.visibleBounds.height() > 0) return found
+            }
+            scrollRecord(Direction.DOWN, 0.5f)
+        }
+        return requireVisible(more, "the record's More row")
+    }
+
+    /** Scrolls the record until the crewmate fact reading `name` and 21 is on screen. */
+    private fun revealRecordFact(name: String): UiObject2 {
+        val value = "\u2068?${Regex.escape(name)}\u2069? 21"
+        val fact = By.res("task-record-more-crewmate").hasDescendant(By.text(Pattern.compile(value)))
+        repeat(6) {
+            device.findObject(fact)?.let { found ->
+                if (found.visibleBounds.width() > 0 && found.visibleBounds.height() > 0) return found
+            }
+            scrollRecord(Direction.DOWN, 0.4f)
+        }
+        return requireVisible(fact, "the crewmate fact reading $name 21")
+    }
+
+    private fun scrollRecord(direction: Direction, percent: Float) {
+        val scroll = device.findObjects(By.scrollable(true)).maxByOrNull { it.visibleBounds.height() }
+        if (scroll != null) runCatching { scroll.scroll(direction, percent) }
+        device.waitForIdle()
     }
 
     /**

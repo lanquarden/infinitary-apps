@@ -6,10 +6,12 @@ import {
   diffWords,
   CREWMATE_WORDS as WORDS,
 } from "@shared/crewTranscript";
+import { firstMateLabel } from "@shared/displayNames";
 import { type TaskFacts, taskChangeOf } from "@shared/taskFacts";
 import type { TaskDetail } from "@shared/tasks";
 import type React from "react";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { useSavedNames } from "../app/savedNames";
 import { Button } from "../design";
 import { FactDot, PlanMark } from "../design/core/TaskFacts";
 import { useWindowedRows } from "../design/core/windowedRows";
@@ -250,6 +252,7 @@ function SentLine({
   open: boolean;
   onToggle: () => void;
 }) {
+  const names = useSavedNames();
   const captain = line.from === "captain";
   const end = line.text.indexOf("\n");
   const first = end < 0 ? line.text : line.text.slice(0, end);
@@ -265,7 +268,7 @@ function SentLine({
       <span className="fm-crew-sent" data-crew-from={line.from}>
         {!captain && (
           <span className="fm-crew-who">
-            {line.from === "firstmate" ? WORDS.firstmate : WORDS.app}
+            {line.from === "firstmate" ? firstMateLabel(names) : WORDS.app}
           </span>
         )}
         <span data-crew-words="">

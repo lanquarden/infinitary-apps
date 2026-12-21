@@ -59,6 +59,7 @@ import { authNoticeSchema, authPromptSchema } from "./providers";
 import { quotaSnapshotViewSchema } from "./quota";
 import { releaseNotesViewSchema } from "./releaseTracking";
 import { computerResourcesSchema } from "./resources";
+import { savedNamesSchema } from "./savedNames";
 import { sharingViewSchema } from "./sharing";
 import { deviceSignInEventSchema, deviceSignInsSchema } from "./signIns";
 import { standbyViewsSchema } from "./standby";
@@ -421,6 +422,9 @@ export const pushContract = {
   "inf:plugins:app-panels": { payload: appPanelsSchema, surface: "core" },
   // Dictation is changed only in Settings; every renderer reads the saved choice.
   "inf:settings:dictation": { payload: dictationSettingsSchema, surface: "core" },
+  // The optional names for you, the first mate and the crew, whole, after
+  // every save (docs/saved-names.md); every renderer and phone labels with them.
+  "inf:settings:saved-names": { payload: savedNamesSchema, surface: "core" },
   // The captain's preferences, whole, after every write: the value of the
   // `shell.preferences` read, so the window applies a change the Firstmate
   // made the moment it lands (talk-to-personalize Step 1).

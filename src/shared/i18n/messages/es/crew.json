@@ -1,11 +1,13 @@
 {
   "crewAPart": "Una parte",
   "crewFirstmateLabel": "Primer oficial - {state}",
+  "crewFirstmateLabelNamed": "{name} - {state}",
   "crewLabelReview": "Revisión: {name}",
   "crewLabels": "Etiquetas de la tripulación",
   "crewNextComputers": "Computadoras siguientes",
   "crewNextProjects": "Proyectos siguientes",
   "crewOrbitLabel": "Tripulación - {working} trabajando, {idle} en reposo",
+  "crewOrbitLabelNamed": "{name} - {working} trabajando, {idle} en reposo",
   "crewOutOfReach": "Fuera de alcance",
   "crewPartsCount": "terminadas: {finished}, en ejecución: {running}, en espera: {waiting}",
   "crewPreviousComputers": "Computadoras anteriores",

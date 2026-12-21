@@ -31838,6 +31838,108 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Why, in its words: “${why}”`;
   }
+  function cardContributorCrewmateNamedOn(input2) {
+    const key = input2.key;
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} على ${key}`;
+      case "de":
+        return `${name} bei ${key}`;
+      case "es":
+        return `${name} en ${key}`;
+      case "fr":
+        return `${name} sur ${key}`;
+      case "ja":
+        return `${key} の${name}`;
+      case "ko":
+        return `${key}의 ${name}`;
+      case "pl":
+        return `${name} przy ${key}`;
+      case "pt-BR":
+        return `${name} em ${key}`;
+      case "ru":
+        return `${name} в ${key}`;
+      case "vi":
+        return `${name} ở ${key}`;
+      case "zh-Hans":
+        return `${key} 的${name}`;
+      case "zh-Hant":
+        return `${key} 的${name}`;
+      case "en-XA":
+        return `[${name} öñ ${key} ~~]`;
+      case "ar-XB":
+        return `${name}‮ on ‬${key}`;
+    }
+    return `${name} on ${key}`;
+  }
+  function cardContributorCrewmateOn(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فرد الطاقم على ${key}`;
+      case "de":
+        return `das Crewmitglied bei ${key}`;
+      case "es":
+        return `el tripulante en ${key}`;
+      case "fr":
+        return `l’équipier sur ${key}`;
+      case "ja":
+        return `${key} の乗組員`;
+      case "ko":
+        return `${key}의 선원`;
+      case "pl":
+        return `członek załogi przy ${key}`;
+      case "pt-BR":
+        return `o tripulante em ${key}`;
+      case "ru":
+        return `член экипажа в ${key}`;
+      case "vi":
+        return `thủy thủ ở ${key}`;
+      case "zh-Hans":
+        return `${key} 的船员`;
+      case "zh-Hant":
+        return `${key} 的船員`;
+      case "en-XA":
+        return `[ţĥé çŕéŵɱáţé öñ ${key} ~~~~~~]`;
+      case "ar-XB":
+        return `‮the crewmate on ‬${key}`;
+    }
+    return `the crewmate on ${key}`;
+  }
+  function cardContributorFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان`;
+      case "de":
+        return `dein erster Offizier`;
+      case "es":
+        return `tu primer oficial`;
+      case "fr":
+        return `votre second`;
+      case "ja":
+        return `あなたの一等航海士`;
+      case "ko":
+        return `당신의 일등항해사`;
+      case "pl":
+        return `twój pierwszy oficer`;
+      case "pt-BR":
+        return `seu imediato`;
+      case "ru":
+        return `ваш старпом`;
+      case "vi":
+        return `thuyền phó của bạn`;
+      case "zh-Hans":
+        return `你的大副`;
+      case "zh-Hant":
+        return `你的大副`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé ~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate‬`;
+    }
+    return `your first mate`;
+  }
   function cardCreditsKeepWaiting() {
     switch (currentLanguage()) {
       case "ar":
@@ -40039,6 +40141,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `First mate: ${verdict}`;
   }
+  function cardRecordVerdictNamed(input2) {
+    const name = input2.name;
+    const verdict = input2.verdict;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}: ${verdict}`;
+      case "de":
+        return `${name}: ${verdict}`;
+      case "es":
+        return `${name}: ${verdict}`;
+      case "fr":
+        return `${name} : ${verdict}`;
+      case "ja":
+        return `${name}：${verdict}`;
+      case "ko":
+        return `${name}: ${verdict}`;
+      case "pl":
+        return `${name}: ${verdict}`;
+      case "pt-BR":
+        return `${name}: ${verdict}`;
+      case "ru":
+        return `${name}: ${verdict}`;
+      case "vi":
+        return `${name}: ${verdict}`;
+      case "zh-Hans":
+        return `${name}：${verdict}`;
+      case "zh-Hant":
+        return `${name}：${verdict}`;
+      case "en-XA":
+        return `[${name}: ${verdict} ~]`;
+      case "ar-XB":
+        return `${name}‮: ‬${verdict}`;
+    }
+    return `${name}: ${verdict}`;
+  }
   function cardRecordWaitsOn() {
     switch (currentLanguage()) {
       case "ar":
@@ -47247,6 +47384,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No comment`;
   }
+  function cardThreadPutAsideWayOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضع البطاقة جانبًا للمتابعة؛ ستعود إليك عند وصول الرد.`;
+      case "de":
+        return `Lege die Karte beiseite, um weiterzumachen; sie kommt zurück, sobald die Antwort da ist.`;
+      case "es":
+        return `Deja la tarjeta a un lado para seguir; vuelve cuando llegue la respuesta.`;
+      case "fr":
+        return `Mettez la carte de côté pour continuer ; elle revient quand la réponse arrive.`;
+      case "ja":
+        return `カードを横に置いて続けられます。回答が届くと自動で戻ります。`;
+      case "ko":
+        return `카드를 옆으로 치워 두고 계속하세요. 답변이 도착하면 다시 돌아와요.`;
+      case "pl":
+        return `Odłóż kartę na bok, aby kontynuować; wróci, gdy odpowiedź dotrze.`;
+      case "pt-BR":
+        return `Deixe o cartão de lado para seguir; ele volta quando a resposta chegar.`;
+      case "ru":
+        return `Отложите карточку, чтобы продолжить; она вернётся, когда придёт ответ.`;
+      case "vi":
+        return `Đặt thẻ sang một bên để tiếp tục; thẻ sẽ quay lại khi câu trả lời đến.`;
+      case "zh-Hans":
+        return `把卡片放到一边即可继续；回答到达后它会回来。`;
+      case "zh-Hant":
+        return `把卡片放到一旁即可繼續；回答抵達後它會回來。`;
+      case "en-XA":
+        return `[Þûţ ţĥé çáŕð ášîðé ţö ĝö öñ; îţ çöɱéš ƀáçķ ŵĥéñ ţĥé áñšŵéŕ ļáñðš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put the card aside to go on; it comes back when the answer lands.‬`;
+    }
+    return `Put the card aside to go on; it comes back when the answer lands.`;
+  }
   function cardThreadReplyField() {
     switch (currentLanguage()) {
       case "ar":
@@ -47602,6 +47772,256 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Settings sent with your reply at ${time2}`;
   }
+  function cardThreadWaitAuthor(input2) {
+    const wayOn = input2.wayOn;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ. لم يُجب ${who} بعد. ${wayOn}`;
+      case "de":
+        return `Gespeichert. ${who} hat noch nicht geantwortet. ${wayOn}`;
+      case "es":
+        return `Guardado. ${who} todavía no ha respondido. ${wayOn}`;
+      case "fr":
+        return `Enregistré. ${who} n’a pas encore répondu. ${wayOn}`;
+      case "ja":
+        return `保存しました。${who} はまだ回答していません。${wayOn}`;
+      case "ko":
+        return `저장했어요. ${who}이(가) 아직 답변하지 않았어요. ${wayOn}`;
+      case "pl":
+        return `Zapisano. ${who} jeszcze nie odpowiedział. ${wayOn}`;
+      case "pt-BR":
+        return `Salvo. ${who} ainda não respondeu. ${wayOn}`;
+      case "ru":
+        return `Сохранено. ${who} ещё не ответил. ${wayOn}`;
+      case "vi":
+        return `Đã lưu. ${who} chưa trả lời. ${wayOn}`;
+      case "zh-Hans":
+        return `已保存。${who} 还没有回答。${wayOn}`;
+      case "zh-Hant":
+        return `已儲存。${who} 還沒有回答。${wayOn}`;
+      case "en-XA":
+        return `[Šáṽéð. ${who} ĥáš ñöţ áñšŵéŕéð ýéţ. ${wayOn} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. ‬${who}‮ has not answered yet. ‬${wayOn}`;
+    }
+    return `Saved. ${who} has not answered yet. ${wayOn}`;
+  }
+  function cardThreadWaitBackground(input2) {
+    const wayOn = input2.wayOn;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ. ينتظر ${who} انتهاء عمله في الخلفية ثم يجيب. ${wayOn}`;
+      case "de":
+        return `Gespeichert. ${who} wartet auf das Ende seiner Hintergrundarbeit und antwortet dann. ${wayOn}`;
+      case "es":
+        return `Guardado. ${who} está esperando a que termine su trabajo en segundo plano y luego responde. ${wayOn}`;
+      case "fr":
+        return `Enregistré. ${who} attend la fin de son travail en arrière-plan, puis répond. ${wayOn}`;
+      case "ja":
+        return `保存しました。${who} はバックグラウンド作業の完了を待ち、それから回答します。${wayOn}`;
+      case "ko":
+        return `저장했어요. ${who}이(가) 백그라운드 작업이 끝나기를 기다린 뒤 답변해요. ${wayOn}`;
+      case "pl":
+        return `Zapisano. ${who} czeka na zakończenie pracy w tle, a potem odpowie. ${wayOn}`;
+      case "pt-BR":
+        return `Salvo. ${who} está esperando o trabalho em segundo plano terminar e depois responde. ${wayOn}`;
+      case "ru":
+        return `Сохранено. ${who} ждёт завершения фоновой работы, а затем ответит. ${wayOn}`;
+      case "vi":
+        return `Đã lưu. ${who} đang đợi công việc nền hoàn tất rồi sẽ trả lời. ${wayOn}`;
+      case "zh-Hans":
+        return `已保存。${who} 正在等待后台工作结束，之后会回答。${wayOn}`;
+      case "zh-Hant":
+        return `已儲存。${who} 正在等待背景工作結束，之後會回答。${wayOn}`;
+      case "en-XA":
+        return `[Šáṽéð. ${who} îš ŵáîţîñĝ ƒöŕ îţš ƀáçķĝŕöûñð ŵöŕķ ţö ƒîñîšĥ, ţĥéñ áñšŵéŕš. ${wayOn} ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. ‬${who}‮ is waiting for its background work to finish, then answers. ‬${wayOn}`;
+    }
+    return `Saved. ${who} is waiting for its background work to finish, then answers. ${wayOn}`;
+  }
+  function cardThreadWaitChecks(input2) {
+    const wayOn = input2.wayOn;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ. ينتظر ${who} انتهاء الفحوصات ثم يجيب. ${wayOn}`;
+      case "de":
+        return `Gespeichert. ${who} wartet auf das Ende der Überprüfungen und antwortet dann. ${wayOn}`;
+      case "es":
+        return `Guardado. ${who} está esperando a que terminen las comprobaciones y luego responde. ${wayOn}`;
+      case "fr":
+        return `Enregistré. ${who} attend la fin des vérifications, puis répond. ${wayOn}`;
+      case "ja":
+        return `保存しました。${who} はチェックの完了を待ち、それから回答します。${wayOn}`;
+      case "ko":
+        return `저장했어요. ${who}이(가) 검사가 끝나기를 기다린 뒤 답변해요. ${wayOn}`;
+      case "pl":
+        return `Zapisano. ${who} czeka na zakończenie kontroli, a potem odpowie. ${wayOn}`;
+      case "pt-BR":
+        return `Salvo. ${who} está esperando as verificações terminarem e depois responde. ${wayOn}`;
+      case "ru":
+        return `Сохранено. ${who} ждёт завершения проверок, а затем ответит. ${wayOn}`;
+      case "vi":
+        return `Đã lưu. ${who} đang đợi các kiểm tra hoàn tất rồi sẽ trả lời. ${wayOn}`;
+      case "zh-Hans":
+        return `已保存。${who} 正在等待检查结束，之后会回答。${wayOn}`;
+      case "zh-Hant":
+        return `已儲存。${who} 正在等待檢查結束，之後會回答。${wayOn}`;
+      case "en-XA":
+        return `[Šáṽéð. ${who} îš ŵáîţîñĝ ƒöŕ ţĥé çĥéçķš ţö ƒîñîšĥ, ţĥéñ áñšŵéŕš. ${wayOn} ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. ‬${who}‮ is waiting for the checks to finish, then answers. ‬${wayOn}`;
+    }
+    return `Saved. ${who} is waiting for the checks to finish, then answers. ${wayOn}`;
+  }
+  function cardThreadWaitFinishing(input2) {
+    const wayOn = input2.wayOn;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ. يُنهي ${who} المهمة ثم يجيب. ${wayOn}`;
+      case "de":
+        return `Gespeichert. ${who} schließt die Aufgabe gerade ab und antwortet dann. ${wayOn}`;
+      case "es":
+        return `Guardado. ${who} está terminando la tarea y luego responde. ${wayOn}`;
+      case "fr":
+        return `Enregistré. ${who} termine la tâche, puis répond. ${wayOn}`;
+      case "ja":
+        return `保存しました。${who} はタスクを終えてから回答します。${wayOn}`;
+      case "ko":
+        return `저장했어요. ${who}이(가) 작업을 마친 뒤 답변해요. ${wayOn}`;
+      case "pl":
+        return `Zapisano. ${who} kończy zadanie, a potem odpowie. ${wayOn}`;
+      case "pt-BR":
+        return `Salvo. ${who} está concluindo a tarefa e depois responde. ${wayOn}`;
+      case "ru":
+        return `Сохранено. ${who} завершает задачу, а затем ответит. ${wayOn}`;
+      case "vi":
+        return `Đã lưu. ${who} đang hoàn tất tác vụ rồi sẽ trả lời. ${wayOn}`;
+      case "zh-Hans":
+        return `已保存。${who} 正在完成任务，之后会回答。${wayOn}`;
+      case "zh-Hant":
+        return `已儲存。${who} 正在完成任務，之後會回答。${wayOn}`;
+      case "en-XA":
+        return `[Šáṽéð. ${who} îš ƒîñîšĥîñĝ ţĥé ţášķ, ţĥéñ áñšŵéŕš. ${wayOn} ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved. ‬${who}‮ is finishing the task, then answers. ‬${wayOn}`;
+    }
+    return `Saved. ${who} is finishing the task, then answers. ${wayOn}`;
+  }
+  function cardThreadWaitHeadroomNoReset(input2) {
+    const provider = input2.provider;
+    const sooner = input2.sooner;
+    const where = input2.where;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ ولم يُرسَل بعد: نفدت حصة باقتك ${provider}${where}. سيصل إلى ${who} فور إعادتها تلقائيًا. ${sooner}`;
+      case "de":
+        return `Gespeichert, noch nicht gesendet: Das Kontingent deines ${provider}-Tarifs${where} ist aufgebraucht. Es geht an ${who}, sobald es zurückgesetzt wird, von selbst. ${sooner}`;
+      case "es":
+        return `Guardado, aún sin enviar: la asignación de tu plan de ${provider}${where} está agotada. Le llegará a ${who} en cuanto se restablezca, por sí solo. ${sooner}`;
+      case "fr":
+        return `Enregistré, pas encore envoyé : l’allocation de votre forfait ${provider}${where} est épuisée. Il partira vers ${who} dès qu’elle se rétablit, tout seul. ${sooner}`;
+      case "ja":
+        return `保存しました（まだ送信していません）。${provider} プランの割り当て${where}が使い切りました。リセット後に自動で ${who} に届きます。${sooner}`;
+      case "ko":
+        return `저장했어요. 아직 보내지 않았어요. ${provider} 요금제의 할당량${where}이 모두 사용됐어요. 초기화되면 ${who}에게 자동으로 전달돼요. ${sooner}`;
+      case "pl":
+        return `Zapisano, jeszcze nie wysłano: limit twojego planu ${provider}${where} się wyczerpał. Sama trafi do ${who}, gdy się odnowi. ${sooner}`;
+      case "pt-BR":
+        return `Salvo, ainda não enviado: a cota do seu plano ${provider}${where} acabou. Vai para ${who} assim que for renovada, sozinho. ${sooner}`;
+      case "ru":
+        return `Сохранено, ещё не отправлено: лимит вашего тарифа ${provider}${where} исчерпан. Сообщение само уйдёт ${who}, когда лимит сбросится. ${sooner}`;
+      case "vi":
+        return `Đã lưu, chưa gửi: hạn mức trong gói ${provider} của bạn${where} đã hết. Tin nhắn sẽ tự gửi tới ${who} khi hạn mức được đặt lại. ${sooner}`;
+      case "zh-Hans":
+        return `已保存，尚未发送：你 ${provider} 套餐的额度${where}已用完。额度重置后会自动发给 ${who}。${sooner}`;
+      case "zh-Hant":
+        return `已儲存，尚未傳送：你 ${provider} 方案的額度${where}已用完。額度重設後會自動傳給 ${who}。${sooner}`;
+      case "en-XA":
+        return `[Šáṽéð, ñöţ šéñţ ýéţ: ýöûŕ ${provider} þļáñ'š áļļöŵáñçé${where} îš ûšéð ûþ. Îţ ĝöéš ţö ${who} öñçé îţ ŕéšéţš, öñ îţš öŵñ. ${sooner} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved, not sent yet: your ‬${provider}‮ plan's allowance‬${where}‮ is used up. It goes to ‬${who}‮ once it resets, on its own. ‬${sooner}`;
+    }
+    return `Saved, not sent yet: your ${provider} plan's allowance${where} is used up. It goes to ${who} once it resets, on its own. ${sooner}`;
+  }
+  function cardThreadWaitHeadroomReset(input2) {
+    const provider = input2.provider;
+    const reset = input2.reset;
+    const sooner = input2.sooner;
+    const where = input2.where;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ ولم يُرسَل بعد: نفدت حصة باقتك ${provider}${where} و${reset}. سيصل إلى ${who} عندئذ تلقائيًا. ${sooner}`;
+      case "de":
+        return `Gespeichert, noch nicht gesendet: Das Kontingent deines ${provider}-Tarifs${where} ist aufgebraucht und ${reset}. Es geht dann von selbst an ${who}. ${sooner}`;
+      case "es":
+        return `Guardado, aún sin enviar: la asignación de tu plan de ${provider}${where} está agotada y ${reset}. Le llegará a ${who} entonces, por sí solo. ${sooner}`;
+      case "fr":
+        return `Enregistré, pas encore envoyé : l’allocation de votre forfait ${provider}${where} est épuisée et ${reset}. Il partira alors vers ${who}, tout seul. ${sooner}`;
+      case "ja":
+        return `保存しました（まだ送信していません）。${provider} プランの割り当て${where}が使い切り、${reset}。その後、自動で ${who} に届きます。${sooner}`;
+      case "ko":
+        return `저장했어요. 아직 보내지 않았어요. ${provider} 요금제의 할당량${where}이 모두 사용되어 ${reset}. 그러면 ${who}에게 자동으로 전달돼요. ${sooner}`;
+      case "pl":
+        return `Zapisano, jeszcze nie wysłano: limit twojego planu ${provider}${where} się wyczerpał i ${reset}. Wtedy sama trafi do ${who}. ${sooner}`;
+      case "pt-BR":
+        return `Salvo, ainda não enviado: a cota do seu plano ${provider}${where} acabou e ${reset}. Vai para ${who} então, sozinho. ${sooner}`;
+      case "ru":
+        return `Сохранено, ещё не отправлено: лимит вашего тарифа ${provider}${where} исчерпан, ${reset}. Тогда сообщение само уйдёт ${who}. ${sooner}`;
+      case "vi":
+        return `Đã lưu, chưa gửi: hạn mức trong gói ${provider} của bạn${where} đã hết và ${reset}. Khi đó tin nhắn sẽ tự gửi tới ${who}. ${sooner}`;
+      case "zh-Hans":
+        return `已保存，尚未发送：你 ${provider} 套餐的额度${where}已用完，${reset}。届时会自动发给 ${who}。${sooner}`;
+      case "zh-Hant":
+        return `已儲存，尚未傳送：你 ${provider} 方案的額度${where}已用完，${reset}。屆時會自動傳給 ${who}。${sooner}`;
+      case "en-XA":
+        return `[Šáṽéð, ñöţ šéñţ ýéţ: ýöûŕ ${provider} þļáñ'š áļļöŵáñçé${where} îš ûšéð ûþ áñð ${reset}. Îţ ĝöéš ţö ${who} ţĥéñ, öñ îţš öŵñ. ${sooner} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved, not sent yet: your ‬${provider}‮ plan's allowance‬${where}‮ is used up and ‬${reset}‮. It goes to ‬${who}‮ then, on its own. ‬${sooner}`;
+    }
+    return `Saved, not sent yet: your ${provider} plan's allowance${where} is used up and ${reset}. It goes to ${who} then, on its own. ${sooner}`;
+  }
+  function cardThreadWaitHeld(input2) {
+    const sooner = input2.sooner;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ ولم يُرسَل بعد: العمل متوقف مؤقتًا حتى تُعاد حصة باقته. سيصل إلى ${who} عندئذ تلقائيًا. ${sooner}`;
+      case "de":
+        return `Gespeichert, noch nicht gesendet: Die Arbeit pausiert, bis das Kontingent ihres Tarifs zurückgesetzt wird. Sie geht dann von selbst an ${who}. ${sooner}`;
+      case "es":
+        return `Guardado, aún sin enviar: el trabajo está en pausa hasta que se restablezca la asignación de su plan. Le llegará a ${who} entonces, por sí solo. ${sooner}`;
+      case "fr":
+        return `Enregistré, pas encore envoyé : le travail est en pause jusqu’au rétablissement de l’allocation de son forfait. Il partira alors vers ${who}, tout seul. ${sooner}`;
+      case "ja":
+        return `保存しました（まだ送信していません）。作業はプランの割り当てがリセットされるまで一時停止しています。リセット後、自動で ${who} に届きます。${sooner}`;
+      case "ko":
+        return `저장했어요. 아직 보내지 않았어요. 요금제의 할당량이 초기화될 때까지 작업이 일시중지됐어요. 초기화되면 ${who}에게 자동으로 전달돼요. ${sooner}`;
+      case "pl":
+        return `Zapisano, jeszcze nie wysłano: praca jest wstrzymana do odnowienia limitu planu. Wtedy sama trafi do ${who}. ${sooner}`;
+      case "pt-BR":
+        return `Salvo, ainda não enviado: o trabalho está pausado até a cota do plano ser renovada. Vai para ${who} então, sozinho. ${sooner}`;
+      case "ru":
+        return `Сохранено, ещё не отправлено: работа на паузе, пока не сбросится лимит тарифа. Тогда сообщение само уйдёт ${who}. ${sooner}`;
+      case "vi":
+        return `Đã lưu, chưa gửi: công việc tạm dừng cho đến khi hạn mức của gói được đặt lại. Khi đó tin nhắn sẽ tự gửi tới ${who}. ${sooner}`;
+      case "zh-Hans":
+        return `已保存，尚未发送：工作会暂停到它套餐的额度重置。届时会自动发给 ${who}。${sooner}`;
+      case "zh-Hant":
+        return `已儲存，尚未傳送：工作會暫停到它方案的額度重設。屆時會自動傳給 ${who}。${sooner}`;
+      case "en-XA":
+        return `[Šáṽéð, ñöţ šéñţ ýéţ: ţĥé ŵöŕķ îš þáûšéð ûñţîļ îţš þļáñ'š áļļöŵáñçé ŕéšéţš. Îţ ĝöéš ţö ${who} ţĥéñ, öñ îţš öŵñ. ${sooner} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved, not sent yet: the work is paused until its plan's allowance resets. It goes to ‬${who}‮ then, on its own. ‬${sooner}`;
+    }
+    return `Saved, not sent yet: the work is paused until its plan's allowance resets. It goes to ${who} then, on its own. ${sooner}`;
+  }
   function cardThreadWaitModelCredits(input2) {
     const provider = input2.provider;
     const who = input2.who;
@@ -47636,6 +48056,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Saved, not sent yet: this task's model needs extra usage on your ‬${provider}‮ plan, and it is used up. It goes to ‬${who}‮ on its own once extra usage has room again or the plan resets.‬`;
     }
     return `Saved, not sent yet: this task's model needs extra usage on your ${provider} plan, and it is used up. It goes to ${who} on its own once extra usage has room again or the plan resets.`;
+  }
+  function cardThreadWaitRefused(input2) {
+    const provider = input2.provider;
+    const sooner = input2.sooner;
+    const where = input2.where;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ ولم يُرسَل بعد: يرفض ${provider} تسجيل الدخول هذا${where}. سيصل إلى ${who} فور تسجيل دخولك إلى حساب ${provider} آخر${where} أو تحديث ${provider}. ${sooner}`;
+      case "de":
+        return `Gespeichert, noch nicht gesendet: ${provider} lehnt diese Anmeldung ab${where}. Es geht an ${who}, sobald du dich bei einem anderen ${provider}-Konto${where} anmeldest oder ${provider} aktualisierst. ${sooner}`;
+      case "es":
+        return `Guardado, aún sin enviar: ${provider} está rechazando este inicio de sesión${where}. Le llegará a ${who} en cuanto inicies sesión en otra cuenta de ${provider}${where} o actualices ${provider}. ${sooner}`;
+      case "fr":
+        return `Enregistré, pas encore envoyé : ${provider} refuse cette connexion${where}. Il partira vers ${who} dès que vous vous connectez à un autre compte ${provider}${where} ou mettez ${provider} à jour. ${sooner}`;
+      case "ja":
+        return `保存しました（まだ送信していません）。${provider} がこのサインインを拒否しています${where}。別の ${provider} アカウントにサインインするか${where} ${provider} を更新すると、${who} に届きます。${sooner}`;
+      case "ko":
+        return `저장했어요. 아직 보내지 않았어요. ${provider}이(가) 이 로그인을 거부하고 있어요${where}. 다른 ${provider} 계정으로 로그인하거나${where} ${provider}을(를) 업데이트하면 ${who}에게 전달돼요. ${sooner}`;
+      case "pl":
+        return `Zapisano, jeszcze nie wysłano: ${provider} odrzuca to logowanie${where}. Wiadomość trafi do ${who}, gdy zalogujesz się na inne konto ${provider}${where} lub zaktualizujesz ${provider}. ${sooner}`;
+      case "pt-BR":
+        return `Salvo, ainda não enviado: ${provider} está recusando este login${where}. Vai para ${who} assim que você entrar em outra conta ${provider}${where} ou atualizar ${provider}. ${sooner}`;
+      case "ru":
+        return `Сохранено, ещё не отправлено: ${provider} отклоняет этот вход${where}. Сообщение уйдёт ${who}, когда вы войдёте в другой аккаунт ${provider}${where} или обновите ${provider}. ${sooner}`;
+      case "vi":
+        return `Đã lưu, chưa gửi: ${provider} đang từ chối lần đăng nhập này${where}. Tin nhắn sẽ tới ${who} khi bạn đăng nhập vào tài khoản ${provider} khác${where} hoặc cập nhật ${provider}. ${sooner}`;
+      case "zh-Hans":
+        return `已保存，尚未发送：${provider} 拒绝了这次登录${where}。你登录另一个 ${provider} 账号${where}或更新 ${provider} 后，就会发给 ${who}。${sooner}`;
+      case "zh-Hant":
+        return `已儲存，尚未傳送：${provider} 拒絕了這次登入${where}。你登入另一個 ${provider} 帳號${where}或更新 ${provider} 後，就會傳給 ${who}。${sooner}`;
+      case "en-XA":
+        return `[Šáṽéð, ñöţ šéñţ ýéţ: ${provider} îš ŕéƒûšîñĝ ţĥîš šîĝñ-îñ${where}. Îţ ĝöéš ţö ${who} öñçé ýöû šîĝñ îñ ţö áñöţĥéŕ ${provider} áççöûñţ${where} öŕ ûþðáţé ${provider}. ${sooner} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved, not sent yet: ‬${provider}‮ is refusing this sign-in‬${where}‮. It goes to ‬${who}‮ once you sign in to another ‬${provider}‮ account‬${where}‮ or update ‬${provider}‮. ‬${sooner}`;
+    }
+    return `Saved, not sent yet: ${provider} is refusing this sign-in${where}. It goes to ${who} once you sign in to another ${provider} account${where} or update ${provider}. ${sooner}`;
+  }
+  function cardThreadWaitResetsAt(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُعاد إلى ${time2}`;
+      case "de":
+        return `wird um ${time2} zurückgesetzt`;
+      case "es":
+        return `se restablece a las ${time2}`;
+      case "fr":
+        return `se rétablit à ${time2}`;
+      case "ja":
+        return `${time2}にリセットされます`;
+      case "ko":
+        return `${time2}에 초기화돼요`;
+      case "pl":
+        return `odnowi się o ${time2}`;
+      case "pt-BR":
+        return `é renovada às ${time2}`;
+      case "ru":
+        return `сбрасывается в ${time2}`;
+      case "vi":
+        return `đặt lại lúc ${time2}`;
+      case "zh-Hans":
+        return `将在 ${time2} 重置`;
+      case "zh-Hant":
+        return `將在 ${time2} 重設`;
+      case "en-XA":
+        return `[ŕéšéţš ${time2} ~~~]`;
+      case "ar-XB":
+        return `‮resets ‬${time2}`;
+    }
+    return `resets ${time2}`;
+  }
+  function cardThreadWaitResetsDay(input2) {
+    const day = input2.day;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُعاد ${day}`;
+      case "de":
+        return `wird ${day} zurückgesetzt`;
+      case "es":
+        return `se restablece el ${day}`;
+      case "fr":
+        return `se rétablit ${day}`;
+      case "ja":
+        return `${day}にリセットされます`;
+      case "ko":
+        return `${day}에 초기화돼요`;
+      case "pl":
+        return `odnowi się ${day}`;
+      case "pt-BR":
+        return `é renovada ${day}`;
+      case "ru":
+        return `сбрасывается ${day}`;
+      case "vi":
+        return `đặt lại vào ${day}`;
+      case "zh-Hans":
+        return `将在 ${day} 重置`;
+      case "zh-Hant":
+        return `將在 ${day} 重設`;
+      case "en-XA":
+        return `[ŕéšéţš ${day} ~~~]`;
+      case "ar-XB":
+        return `‮resets ‬${day}`;
+    }
+    return `resets ${day}`;
   }
   function cardThreadWaitReworkAuthor(input2) {
     const who = input2.who;
@@ -47703,6 +48228,75 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Answered. Checks are running on the new version, and this card comes back to you when they finish.‬`;
     }
     return `Answered. Checks are running on the new version, and this card comes back to you when they finish.`;
+  }
+  function cardThreadWaitSignedOut(input2) {
+    const provider = input2.provider;
+    const where = input2.where;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ ولم يُرسَل بعد: يحتاج ${provider} منك تسجيل الدخول مجددًا${where}. سجّل الدخول من الإعدادات، ضمن الذكاء، وسيصل إلى ${who}.`;
+      case "de":
+        return `Gespeichert, noch nicht gesendet: ${provider} verlangt, dass du dich erneut anmeldest${where}. Melde dich in den Einstellungen unter Intelligenz an, dann geht es an ${who}.`;
+      case "es":
+        return `Guardado, aún sin enviar: ${provider} necesita que vuelvas a iniciar sesión${where}. Inicia sesión en Configuración, en Inteligencia, y le llegará a ${who}.`;
+      case "fr":
+        return `Enregistré, pas encore envoyé : ${provider} vous demande de vous reconnecter${where}. Connectez-vous dans Réglages, sous Intelligence, et il partira vers ${who}.`;
+      case "ja":
+        return `保存しました（まだ送信していません）。${provider} に再度サインインする必要があります${where}。設定の「インテリジェンス」からサインインすると、${who} に届きます。`;
+      case "ko":
+        return `저장했어요. 아직 보내지 않았어요. ${provider}에 다시 로그인해야 해요${where}. 설정의 지능에서 로그인하면 ${who}에게 전달돼요.`;
+      case "pl":
+        return `Zapisano, jeszcze nie wysłano: ${provider} wymaga ponownego zalogowania${where}. Zaloguj się w ustawieniach, w sekcji Inteligencja, a wiadomość trafi do ${who}.`;
+      case "pt-BR":
+        return `Salvo, ainda não enviado: ${provider} precisa que você entre de novo na conta${where}. Entre em Ajustes, em Inteligência, e a mensagem vai para ${who}.`;
+      case "ru":
+        return `Сохранено, ещё не отправлено: ${provider} просит снова войти в аккаунт${where}. Войдите в Настройках, в разделе «Интеллект», и сообщение уйдёт ${who}.`;
+      case "vi":
+        return `Đã lưu, chưa gửi: ${provider} cần bạn đăng nhập lại${where}. Hãy đăng nhập trong Cài đặt, mục Trí tuệ, và tin nhắn sẽ tới ${who}.`;
+      case "zh-Hans":
+        return `已保存，尚未发送：${provider} 需要你重新登录${where}。请在设置中的“智能”里登录，之后会发给 ${who}。`;
+      case "zh-Hant":
+        return `已儲存，尚未傳送：${provider} 需要你重新登入${where}。請在設定中的「智慧」裡登入，之後會傳給 ${who}。`;
+      case "en-XA":
+        return `[Šáṽéð, ñöţ šéñţ ýéţ: ${provider} ñééðš ýöû ţö šîĝñ îñ áĝáîñ${where}. Šîĝñ îñ ƒŕöɱ Šéţţîñĝš, ûñðéŕ Îñţéļļîĝéñçé, áñð îţ ĝöéš ţö ${who}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved, not sent yet: ‬${provider}‮ needs you to sign in again‬${where}‮. Sign in from Settings, under Intelligence, and it goes to ‬${who}‮.‬`;
+    }
+    return `Saved, not sent yet: ${provider} needs you to sign in again${where}. Sign in from Settings, under Intelligence, and it goes to ${who}.`;
+  }
+  function cardThreadWaitSooner() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للمتابعة أبكر، اطلب من نائب القبطان نقل العمل إلى نموذج آخر.`;
+      case "de":
+        return `Um schneller weiterzumachen, bitte deinen ersten Offizier, die Arbeit auf ein anderes Modell zu verschieben.`;
+      case "es":
+        return `Para seguir antes, pide a tu primer oficial que cambie el trabajo a otro modelo.`;
+      case "fr":
+        return `Pour continuer plus tôt, demandez à votre second de déplacer le travail sur un autre modèle.`;
+      case "ja":
+        return `今すぐ進めるには、一等航海士に依頼して作業を別のモデルへ移してください。`;
+      case "ko":
+        return `더 빨리 진행하려면 일등항해사에게 다른 모델로 작업을 옮겨 달라고 요청하세요.`;
+      case "pl":
+        return `Aby kontynuować wcześniej, poproś pierwszego oficera o przeniesienie pracy na inny model.`;
+      case "pt-BR":
+        return `Para seguir antes, peça ao seu imediato para mudar o trabalho para outro modelo.`;
+      case "ru":
+        return `Чтобы продолжить раньше, попросите старпома перевести работу на другую модель.`;
+      case "vi":
+        return `Để tiếp tục sớm hơn, hãy nhờ thuyền phó chuyển công việc sang mô hình khác.`;
+      case "zh-Hans":
+        return `想更快继续，请让大副把工作换到另一个模型。`;
+      case "zh-Hant":
+        return `想更快繼續，請讓大副把工作換到另一個模型。`;
+      case "en-XA":
+        return `[Ţö ĝö öñ šööñéŕ, ášķ ýöûŕ ƒîŕšţ ɱáţé ţö ɱöṽé ţĥé ŵöŕķ ţö áñöţĥéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To go on sooner, ask your first mate to move the work to another model.‬`;
+    }
+    return `To go on sooner, ask your first mate to move the work to another model.`;
   }
   function cardThreadWhoCaptain() {
     switch (currentLanguage()) {
@@ -58611,6 +59205,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `First mate - ${state}`;
   }
+  function crewFirstmateLabelNamed(input2) {
+    const name = input2.name;
+    const state = input2.state;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} - ${state}`;
+      case "de":
+        return `${name} – ${state}`;
+      case "es":
+        return `${name} - ${state}`;
+      case "fr":
+        return `${name} – ${state}`;
+      case "ja":
+        return `${name} - ${state}`;
+      case "ko":
+        return `${name} - ${state}`;
+      case "pl":
+        return `${name} – ${state}`;
+      case "pt-BR":
+        return `${name} - ${state}`;
+      case "ru":
+        return `${name} — ${state}`;
+      case "vi":
+        return `${name} - ${state}`;
+      case "zh-Hans":
+        return `${name} - ${state}`;
+      case "zh-Hant":
+        return `${name} - ${state}`;
+      case "en-XA":
+        return `[${name} - ${state} ~]`;
+      case "ar-XB":
+        return `${name}‮ - ‬${state}`;
+    }
+    return `${name} - ${state}`;
+  }
   function crewLabelReview(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -58778,6 +59407,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Crew - ‬${working}‮ working, ‬${idle}‮ idle‬`;
     }
     return `Crew - ${working} working, ${idle} idle`;
+  }
+  function crewOrbitLabelNamed(input2) {
+    const idle = input2.idle;
+    const name = input2.name;
+    const working = input2.working;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} - ${working} قيد العمل، ${idle} خامل`;
+      case "de":
+        return `${name} – ${working} arbeiten, ${idle} frei`;
+      case "es":
+        return `${name} - ${working} trabajando, ${idle} en reposo`;
+      case "fr":
+        return `${name} – ${working} au travail, ${idle} au repos`;
+      case "ja":
+        return `${name} - ${working}人が作業中、${idle}人が待機中`;
+      case "ko":
+        return `${name} - 작업 중 ${working}, 대기 ${idle}`;
+      case "pl":
+        return `${name} – pracujący: ${working}, bezczynni: ${idle}`;
+      case "pt-BR":
+        return `${name} - ${working} trabalhando, ${idle} ociosos`;
+      case "ru":
+        return `${name} — работают: ${working}, свободны: ${idle}`;
+      case "vi":
+        return `${name} - ${working} đang làm, ${idle} đang nghỉ`;
+      case "zh-Hans":
+        return `${name} - ${working} 个工作中，${idle} 个空闲`;
+      case "zh-Hant":
+        return `${name} - ${working} 位工作中，${idle} 位閒置`;
+      case "en-XA":
+        return `[${name} - ${working} ŵöŕķîñĝ, ${idle} îðļé ~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ - ‬${working}‮ working, ‬${idle}‮ idle‬`;
+    }
+    return `${name} - ${working} working, ${idle} idle`;
   }
   function crewOutOfReach() {
     switch (currentLanguage()) {
@@ -77430,6 +78095,75 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Captain, in the ${panel} panel · `;
   }
+  function feedByCaptainInPanelNamed(input2) {
+    const name = input2.name;
+    const panel = input2.panel;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}، في لوحة ${panel} · `;
+      case "de":
+        return `${name}, im Panel ${panel} · `;
+      case "es":
+        return `${name}, en el panel ${panel} · `;
+      case "fr":
+        return `${name}, dans le panneau ${panel} · `;
+      case "ja":
+        return `${name}（${panel} パネル）· `;
+      case "ko":
+        return `${name}, ${panel} 패널에서 · `;
+      case "pl":
+        return `${name}, w panelu ${panel} · `;
+      case "pt-BR":
+        return `${name}, no painel ${panel} · `;
+      case "ru":
+        return `${name}, в панели ${panel} · `;
+      case "vi":
+        return `${name}, trong bảng ${panel} · `;
+      case "zh-Hans":
+        return `${name}，在 ${panel} 面板中 · `;
+      case "zh-Hant":
+        return `${name}，在 ${panel} 面板中 · `;
+      case "en-XA":
+        return `[${name}, îñ ţĥé ${panel} þáñéļ ·  ~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮, in the ‬${panel}‮ panel · ‬`;
+    }
+    return `${name}, in the ${panel} panel · `;
+  }
+  function feedByCaptainNamed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · `;
+      case "de":
+        return `${name} · `;
+      case "es":
+        return `${name} · `;
+      case "fr":
+        return `${name} · `;
+      case "ja":
+        return `${name} · `;
+      case "ko":
+        return `${name} · `;
+      case "pl":
+        return `${name} · `;
+      case "pt-BR":
+        return `${name} · `;
+      case "ru":
+        return `${name} · `;
+      case "vi":
+        return `${name} · `;
+      case "zh-Hans":
+        return `${name} · `;
+      case "zh-Hant":
+        return `${name} · `;
+      case "en-XA":
+        return `[${name} ·  ~]`;
+      case "ar-XB":
+        return `${name}‮ · ‬`;
+    }
+    return `${name} · `;
+  }
   function feedByFirstMate() {
     switch (currentLanguage()) {
       case "ar":
@@ -77462,6 +78196,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮First mate · ‬`;
     }
     return `First mate · `;
+  }
+  function feedByFirstMateNamed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · `;
+      case "de":
+        return `${name} · `;
+      case "es":
+        return `${name} · `;
+      case "fr":
+        return `${name} · `;
+      case "ja":
+        return `${name} · `;
+      case "ko":
+        return `${name} · `;
+      case "pl":
+        return `${name} · `;
+      case "pt-BR":
+        return `${name} · `;
+      case "ru":
+        return `${name} · `;
+      case "vi":
+        return `${name} · `;
+      case "zh-Hans":
+        return `${name} · `;
+      case "zh-Hant":
+        return `${name} · `;
+      case "en-XA":
+        return `[${name} ·  ~]`;
+      case "ar-XB":
+        return `${name}‮ · ‬`;
+    }
+    return `${name} · `;
   }
   function feedCaptainImage() {
     switch (currentLanguage()) {
@@ -77496,6 +78264,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Captain: image`;
   }
+  function feedCaptainImageNamed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}: صورة`;
+      case "de":
+        return `${name}: Bild`;
+      case "es":
+        return `${name}: imagen`;
+      case "fr":
+        return `${name} : image`;
+      case "ja":
+        return `${name}：画像`;
+      case "ko":
+        return `${name}: 이미지`;
+      case "pl":
+        return `${name}: obraz`;
+      case "pt-BR":
+        return `${name}: imagem`;
+      case "ru":
+        return `${name}: изображение`;
+      case "vi":
+        return `${name}: ảnh`;
+      case "zh-Hans":
+        return `${name}：图片`;
+      case "zh-Hant":
+        return `${name}：圖片`;
+      case "en-XA":
+        return `[${name}: îɱáĝé ~~~]`;
+      case "ar-XB":
+        return `${name}‮: image‬`;
+    }
+    return `${name}: image`;
+  }
   function feedCaptainSaid(input2) {
     const preview = input2.preview;
     switch (currentLanguage()) {
@@ -77529,6 +78331,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Captain: ‬${preview}`;
     }
     return `Captain: ${preview}`;
+  }
+  function feedCaptainSaidNamed(input2) {
+    const name = input2.name;
+    const preview = input2.preview;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}: ${preview}`;
+      case "de":
+        return `${name}: ${preview}`;
+      case "es":
+        return `${name}: ${preview}`;
+      case "fr":
+        return `${name} : ${preview}`;
+      case "ja":
+        return `${name}：${preview}`;
+      case "ko":
+        return `${name}: ${preview}`;
+      case "pl":
+        return `${name}: ${preview}`;
+      case "pt-BR":
+        return `${name}: ${preview}`;
+      case "ru":
+        return `${name}: ${preview}`;
+      case "vi":
+        return `${name}: ${preview}`;
+      case "zh-Hans":
+        return `${name}：${preview}`;
+      case "zh-Hant":
+        return `${name}：${preview}`;
+      case "en-XA":
+        return `[${name}: ${preview} ~]`;
+      case "ar-XB":
+        return `${name}‮: ‬${preview}`;
+    }
+    return `${name}: ${preview}`;
   }
   function feedCaptainSet(input2) {
     const text = input2.text;
@@ -77598,6 +78435,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Captain, in the ‬${panel}‮ panel · ‬${text}`;
     }
     return `Captain, in the ${panel} panel · ${text}`;
+  }
+  function feedCaptainSetInPanelNamed(input2) {
+    const name = input2.name;
+    const panel = input2.panel;
+    const text = input2.text;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}، في لوحة ${panel} · ${text}`;
+      case "de":
+        return `${name}, im Panel ${panel} · ${text}`;
+      case "es":
+        return `${name}, en el panel ${panel} · ${text}`;
+      case "fr":
+        return `${name}, dans le panneau ${panel} · ${text}`;
+      case "ja":
+        return `${name}（${panel} パネル）· ${text}`;
+      case "ko":
+        return `${name}, ${panel} 패널에서 · ${text}`;
+      case "pl":
+        return `${name}, w panelu ${panel} · ${text}`;
+      case "pt-BR":
+        return `${name}, no painel ${panel} · ${text}`;
+      case "ru":
+        return `${name}, в панели ${panel} · ${text}`;
+      case "vi":
+        return `${name}, trong bảng ${panel} · ${text}`;
+      case "zh-Hans":
+        return `${name}，在 ${panel} 面板中 · ${text}`;
+      case "zh-Hant":
+        return `${name}，在 ${panel} 面板中 · ${text}`;
+      case "en-XA":
+        return `[${name}, îñ ţĥé ${panel} þáñéļ · ${text} ~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮, in the ‬${panel}‮ panel · ‬${text}`;
+    }
+    return `${name}, in the ${panel} panel · ${text}`;
+  }
+  function feedCaptainSetNamed(input2) {
+    const name = input2.name;
+    const text = input2.text;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · ${text}`;
+      case "de":
+        return `${name} · ${text}`;
+      case "es":
+        return `${name} · ${text}`;
+      case "fr":
+        return `${name} · ${text}`;
+      case "ja":
+        return `${name} · ${text}`;
+      case "ko":
+        return `${name} · ${text}`;
+      case "pl":
+        return `${name} · ${text}`;
+      case "pt-BR":
+        return `${name} · ${text}`;
+      case "ru":
+        return `${name} · ${text}`;
+      case "vi":
+        return `${name} · ${text}`;
+      case "zh-Hans":
+        return `${name} · ${text}`;
+      case "zh-Hant":
+        return `${name} · ${text}`;
+      case "en-XA":
+        return `[${name} · ${text} ~]`;
+      case "ar-XB":
+        return `${name}‮ · ‬${text}`;
+    }
+    return `${name} · ${text}`;
   }
   function feedCareQuick() {
     switch (currentLanguage()) {
@@ -79488,6 +80396,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `First mate · problem: ${problem}`;
   }
+  function feedFirstMateProblemNamed(input2) {
+    const name = input2.name;
+    const problem = input2.problem;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · مشكلة: ${problem}`;
+      case "de":
+        return `${name} · Problem: ${problem}`;
+      case "es":
+        return `${name} · problema: ${problem}`;
+      case "fr":
+        return `${name} · problème : ${problem}`;
+      case "ja":
+        return `${name} · 問題：${problem}`;
+      case "ko":
+        return `${name} · 문제: ${problem}`;
+      case "pl":
+        return `${name} · problem: ${problem}`;
+      case "pt-BR":
+        return `${name} · problema: ${problem}`;
+      case "ru":
+        return `${name} · проблема: ${problem}`;
+      case "vi":
+        return `${name} · sự cố: ${problem}`;
+      case "zh-Hans":
+        return `${name} · 问题：${problem}`;
+      case "zh-Hant":
+        return `${name} · 問題：${problem}`;
+      case "en-XA":
+        return `[${name} · þŕöƀļéɱ: ${problem} ~~~~]`;
+      case "ar-XB":
+        return `${name}‮ · problem: ‬${problem}`;
+    }
+    return `${name} · problem: ${problem}`;
+  }
   function feedFirstMateRenewedInstructions(input2) {
     const model = input2.model;
     const provider = input2.provider;
@@ -79557,6 +80500,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `First mate: ${text}`;
   }
+  function feedFirstMateSaidNamed(input2) {
+    const name = input2.name;
+    const text = input2.text;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}: ${text}`;
+      case "de":
+        return `${name}: ${text}`;
+      case "es":
+        return `${name}: ${text}`;
+      case "fr":
+        return `${name} : ${text}`;
+      case "ja":
+        return `${name}：${text}`;
+      case "ko":
+        return `${name}: ${text}`;
+      case "pl":
+        return `${name}: ${text}`;
+      case "pt-BR":
+        return `${name}: ${text}`;
+      case "ru":
+        return `${name}: ${text}`;
+      case "vi":
+        return `${name}: ${text}`;
+      case "zh-Hans":
+        return `${name}：${text}`;
+      case "zh-Hant":
+        return `${name}：${text}`;
+      case "en-XA":
+        return `[${name}: ${text} ~]`;
+      case "ar-XB":
+        return `${name}‮: ‬${text}`;
+    }
+    return `${name}: ${text}`;
+  }
   function feedFirstMateSet(input2) {
     const text = input2.text;
     switch (currentLanguage()) {
@@ -79590,6 +80568,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮First mate · ‬${text}`;
     }
     return `First mate · ${text}`;
+  }
+  function feedFirstMateSetNamed(input2) {
+    const name = input2.name;
+    const text = input2.text;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · ${text}`;
+      case "de":
+        return `${name} · ${text}`;
+      case "es":
+        return `${name} · ${text}`;
+      case "fr":
+        return `${name} · ${text}`;
+      case "ja":
+        return `${name} · ${text}`;
+      case "ko":
+        return `${name} · ${text}`;
+      case "pl":
+        return `${name} · ${text}`;
+      case "pt-BR":
+        return `${name} · ${text}`;
+      case "ru":
+        return `${name} · ${text}`;
+      case "vi":
+        return `${name} · ${text}`;
+      case "zh-Hans":
+        return `${name} · ${text}`;
+      case "zh-Hant":
+        return `${name} · ${text}`;
+      case "en-XA":
+        return `[${name} · ${text} ~]`;
+      case "ar-XB":
+        return `${name}‮ · ‬${text}`;
+    }
+    return `${name} · ${text}`;
   }
   function feedFirstmateStepFiled(input2) {
     const change = input2.change;
@@ -80100,6 +81113,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮First mate · personalized: ‬${text}`;
     }
     return `First mate · personalized: ${text}`;
+  }
+  function feedPersonalizedNamed(input2) {
+    const name = input2.name;
+    const text = input2.text;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · خصّص: ${text}`;
+      case "de":
+        return `${name} · personalisiert: ${text}`;
+      case "es":
+        return `${name} · personalizó: ${text}`;
+      case "fr":
+        return `${name} · personnalisé : ${text}`;
+      case "ja":
+        return `${name} · パーソナライズ：${text}`;
+      case "ko":
+        return `${name} · 맞춤 설정: ${text}`;
+      case "pl":
+        return `${name} · spersonalizowano: ${text}`;
+      case "pt-BR":
+        return `${name} · personalizou: ${text}`;
+      case "ru":
+        return `${name} · персонализация: ${text}`;
+      case "vi":
+        return `${name} · đã cá nhân hóa: ${text}`;
+      case "zh-Hans":
+        return `${name} · 已个性化：${text}`;
+      case "zh-Hant":
+        return `${name} · 已個人化：${text}`;
+      case "en-XA":
+        return `[${name} · þéŕšöñáļîžéð: ${text} ~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ · personalized: ‬${text}`;
+    }
+    return `${name} · personalized: ${text}`;
   }
   function feedProblem(input2) {
     const problem = input2.problem;
@@ -80726,6 +81774,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮First mate · remembered: ‬${text}`;
     }
     return `First mate · remembered: ${text}`;
+  }
+  function feedRememberedNamed(input2) {
+    const name = input2.name;
+    const text = input2.text;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} · تذكّر: ${text}`;
+      case "de":
+        return `${name} · gemerkt: ${text}`;
+      case "es":
+        return `${name} · recordó: ${text}`;
+      case "fr":
+        return `${name} · retenu : ${text}`;
+      case "ja":
+        return `${name} · 記憶：${text}`;
+      case "ko":
+        return `${name} · 기억함: ${text}`;
+      case "pl":
+        return `${name} · zapamiętano: ${text}`;
+      case "pt-BR":
+        return `${name} · lembrou: ${text}`;
+      case "ru":
+        return `${name} · запомнил: ${text}`;
+      case "vi":
+        return `${name} · đã ghi nhớ: ${text}`;
+      case "zh-Hans":
+        return `${name} · 已记住：${text}`;
+      case "zh-Hant":
+        return `${name} · 已記住：${text}`;
+      case "en-XA":
+        return `[${name} · ŕéɱéɱƀéŕéð: ${text} ~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ · remembered: ‬${text}`;
+    }
+    return `${name} · remembered: ${text}`;
   }
   function feedRepairsCapped(input2) {
     const rounds = formatNumber(input2.rounds);
@@ -100755,6 +101838,107 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       default:
         return `${count} more offered models sit at no level`;
     }
+  }
+  function namesCrewmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فرد الطاقم`;
+      case "de":
+        return `Crewmitglied`;
+      case "es":
+        return `Tripulante`;
+      case "fr":
+        return `Équipier`;
+      case "ja":
+        return `乗組員`;
+      case "ko":
+        return `선원`;
+      case "pl":
+        return `Członek załogi`;
+      case "pt-BR":
+        return `Tripulante`;
+      case "ru":
+        return `Член экипажа`;
+      case "vi":
+        return `Thủy thủ`;
+      case "zh-Hans":
+        return `船员`;
+      case "zh-Hant":
+        return `船員`;
+      case "en-XA":
+        return `[Çŕéŵɱáţé ~~~]`;
+      case "ar-XB":
+        return `‮Crewmate‬`;
+    }
+    return `Crewmate`;
+  }
+  function namesCrewmateNumbered(input2) {
+    const name = input2.name;
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} ${number2}`;
+      case "de":
+        return `${name} ${number2}`;
+      case "es":
+        return `${name} ${number2}`;
+      case "fr":
+        return `${name} ${number2}`;
+      case "ja":
+        return `${name} ${number2}`;
+      case "ko":
+        return `${name} ${number2}`;
+      case "pl":
+        return `${name} ${number2}`;
+      case "pt-BR":
+        return `${name} ${number2}`;
+      case "ru":
+        return `${name} ${number2}`;
+      case "vi":
+        return `${name} ${number2}`;
+      case "zh-Hans":
+        return `${name} ${number2}`;
+      case "zh-Hant":
+        return `${name} ${number2}`;
+      case "en-XA":
+        return `[${name} ${number2} ~]`;
+      case "ar-XB":
+        return `${name}‮ ‬${number2}`;
+    }
+    return `${name} ${number2}`;
+  }
+  function namesFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان`;
+      case "de":
+        return `Erster Offizier`;
+      case "es":
+        return `Primer oficial`;
+      case "fr":
+        return `Second`;
+      case "ja":
+        return `一等航海士`;
+      case "ko":
+        return `일등항해사`;
+      case "pl":
+        return `Pierwszy oficer`;
+      case "pt-BR":
+        return `Imediato`;
+      case "ru":
+        return `Старпом`;
+      case "vi":
+        return `Thuyền phó`;
+      case "zh-Hans":
+        return `大副`;
+      case "zh-Hant":
+        return `大副`;
+      case "en-XA":
+        return `[Ƒîŕšţ ɱáţé ~~~~]`;
+      case "ar-XB":
+        return `‮First mate‬`;
+    }
+    return `First mate`;
   }
   function noticeAskInProject(input2) {
     const ask = input2.ask;
@@ -234094,6 +235278,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Welcome aboard Infinitary, Captain`;
   }
+  function shellGateHomeTitleNamed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مرحبًا بك على متن Infinitary، ${name}`;
+      case "de":
+        return `Willkommen an Bord von Infinitary, ${name}`;
+      case "es":
+        return `Te damos la bienvenida a bordo de Infinitary, ${name}`;
+      case "fr":
+        return `Bienvenue à bord d’Infinitary, ${name}`;
+      case "ja":
+        return `Infinitary へようこそ、${name}`;
+      case "ko":
+        return `Infinitary에 승선한 걸 환영해요, ${name}`;
+      case "pl":
+        return `Witaj na pokładzie Infinitary, ${name}`;
+      case "pt-BR":
+        return `Bem-vindo a bordo do Infinitary, ${name}`;
+      case "ru":
+        return `Добро пожаловать на борт Infinitary, ${name}`;
+      case "vi":
+        return `Chào mừng đến với Infinitary, ${name}`;
+      case "zh-Hans":
+        return `欢迎登上 Infinitary，${name}`;
+      case "zh-Hant":
+        return `歡迎登上 Infinitary，${name}`;
+      case "en-XA":
+        return `[Ŵéļçöɱé áƀöáŕð Îñƒîñîţáŕý, ${name} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Welcome aboard Infinitary, ‬${name}`;
+    }
+    return `Welcome aboard Infinitary, ${name}`;
+  }
   function shellGateIntro() {
     switch (currentLanguage()) {
       case "ar":
@@ -234126,6 +235344,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮I'm your first mate. I'll help you manage the rest of the crew.‬`;
     }
     return `I'm your first mate. I'll help you manage the rest of the crew.`;
+  }
+  function shellGateIntroNamed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنا ${name}. سأساعدك في إدارة بقية الطاقم.`;
+      case "de":
+        return `Ich bin ${name}. Ich helfe dir, den Rest der Crew zu führen.`;
+      case "es":
+        return `Soy ${name}. Te ayudaré a dirigir al resto de la tripulación.`;
+      case "fr":
+        return `Je suis ${name}. Je vous aide à diriger le reste de l’équipage.`;
+      case "ja":
+        return `私は${name}です。ほかの乗組員のまとめ役をお手伝いします。`;
+      case "ko":
+        return `저는 ${name}입니다. 나머지 선원들을 관리하는 일을 도와드릴게요.`;
+      case "pl":
+        return `Jestem ${name}. Pomogę ci kierować resztą załogi.`;
+      case "pt-BR":
+        return `Sou ${name}. Vou ajudar você a comandar o resto da tripulação.`;
+      case "ru":
+        return `Я ${name}. Я помогу вам управлять остальным экипажем.`;
+      case "vi":
+        return `Tôi là ${name}. Tôi sẽ giúp bạn điều phối thủy thủ đoàn.`;
+      case "zh-Hans":
+        return `我是${name}。我会帮你管理其余的船员。`;
+      case "zh-Hant":
+        return `我是${name}。我會幫你管理其他船員。`;
+      case "en-XA":
+        return `[Î'ɱ ${name}. Î'ļļ ĥéļþ ýöû ɱáñáĝé ţĥé ŕéšţ öƒ ţĥé çŕéŵ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I'm ‬${name}‮. I'll help you manage the rest of the crew.‬`;
+    }
+    return `I'm ${name}. I'll help you manage the rest of the crew.`;
   }
   function shellGateMoveLater() {
     switch (currentLanguage()) {
@@ -256519,6 +257771,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardConsentUsesEvents,
     cardConsentUsesLine,
     cardConsentUsesWhy,
+    cardContributorCrewmateNamedOn,
+    cardContributorCrewmateOn,
+    cardContributorFirstMate,
     cardCreditsKeepWaiting,
     cardCrewRefusedHeld,
     cardCrewRefusedKeep,
@@ -256733,6 +257988,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRecordSpend,
     cardRecordStillStarting,
     cardRecordVerdict,
+    cardRecordVerdictNamed,
     cardRecordWaitsOn,
     cardRecordWhy,
     cardRecordYouSaid,
@@ -256917,6 +258173,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardThreadNewCount,
     cardThreadNoAnswer,
     cardThreadNoComment,
+    cardThreadPutAsideWayOn,
     cardThreadReplyField,
     cardThreadRevisedBy,
     cardThreadRevisedByAfterClose,
@@ -256925,9 +258182,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardThreadSettingsCount,
     cardThreadSettingsNote,
     cardThreadSettingsSent,
+    cardThreadWaitAuthor,
+    cardThreadWaitBackground,
+    cardThreadWaitChecks,
+    cardThreadWaitFinishing,
+    cardThreadWaitHeadroomNoReset,
+    cardThreadWaitHeadroomReset,
+    cardThreadWaitHeld,
     cardThreadWaitModelCredits,
+    cardThreadWaitRefused,
+    cardThreadWaitResetsAt,
+    cardThreadWaitResetsDay,
     cardThreadWaitReworkAuthor,
     cardThreadWaitReworkChecks,
+    cardThreadWaitSignedOut,
+    cardThreadWaitSooner,
     cardThreadWhoCaptain,
     cardThreadWhoCrewmate,
     cardThreadWhoFirstmate,
@@ -257255,11 +258524,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     correctionOfferYourCorrection,
     crewAPart,
     crewFirstmateLabel,
+    crewFirstmateLabelNamed,
     crewLabelReview,
     crewLabels,
     crewNextComputers,
     crewNextProjects,
     crewOrbitLabel,
+    crewOrbitLabelNamed,
     crewOutOfReach,
     crewPartsCount,
     crewPreviousComputers,
@@ -257781,11 +259052,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedBuiltInPlace,
     feedByCaptain,
     feedByCaptainInPanel,
+    feedByCaptainInPanelNamed,
+    feedByCaptainNamed,
     feedByFirstMate,
+    feedByFirstMateNamed,
     feedCaptainImage,
+    feedCaptainImageNamed,
     feedCaptainSaid,
+    feedCaptainSaidNamed,
     feedCaptainSet,
     feedCaptainSetInPanel,
+    feedCaptainSetInPanelNamed,
+    feedCaptainSetNamed,
     feedCareQuick,
     feedCareReviewed,
     feedCareStandard,
@@ -257839,9 +259117,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedFirstMateMovedKeptConversation,
     feedFirstMateMovedNewConversation,
     feedFirstMateProblem,
+    feedFirstMateProblemNamed,
     feedFirstMateRenewedInstructions,
     feedFirstMateSaid,
+    feedFirstMateSaidNamed,
     feedFirstMateSet,
+    feedFirstMateSetNamed,
     feedFirstmateStepFiled,
     feedFirstmateStepFiledWhy,
     feedGuidanceKeepsPlace,
@@ -257857,6 +259138,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedNoChecksRecorded,
     feedNoted,
     feedPersonalized,
+    feedPersonalizedNamed,
     feedProblem,
     feedProblemFirstMateTold,
     feedProblemNamedFirstMateTold,
@@ -257875,6 +259157,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedPullOpened,
     feedReleased,
     feedRemembered,
+    feedRememberedNamed,
     feedRepairsCapped,
     feedReported,
     feedReportedBare,
@@ -258444,6 +259727,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     modelWhyStepKind,
     modelWhyStepModel,
     modelWhyUnplaced,
+    namesCrewmate,
+    namesCrewmateNumbered,
+    namesFirstMate,
     noticeAskInProject,
     noticeReadyToMerge,
     noticeReply,
@@ -262136,7 +263422,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellGateFreshCheckPending,
     shellGateFreshCheckTitle,
     shellGateHomeTitle,
+    shellGateHomeTitleNamed,
     shellGateIntro,
+    shellGateIntroNamed,
     shellGateMoveLater,
     shellGateRecoveryTitle,
     shellGateRunLine,
@@ -263433,6 +264721,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardConsentUsesEvents": ["count", "integration", "names"],
     "cardConsentUsesLine": ["integration", "names"],
     "cardConsentUsesWhy": ["why"],
+    "cardContributorCrewmateNamedOn": ["key", "name"],
+    "cardContributorCrewmateOn": ["key"],
+    "cardContributorFirstMate": [],
     "cardCreditsKeepWaiting": [],
     "cardCrewRefusedHeld": [],
     "cardCrewRefusedKeep": [],
@@ -263647,6 +264938,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRecordSpend": [],
     "cardRecordStillStarting": [],
     "cardRecordVerdict": ["verdict"],
+    "cardRecordVerdictNamed": ["name", "verdict"],
     "cardRecordWaitsOn": [],
     "cardRecordWhy": [],
     "cardRecordYouSaid": [],
@@ -263831,6 +265123,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardThreadNewCount": ["count"],
     "cardThreadNoAnswer": [],
     "cardThreadNoComment": [],
+    "cardThreadPutAsideWayOn": [],
     "cardThreadReplyField": [],
     "cardThreadRevisedBy": ["label"],
     "cardThreadRevisedByAfterClose": ["label"],
@@ -263839,9 +265132,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardThreadSettingsCount": ["count"],
     "cardThreadSettingsNote": [],
     "cardThreadSettingsSent": ["time"],
+    "cardThreadWaitAuthor": ["wayOn", "who"],
+    "cardThreadWaitBackground": ["wayOn", "who"],
+    "cardThreadWaitChecks": ["wayOn", "who"],
+    "cardThreadWaitFinishing": ["wayOn", "who"],
+    "cardThreadWaitHeadroomNoReset": ["provider", "sooner", "where", "who"],
+    "cardThreadWaitHeadroomReset": ["provider", "reset", "sooner", "where", "who"],
+    "cardThreadWaitHeld": ["sooner", "who"],
     "cardThreadWaitModelCredits": ["provider", "who"],
+    "cardThreadWaitRefused": ["provider", "sooner", "where", "who"],
+    "cardThreadWaitResetsAt": ["time"],
+    "cardThreadWaitResetsDay": ["day"],
     "cardThreadWaitReworkAuthor": ["who"],
     "cardThreadWaitReworkChecks": [],
+    "cardThreadWaitSignedOut": ["provider", "where", "who"],
+    "cardThreadWaitSooner": [],
     "cardThreadWhoCaptain": [],
     "cardThreadWhoCrewmate": [],
     "cardThreadWhoFirstmate": [],
@@ -264169,11 +265474,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "correctionOfferYourCorrection": [],
     "crewAPart": [],
     "crewFirstmateLabel": ["state"],
+    "crewFirstmateLabelNamed": ["name", "state"],
     "crewLabelReview": ["name"],
     "crewLabels": [],
     "crewNextComputers": [],
     "crewNextProjects": [],
     "crewOrbitLabel": ["idle", "working"],
+    "crewOrbitLabelNamed": ["idle", "name", "working"],
     "crewOutOfReach": [],
     "crewPartsCount": ["finished", "running", "waiting"],
     "crewPreviousComputers": [],
@@ -264695,11 +266002,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedBuiltInPlace": [],
     "feedByCaptain": [],
     "feedByCaptainInPanel": ["panel"],
+    "feedByCaptainInPanelNamed": ["name", "panel"],
+    "feedByCaptainNamed": ["name"],
     "feedByFirstMate": [],
+    "feedByFirstMateNamed": ["name"],
     "feedCaptainImage": [],
+    "feedCaptainImageNamed": ["name"],
     "feedCaptainSaid": ["preview"],
+    "feedCaptainSaidNamed": ["name", "preview"],
     "feedCaptainSet": ["text"],
     "feedCaptainSetInPanel": ["panel", "text"],
+    "feedCaptainSetInPanelNamed": ["name", "panel", "text"],
+    "feedCaptainSetNamed": ["name", "text"],
     "feedCareQuick": [],
     "feedCareReviewed": [],
     "feedCareStandard": [],
@@ -264753,9 +266067,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedFirstMateMovedKeptConversation": ["model", "provider"],
     "feedFirstMateMovedNewConversation": ["model", "provider"],
     "feedFirstMateProblem": ["problem"],
+    "feedFirstMateProblemNamed": ["name", "problem"],
     "feedFirstMateRenewedInstructions": ["model", "provider"],
     "feedFirstMateSaid": ["text"],
+    "feedFirstMateSaidNamed": ["name", "text"],
     "feedFirstMateSet": ["text"],
+    "feedFirstMateSetNamed": ["name", "text"],
     "feedFirstmateStepFiled": ["change"],
     "feedFirstmateStepFiledWhy": ["change", "why"],
     "feedGuidanceKeepsPlace": ["task"],
@@ -264771,6 +266088,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedNoChecksRecorded": ["name", "task"],
     "feedNoted": ["text"],
     "feedPersonalized": ["text"],
+    "feedPersonalizedNamed": ["name", "text"],
     "feedProblem": ["problem"],
     "feedProblemFirstMateTold": [],
     "feedProblemNamedFirstMateTold": ["problem"],
@@ -264789,6 +266107,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedPullOpened": [],
     "feedReleased": [],
     "feedRemembered": ["text"],
+    "feedRememberedNamed": ["name", "text"],
     "feedRepairsCapped": ["rounds"],
     "feedReported": ["summary"],
     "feedReportedBare": [],
@@ -265358,6 +266677,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "modelWhyStepKind": [],
     "modelWhyStepModel": [],
     "modelWhyUnplaced": ["count"],
+    "namesCrewmate": [],
+    "namesCrewmateNumbered": ["name", "number"],
+    "namesFirstMate": [],
     "noticeAskInProject": ["ask", "project"],
     "noticeReadyToMerge": [],
     "noticeReply": [],
@@ -269050,7 +270372,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellGateFreshCheckPending": [],
     "shellGateFreshCheckTitle": ["label"],
     "shellGateHomeTitle": [],
+    "shellGateHomeTitleNamed": ["name"],
     "shellGateIntro": [],
+    "shellGateIntroNamed": ["name"],
     "shellGateMoveLater": [],
     "shellGateRecoveryTitle": [],
     "shellGateRunLine": ["computer"],
@@ -271208,6 +272532,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const cardContributorSchema = strictObject({
     actor: _enum(["crewmate", "firstmate"]),
     taskId: string().min(1).max(64).optional(),
+    /** The task's typed key, saved with the line so closed work still words its contributor. */
+    taskKey: string().min(1).max(64).optional(),
     label: string().min(1).max(160)
   });
   const CARD_MUTATION_EFFECTS = [
@@ -289404,7 +290730,13 @@ ${startersHtml()}`;
      * runs on that computer's own sign-in ("on Mac mini", "as Builder");
      * absent for this Mac's own.
      */
-    where: string().optional()
+    where: string().optional(),
+    /**
+     * Where the account is as typed place words ("on Mac mini", "as Builder"),
+     * which a view words in its own language; `where` keeps the English words
+     * for an older view. Absent from an older home.
+     */
+    whereSaid: saidPartSchema.optional()
   });
   const workPostureSchema = object({
     state: _enum(["active", "idle", "paused", "unknown"]),

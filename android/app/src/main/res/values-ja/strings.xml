@@ -944,6 +944,9 @@
     </plurals>
     <string name="cardConsentUsesLine">%1$s を使用: %2$s</string>
     <string name="cardConsentUsesWhy">理由（パネル自身の言葉）:「%1$s」</string>
+    <string name="cardContributorCrewmateNamedOn">%1$s の%2$s</string>
+    <string name="cardContributorCrewmateOn">%1$s の乗組員</string>
+    <string name="cardContributorFirstMate">あなたの一等航海士</string>
     <string name="cardCreditsKeepWaiting">このまま待つ</string>
     <string name="cardCrewRefusedHeld">再開するまで、このアカウントでは新しい乗組員の作業は始まらず、すでに動いている乗組員の作業も待機します。アカウントの一時停止や削除は引き続き設定で行います。</string>
     <string name="cardCrewRefusedKeep">保留のままにする</string>
@@ -1182,6 +1185,7 @@
     <string name="cardRecordSpend">費用</string>
     <string name="cardRecordStillStarting">まだ開始中です。作業を続けられます。</string>
     <string name="cardRecordVerdict">一等航海士：%1$s</string>
+    <string name="cardRecordVerdictNamed">%1$s：%2$s</string>
     <string name="cardRecordWaitsOn">待機対象</string>
     <string name="cardRecordWhy">理由</string>
     <string name="cardRecordYouSaid">あなたの発言</string>
@@ -1390,6 +1394,7 @@
     <string name="cardThreadNewCount">%1$s件の新着</string>
     <string name="cardThreadNoAnswer">回答なし</string>
     <string name="cardThreadNoComment">コメントなし</string>
+    <string name="cardThreadPutAsideWayOn">カードを横に置いて続けられます。回答が届くと自動で戻ります。</string>
     <string name="cardThreadReplyField">このカードに返信</string>
     <string name="cardThreadRevisedBy">%1$s が改訂</string>
     <string name="cardThreadRevisedByAfterClose">%1$s が改訂（カードを閉じた後）</string>
@@ -1400,9 +1405,21 @@
     </plurals>
     <string name="cardThreadSettingsNote">参考として作成者に送られます。返信で作成が承認されることはありません。</string>
     <string name="cardThreadSettingsSent">%1$s に返信と一緒に設定を送信</string>
+    <string name="cardThreadWaitAuthor">保存しました。%2$s はまだ回答していません。%1$s</string>
+    <string name="cardThreadWaitBackground">保存しました。%2$s はバックグラウンド作業の完了を待ち、それから回答します。%1$s</string>
+    <string name="cardThreadWaitChecks">保存しました。%2$s はチェックの完了を待ち、それから回答します。%1$s</string>
+    <string name="cardThreadWaitFinishing">保存しました。%2$s はタスクを終えてから回答します。%1$s</string>
+    <string name="cardThreadWaitHeadroomNoReset">保存しました（まだ送信していません）。%1$s プランの割り当て%3$sが使い切りました。リセット後に自動で %4$s に届きます。%2$s</string>
+    <string name="cardThreadWaitHeadroomReset">保存しました（まだ送信していません）。%1$s プランの割り当て%4$sが使い切り、%2$s。その後、自動で %5$s に届きます。%3$s</string>
+    <string name="cardThreadWaitHeld">保存しました（まだ送信していません）。作業はプランの割り当てがリセットされるまで一時停止しています。リセット後、自動で %2$s に届きます。%1$s</string>
     <string name="cardThreadWaitModelCredits">保存しました（まだ送信していません）。このタスクのモデルには %1$s プランの追加使用量が必要ですが、使い切っています。追加使用量に余裕が戻るか、プランがリセットされると、自動で %2$s に届きます。</string>
+    <string name="cardThreadWaitRefused">保存しました（まだ送信していません）。%1$s がこのサインインを拒否しています%3$s。別の %1$s アカウントにサインインするか%3$s %1$s を更新すると、%4$s に届きます。%2$s</string>
+    <string name="cardThreadWaitResetsAt">%1$sにリセットされます</string>
+    <string name="cardThreadWaitResetsDay">%1$sにリセットされます</string>
     <string name="cardThreadWaitReworkAuthor">回答済みです。%1$s が新しいバージョンに合わせてこのカードを更新中で、終わるとあなたのもとに戻ります。</string>
     <string name="cardThreadWaitReworkChecks">回答済みです。新しいバージョンのチェックが実行中で、終わるとこのカードがあなたのもとに戻ります。</string>
+    <string name="cardThreadWaitSignedOut">保存しました（まだ送信していません）。%1$s に再度サインインする必要があります%2$s。設定の「インテリジェンス」からサインインすると、%3$s に届きます。</string>
+    <string name="cardThreadWaitSooner">今すぐ進めるには、一等航海士に依頼して作業を別のモデルへ移してください。</string>
     <string name="cardThreadWhoCaptain">あなた</string>
     <string name="cardThreadWhoCrewmate">乗組員</string>
     <string name="cardThreadWhoFirstmate">航海士</string>
@@ -1732,11 +1749,13 @@
     <string name="correctionOfferYourCorrection">あなたの訂正</string>
     <string name="crewAPart">パート</string>
     <string name="crewFirstmateLabel">一等航海士 - %1$s</string>
+    <string name="crewFirstmateLabelNamed">%1$s - %2$s</string>
     <string name="crewLabelReview">レビュー: %1$s</string>
     <string name="crewLabels">乗組員のラベル</string>
     <string name="crewNextComputers">次のコンピューター</string>
     <string name="crewNextProjects">次のプロジェクト</string>
     <string name="crewOrbitLabel">乗組員 - %2$s人が作業中、%1$s人が待機中</string>
+    <string name="crewOrbitLabelNamed">%2$s - %3$s人が作業中、%1$s人が待機中</string>
     <string name="crewOutOfReach">連絡がつきません</string>
     <string name="crewPartsCount">%1$s件完了、%2$s件実行中、%3$s件待機中</string>
     <string name="crewPreviousComputers">前のコンピューター</string>
@@ -2282,11 +2301,18 @@
     <string name="feedBuiltInPlace">その場で作成</string>
     <string name="feedByCaptain">船長 ·\u0020</string>
     <string name="feedByCaptainInPanel">船長（%1$s パネル）·\u0020</string>
+    <string name="feedByCaptainInPanelNamed">%1$s（%2$s パネル）·\u0020</string>
+    <string name="feedByCaptainNamed">%1$s ·\u0020</string>
     <string name="feedByFirstMate">一等航海士 ·\u0020</string>
+    <string name="feedByFirstMateNamed">%1$s ·\u0020</string>
     <string name="feedCaptainImage">船長：画像</string>
+    <string name="feedCaptainImageNamed">%1$s：画像</string>
     <string name="feedCaptainSaid">船長：%1$s</string>
+    <string name="feedCaptainSaidNamed">%1$s：%2$s</string>
     <string name="feedCaptainSet">船長 · %1$s</string>
     <string name="feedCaptainSetInPanel">船長（%1$s パネル）· %2$s</string>
+    <string name="feedCaptainSetInPanelNamed">%1$s（%2$s パネル）· %3$s</string>
+    <string name="feedCaptainSetNamed">%1$s · %2$s</string>
     <string name="feedCareQuick">クイック</string>
     <string name="feedCareReviewed">慎重</string>
     <string name="feedCareStandard">標準</string>
@@ -2342,9 +2368,12 @@
     <string name="feedFirstMateMovedKeptConversation">一等航海士が %2$s (%1$s) に移りました。会話はそのまま続きます。</string>
     <string name="feedFirstMateMovedNewConversation">一等航海士が %2$s (%1$s) に移りました。そこで新しい会話を始めます。</string>
     <string name="feedFirstMateProblem">一等航海士 · 問題：%1$s</string>
+    <string name="feedFirstMateProblemNamed">%1$s · 問題：%2$s</string>
     <string name="feedFirstMateRenewedInstructions">一等航海士の指示が変わったため、%2$s (%1$s) の新しい会話で続けます。</string>
     <string name="feedFirstMateSaid">一等航海士：%1$s</string>
+    <string name="feedFirstMateSaidNamed">%1$s：%2$s</string>
     <string name="feedFirstMateSet">一等航海士 · %1$s</string>
+    <string name="feedFirstMateSetNamed">%1$s · %2$s</string>
     <string name="feedFirstmateStepFiled">%1$s のマージ時に、マージカードの記載どおり一等航海士の作業として登録</string>
     <string name="feedFirstmateStepFiledWhy">%1$s のマージ時に、マージカードの記載どおり一等航海士の作業として登録: %2$s</string>
     <string name="feedGuidanceKeepsPlace">「%1$s」のマージは保たれ、その変更は順番を失いません。担当の乗組員があなたの新しい言葉で承認済みの作業は変わらないと答えると、マージされます。</string>
@@ -2360,6 +2389,7 @@
     <string name="feedNoChecksRecorded">プロジェクト %1$s · %2$sの乗組員が確認したとおり、プルリクエストのチェックを実行しません。変更はチェックを待たずにマージされます。</string>
     <string name="feedNoted">メモ：%1$s</string>
     <string name="feedPersonalized">一等航海士 · パーソナライズ：%1$s</string>
+    <string name="feedPersonalizedNamed">%1$s · パーソナライズ：%2$s</string>
     <string name="feedProblem">問題：%1$s</string>
     <string name="feedProblemFirstMateTold">問題が発生しました - 一等航海士に伝えました</string>
     <string name="feedProblemNamedFirstMateTold">%1$s - 一等航海士に伝えました</string>
@@ -2378,6 +2408,7 @@
     <string name="feedPullOpened">プルリクエストを作成しました</string>
     <string name="feedReleased">このタスクの外でリリース済み</string>
     <string name="feedRemembered">一等航海士 · 記憶：%1$s</string>
+    <string name="feedRememberedNamed">%1$s · 記憶：%2$s</string>
     <plurals name="feedRepairsCapped">
         <item quantity="other">%1$s回修正してもチェックに合格しませんでした - どうするかは一等航海士がお尋ねします</item>
     </plurals>
@@ -3235,6 +3266,9 @@
     <plurals name="modelWhyUnplaced">
         <item quantity="other">ほかに提供されたモデル%1$s個にはレベルがありません</item>
     </plurals>
+    <string name="namesCrewmate">乗組員</string>
+    <string name="namesCrewmateNumbered">%1$s %2$s</string>
+    <string name="namesFirstMate">一等航海士</string>
     <string name="noticeAskInProject">%1$s · %2$s</string>
     <string name="noticeReadyToMerge">マージの準備完了</string>
     <string name="noticeReply">返信</string>
@@ -3996,6 +4030,7 @@
     <string name="phoneRecordFactRunsOn">実行先</string>
     <string name="phoneRecordFirstMatePending">一等航海士はまだ判断を述べていません。</string>
     <string name="phoneRecordFirstMateVerdict">一等航海士：%1$s</string>
+    <string name="phoneRecordFirstMateVerdictNamed">%1$s：%2$s</string>
     <string name="phoneRecordFoldFiled">登録した理由</string>
     <plurals name="phoneRecordFoldFiledMessages">
         <item quantity="other">登録した理由とあなたのメッセージ%1$s件</item>
@@ -4185,6 +4220,7 @@
     <string name="phoneSceneComputerFallback">コンピューター</string>
     <string name="phoneSceneHint">スワイプして閲覧します。Shift-Command-C で乗組員の閲覧を開始し、矢印キーで移動します。Tab で乗組員を選択し、Space でそのタスクを開き、Escape で閲覧を終了します。</string>
     <string name="phoneSceneLabel">乗組員のシーン</string>
+    <string name="phoneSceneLabelNamed">%1$sのシーン</string>
     <string name="phoneSceneNotBrowsing">閲覧していません</string>
     <plurals name="phoneSceneProgramParts">
         <item quantity="other">プログラム、実行中のパート%1$s件</item>
@@ -8231,7 +8267,9 @@
     <string name="shellGateFreshCheckPending">確認中...</string>
     <string name="shellGateFreshCheckTitle">始めるには %1$s をもう一度確認してください</string>
     <string name="shellGateHomeTitle">Infinitary へようこそ、船長</string>
+    <string name="shellGateHomeTitleNamed">Infinitary へようこそ、%1$s</string>
     <string name="shellGateIntro">私はあなたの一等航海士です。ほかの乗組員のまとめ役をお手伝いします。</string>
+    <string name="shellGateIntroNamed">私は%1$sです。ほかの乗組員のまとめ役をお手伝いします。</string>
     <string name="shellGateMoveLater">あとで「設定 → デバイス」から別のコンピューターへ私を移せます。</string>
     <string name="shellGateRecoveryTitle">このコンピューターで一等航海士を準備</string>
     <string name="shellGateRunLine">%1$s の一等航海士用に1つ接続してください。サインインはここから行います。</string>

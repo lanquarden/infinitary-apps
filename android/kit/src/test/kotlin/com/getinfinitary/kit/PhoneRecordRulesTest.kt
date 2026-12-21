@@ -219,4 +219,18 @@ class PhoneRecordRulesTest {
         assertNotEquals(PhoneRecord.browserLineRead(taken), PhoneRecord.browserLineRead(answering))
         assertEquals(PhoneRecord.browserLineRead(taken), PhoneRecord.browserLineRead(task(mapOf("updatedAt" to JsonPrimitive(updated + 60_000)))))
     }
+    /**
+     * Saved names replace display labels only: the Crewmate tab's word and accessible label follow the
+     * saved singular name while its id stays `crewmate`, and only a canonical positive safe integer is numbered.
+     */
+    @Test fun aSavedCrewmateNamesTheTabAndOnlyCanonicalNumbersAreNumbered() {
+        val names = PhoneSavedNames(crewmate = "Manolito")
+        assertEquals("Manolito", PhoneRecord.Tab.crewmate.labelFor(names))
+        assertEquals("crewmate", PhoneRecord.Tab.crewmate.id)
+        assertEquals(PhoneMessages.namesCrewmateNumbered("\u2068Manolito\u2069", "21"), names.assigneeLabel("crewmate 21"))
+        for (kept in listOf("crewmate 01", "crewmate 0", "crewmate -3", "crewmate 7.5", "crewmate 9007199254740992", "lead 21")) {
+            assertEquals(kept, names.assigneeLabel(kept))
+        }
+    }
+
 }

@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "68f0531d5b016c12"
   "#general":
-    "7bd7e01a5bd4c9df"
+    "0fe871c45da0972e"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -100,6 +100,7 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
 - **Nombres** guarda nombres opcionales para ti, tu primer oficial, un tripulante y toda la tripulación; deja un campo en blanco para mantener el valor predeterminado.
   Antes de guardar, explica adónde viajan los nombres: tu primer oficial los comparte entre tus computadoras y teléfonos conectados y llegan a los modelos que escriben o hablan por ti, incluidos los tripulantes compatibles y la voz en vivo; Antigravity recibe solo etiquetas de pantalla; usa apodos si prefieres privacidad.
   Los nombres cambian cómo aparecen las personas en la app, no la personalidad de tu primer oficial, los permisos, las descripciones de los roles ni los mensajes anteriores.
+  Los nombres guardados sustituyen las etiquetas breves de rol, los saludos, las etiquetas de la animación de la tripulación, la actividad y las líneas de autor de las tarjetas en las aplicaciones de escritorio y móviles; el sustantivo común «primer oficial» y los roles en sí no cambian.
 
 En una computadora que administra tu organización, General también muestra **Establecido por tu organización**: lo que su directiva desactiva y de dónde viene cada ajuste.
 Nada ahí se puede cambiar en la app; consulta [Administrar Infinitary en tu organización](/es/manage-in-your-organization/).

@@ -24,3 +24,13 @@ The first mate changes the same setting only through the catalogued `saved-names
 A panel granted `saved-names` changes it through that same catalog line; `settings.current` does not expose names to a panel.
 The contract change `saved-names` (`src/shared/contract-changes/saved-names.md`) publishes those two optional requests to views; an older home does not answer them, so a new window shows the row unavailable.
 An older view or phone calls neither request and receives no new field in any existing answer or push; because the names sit in their own row, an older build saving the look or another setting, or reconnecting, never erases them.
+
+## Personal labels, not a role rename
+
+Saved names are personal display labels.
+They substitute for the localized role words in short labels, direct greetings, the crew animation's accessibility labels, Activity lines, card authors and crewmate rows on the desktop and phone apps, and nowhere else.
+“First mate” stays a common noun in prompts, tool names, role descriptions, explanations, safety wording, home selectors and model labels; a saved first mate name never renames the role, a tool or a parameter (`src/core/prompts/contract-revisions/first-mate-words.md`, `Vocabulary.prompt.md`).
+An ordinary explanation such as “your first mate is told” keeps its role words, and past messages and saved feed facts keep the words they were saved with; a later name change affects new labels only.
+Numbered crewmates keep the number stored on the task (`crewmate 7` in `crewSessions.ts`), rendered through each language's `namesCrewmateNumbered` template, such as `Manolito 7`; the default role word is used when no singular crewmate name is saved.
+Templates live in separate catalog keys with a `{name}` placeholder, so every language controls word order, agreement and punctuation, and the inserted name is plain text, never a template or markup.
+The phone apps read the same home record at each reach and hear `inf:settings:saved-names`; an older home or phone keeps its localized role words, and a phone never writes the names.

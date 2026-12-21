@@ -1,7 +1,9 @@
 import { type Card, firstmateOwnCard, onStage } from "@shared/cards";
+import { crewmateLabel, type DisplayNames, firstMateLabel } from "@shared/displayNames";
 import * as m from "@shared/i18n/messages.generated";
 import { changesOff, changesOffWords, isView } from "../devices/viewWords";
 import { commandMatches } from "./commandRows";
+import { savedNamesNow } from "./savedNames";
 import { shownEntry, visibleCards } from "./stack";
 import type { ShellState } from "./store";
 
@@ -31,6 +33,7 @@ export function cardSearchRows(
   shell: CardSearchState,
   query: string,
   facts: (card: Card) => { project?: string; key?: string },
+  names: DisplayNames = savedNamesNow(),
 ): CardSearchRow[] {
   const { cards, heldBackCardIds, unreadCardIds, thisMac } = shell;
   const shown = shownEntry(shell)?.id;
@@ -54,12 +57,19 @@ export function cardSearchRows(
       const { project, key } = facts(card);
       const author =
         card.author === "firstmate"
-          ? m.crewmateFirstmate()
+          ? firstMateLabel(names)
           : card.author === "crewmate"
-            ? m.shellConversationCrewmate()
+            ? crewmateLabel(names)
+            : "";
+      // The localized role word stays a search alias after a name replaces it.
+      const role =
+        card.author === "firstmate"
+          ? firstMateLabel(undefined)
+          : card.author === "crewmate"
+            ? crewmateLabel(undefined)
             : "";
       const place = firstmateOwnCard(card) ? author : project;
-      if (!commandMatches(card.title, query, [project ?? "", key ?? "", author])) return [];
+      if (!commandMatches(card.title, query, [project ?? "", key ?? "", author, role])) return [];
       const state = stateOf(card);
       return [
         {

@@ -152,6 +152,62 @@ extension PhoneJourney {
         revealInRecord(olderLink); tapOnPhone(olderLink)
         XCTAssertTrue(cardHeading(olderTitle).waitForPresence(timeout: 20), app.debugDescription)
 
+        // docs/saved-names.md: the phone record names its Crewmate tab and crewmate fact from the home's saved names,
+        // follows a live rename and clear, and keeps a long Spanish name whole after relaunching in Spanish.
+        let saved = try await home("saved-names-fixture")
+        let savedTitle = try XCTUnwrap(saved["title"] as? String)
+        let savedName = try XCTUnwrap(saved["name"] as? String)
+        let renamed = try XCTUnwrap(saved["renamed"] as? String)
+        let longName = try XCTUnwrap(saved["longName"] as? String)
+        // The phone may set the saved name apart as its own direction (U+2068 and U+2069).
+        let numbered = { (name: String) in
+            app.staticTexts.matching(
+                NSPredicate(format: "label IN %@", ["\(name) 21", "\u{2068}\(name)\u{2069} 21"])
+            ).firstMatch
+        }
+        showCard(savedTitle)
+        XCTAssertTrue(taskKey.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(taskKey)
+        XCTAssertTrue(app.staticTexts["task-record-title"].waitForPresence(timeout: 10), app.debugDescription)
+        let crewmateTab = app.buttons["record-tab-crewmate"]
+        XCTAssertTrue(crewmateTab.waitForPresence(timeout: 10), "The record has no Crewmate tab\n\(app.debugDescription)")
+        XCTAssertEqual(crewmateTab.label, savedName)
+        let moreRow = app.descendants(matching: .any).matching(identifier: "task-record-more").firstMatch
+        revealOnRecord(moreRow); tapOnPhone(moreRow)
+        XCTAssertTrue(numbered(savedName).waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(app.staticTexts["crewmate 21"].exists, "The record shows the saved word, not the stored assignee")
+        _ = try await home("saved-names-rename")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in crewmateTab.label == renamed }, object: nil, timeout: 10), .completed,
+                       "A live rename reaches the Crewmate tab\n\(app.debugDescription)")
+        XCTAssertTrue(numbered(renamed).waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(numbered(savedName).exists, "The old saved name is gone")
+        _ = try await home("saved-names-clear")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in crewmateTab.label == "Crewmate" }, object: nil, timeout: 10), .completed,
+                       "Clearing saved names returns the localized word\n\(app.debugDescription)")
+        XCTAssertTrue(app.staticTexts["Crewmate 21"].waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(numbered(renamed).exists)
+        _ = try await home("saved-names-long-spanish")
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(es)", "-AppleLocale", "es_ES"]
+        try await launchPhoneApp(app)
+        XCTAssertTrue(cardHeading(savedTitle).waitForPresence(timeout: 20), app.debugDescription)
+        showCard(savedTitle)
+        XCTAssertTrue(taskKey.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(taskKey)
+        XCTAssertTrue(app.staticTexts["task-record-title"].waitForPresence(timeout: 10), app.debugDescription)
+        let spanishTab = app.buttons["record-tab-crewmate"]
+        XCTAssertTrue(spanishTab.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(spanishTab.label, longName)
+        let moreSpanish = app.descendants(matching: .any).matching(identifier: "task-record-more").firstMatch
+        revealOnRecord(moreSpanish); tapOnPhone(moreSpanish)
+        let longValue = numbered(longName)
+        revealOnRecord(longValue)
+        XCTAssertTrue(
+            ["\(longName) 21", "\u{2068}\(longName)\u{2069} 21"].contains(longValue.label),
+            "The fact cuts the long saved name"
+        )
+        XCTAssertFalse(app.staticTexts["Tripulante 21"].exists, "The Spanish default did not replace the saved name")
+
         // INF-14151: in Arabic with a region that writes Arabic digits, as Egypt's does, the viewer writes the picture's
         // place in the same digits as the total, ٢ من ٣ at the second of three, never 2 من ٣. Foundation may set the
         // place apart as its own direction (U+2068 and U+2069 around it), so the count reads as either form.
@@ -175,6 +231,12 @@ extension PhoneJourney {
         try await appearances("task-files-picture-viewer-arabic", showing: caption)
         let position = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["٢ من ٣", "\u{2068}٢\u{2069} من ٣"])).firstMatch
         XCTAssertTrue(position.waitForPresence(timeout: 10), "The count's place and total are not both in Arabic digits\n\(app.debugDescription)")
+    }
+
+    /// Drags the record until `element` is on screen and can be pressed, for rows other than the Files list.
+    private func revealOnRecord(_ element: XCUIElement) {
+        for _ in 0..<8 where !(element.exists && element.isHittable) { app.swipeUp() }
+        XCTAssertTrue(element.exists && element.isHittable, app.debugDescription)
     }
 
     /// The record scrolls in its own scroller, not the card's, so `reveal` cannot reach into it: this drags the scroller

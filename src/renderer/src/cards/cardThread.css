@@ -116,7 +116,12 @@
   background: var(--bg-3);
 }
 [data-thread-cue-who] {
-  flex: 0 0 34px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 88px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
 }
@@ -234,10 +239,15 @@
    accessibility tree; generated content is never in the row's text. */
 [data-thread-who] {
   display: grid;
+  min-width: 0;
+  max-width: 88px;
+  overflow-wrap: anywhere;
 }
 [data-thread-who]::after {
   content: attr(data-thread-who-sizes);
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 88px;
   height: 0;
   overflow: hidden;
   visibility: hidden;

@@ -1182,6 +1182,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:dictation", services.settings.getDictation());
       return services.settings.getDictation();
     },
+    "inf:settings:saved-names:get": () => services.settings.getSavedNames(),
+    "inf:settings:saved-names:set": (patch) => {
+      const next = services.settings.setSavedNames(patch);
+      emit("inf:settings:saved-names", next);
+      return next;
+    },
     ...plainSettingsChannels(services),
     "inf:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
 

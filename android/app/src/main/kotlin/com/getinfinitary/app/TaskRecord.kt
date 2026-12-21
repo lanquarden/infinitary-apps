@@ -106,6 +106,7 @@ import com.getinfinitary.kit.PhonePictureBudget
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneRecord
 import com.getinfinitary.kit.PhoneRecordWords
+import com.getinfinitary.kit.PhoneSavedNames
 import com.getinfinitary.kit.PhoneRequest
 import com.getinfinitary.kit.PhoneSession
 import com.getinfinitary.kit.PhoneTask
@@ -133,6 +134,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
     val palette = LocalPalette.current
     val scope = rememberCoroutineScope()
     val liveCards by session.cards.collectAsState()
+    val savedNames by session.savedNames.collectAsState()
     // The Files tab's thumbnails, kept while another tab shows.
     val thumbnails = remember { mutableStateMapOf<String, ImageBitmap>() }
     val board by session.taskBoard.collectAsState()
@@ -296,7 +298,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
             verticalArrangement = Arrangement.spacedBy(PhoneTheme.space4),
         ) {
             Head(task, now)
-            if (tabs.size > 1) Tabs(tabs, shown) { tab = it }
+            if (tabs.size > 1) Tabs(tabs, shown, savedNames) { tab = it }
             changesOff?.let { Text(it, style = PhoneFonts.callout, color = palette.secondary) }
             readProblem?.let { Text(it, style = PhoneFonts.callout, color = palette.warning) }
             val openKey = { key: String ->
@@ -416,7 +418,12 @@ private fun Head(task: PhoneTask, now: Double) {
 }
 
 @Composable
-internal fun Tabs(tabs: List<PhoneRecord.Tab>, shown: String, pick: (String) -> Unit) {
+internal fun Tabs(
+    tabs: List<PhoneRecord.Tab>,
+    shown: String,
+    names: PhoneSavedNames = PhoneSavedNames(),
+    pick: (String) -> Unit,
+) {
     val palette = LocalPalette.current
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("record-tabs"), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
         for (tab in tabs) {
@@ -427,7 +434,7 @@ internal fun Tabs(tabs: List<PhoneRecord.Tab>, shown: String, pick: (String) -> 
                     .heightIn(min = 36.dp).padding(horizontal = PhoneTheme.space3, vertical = 8.dp).testTag("record-tab-${tab.id}"),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Text(tab.label, style = PhoneFonts.subheadline, color = if (on) palette.text else palette.secondary)
+                Text(tab.labelFor(names), style = PhoneFonts.subheadline, color = if (on) palette.text else palette.secondary)
                 tab.count?.let { Text(it.toString(), style = PhoneFonts.mono, color = palette.muted) }
             }
         }
@@ -454,7 +461,7 @@ private fun InfoContent(session: PhoneSession, task: PhoneTask, now: Double, ope
         task.filing?.takeIf { task.status == "open" }?.let { filing ->
             Fact(PhoneMessages.`phoneRecordWhy`(), "task-record-why") {
                 Text(filing.why.ifEmpty { PhoneMessages.`phoneRecordNoReason`() }, style = PhoneFonts.callout, color = palette.text)
-                Text(filing.verdict?.let { PhoneMessages.`phoneRecordFirstMateVerdict`(`verdict` = it) } ?: PhoneMessages.`phoneRecordFirstMatePending`(),
+                Text(filing.verdict?.let { savedNames.filingVerdict(it) } ?: PhoneMessages.`phoneRecordFirstMatePending`(),
                     style = PhoneFonts.callout, color = palette.muted)
             }
         }
@@ -495,7 +502,7 @@ private fun InfoContent(session: PhoneSession, task: PhoneTask, now: Double, ope
         }
         facts.plan?.takeIf { it.items.isNotEmpty() }?.let { plan -> Progress(plan, task.id, now) }
         FactStrip(task, facts, now)
-        PhoneRecord.more(task)?.let { more ->
+        PhoneRecord.more(task, savedNames)?.let { more ->
             Fold(PhoneMessages.`phoneRecordMore`(), preview = more.preview, tag = "task-record-more") {
                 for (fact in more.facts) {
                     Fact(fact.term, "task-record-more-${fact.id}") {
@@ -647,7 +654,7 @@ private fun WordsFold(task: PhoneTask, now: Double) {
     task.filing?.takeIf { task.status != "open" }?.let { filing ->
         Fact(PhoneMessages.`phoneRecordWhyFiled`(), "task-record-why-filed") {
             Text(filing.why.ifEmpty { PhoneMessages.`phoneRecordNoReason`() }, style = PhoneFonts.callout, color = palette.secondary)
-            if (!closed) Text(filing.verdict?.let { PhoneMessages.`phoneRecordFirstMateVerdict`(`verdict` = it) } ?: PhoneMessages.`phoneRecordFirstMatePending`(),
+            if (!closed) Text(filing.verdict?.let { savedNames.filingVerdict(it) } ?: PhoneMessages.`phoneRecordFirstMatePending`(),
                 style = PhoneFonts.callout, color = palette.muted)
         }
     }
@@ -802,7 +809,7 @@ private fun CrewContent(session: PhoneSession, taskId: String, crew: PhoneCrew?,
         for (line in crew.lines) {
             Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2), modifier = Modifier.testTag("crew-line-${line.kind}")) {
                 if (line.kind == "sent" && line.from != "captain") {
-                    Text(if (line.from == "firstmate") PhoneRecordWords.crewFirstmate else PhoneRecordWords.crewApp, style = PhoneFonts.caption, color = palette.muted)
+                    Text(if (line.from == "firstmate") savedNames.firstMateWord else PhoneRecordWords.crewApp, style = PhoneFonts.caption, color = palette.muted)
                 }
                 if (line.sending) {
                     Text(PhoneMessages.`phoneCommonSendingEllipsis`(), style = PhoneFonts.micro, color = palette.muted, modifier = Modifier.testTag("crew-sending"))

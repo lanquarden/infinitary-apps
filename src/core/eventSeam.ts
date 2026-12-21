@@ -1,3 +1,4 @@
+import type { DisplayNames } from "@shared/displayNames";
 import type { FmEvent } from "@shared/events";
 import { feedLineFrom, feedRunOf } from "@shared/feed";
 import type { CoreEventSink } from "./events";
@@ -41,9 +42,11 @@ export function createEventSeam(options: {
   sharing: Pick<SharingService, "record">;
   /** What each crewmate is writing now, for its Crewmate tab. */
   crewLive: Pick<CrewLiveText, "apply">;
+  /** The names saved at authoring time, for role labels in new feed lines. */
+  names?: () => DisplayNames;
   emit: CoreEventSink;
 }): EventSeam {
-  const { tasks, activity, sharing, crewLive, emit } = options;
+  const { tasks, activity, sharing, crewLive, names, emit } = options;
   let observeEvent: (event: FmEvent) => void = () => {};
   let hearPresentation: (event: FmEvent) => void = () => {};
   let crewmateStarted: (taskId: string) => void = () => {};
@@ -71,7 +74,8 @@ export function createEventSeam(options: {
     // Crew changes only; streaming deltas must not scan the task table, and
     // a task write asks through its own change (`WorkPresentation`).
     hearPresentation(event);
-    const line = feedLineFrom(event);
+    // Feed lines read the saved names lazily, only when their words name a role.
+    const line = feedLineFrom(event, names);
     const run = feedRunOf(event);
     if (run && runLine?.id === run.id) {
       if (run.withdrawn) {

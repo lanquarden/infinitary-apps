@@ -916,7 +916,7 @@ export class TaskTurns {
       text: string;
       actor: "crewmate" | "firstmate";
       /** Who wrote it when not the card's author (docs/card-threads.md, "Shared cards"). */
-      contributor?: { taskId?: string; label: string };
+      contributor?: { taskId?: string; taskKey?: string; label: string };
     },
   ): void {
     const at = this.writer.now();

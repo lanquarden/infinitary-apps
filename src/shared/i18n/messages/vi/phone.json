@@ -421,6 +421,7 @@
   "phoneRecordFactRunsOn": "Chạy trên",
   "phoneRecordFirstMatePending": "Thuyền phó của bạn chưa đưa ra nhận định.",
   "phoneRecordFirstMateVerdict": "Thuyền phó: {verdict}",
+  "phoneRecordFirstMateVerdictNamed": "{name}: {verdict}",
   "phoneRecordFoldFiled": "Lý do đưa vào kho chờ",
   "phoneRecordFoldFiledMessages": {
     "plural": "count",
@@ -618,6 +619,7 @@
   "phoneSceneComputerFallback": "Máy tính",
   "phoneSceneHint": "Vuốt để duyệt. Shift-Command-C bắt đầu duyệt thủy thủ đoàn; các phím mũi tên để di chuyển góc nhìn. Tab chọn một thủy thủ, Space mở tác vụ của họ và Escape dừng duyệt.",
   "phoneSceneLabel": "Khung cảnh thủy thủ đoàn",
+  "phoneSceneLabelNamed": "Khung cảnh {name}",
   "phoneSceneNotBrowsing": "Không duyệt",
   "phoneSceneProgramParts": {
     "plural": "count",

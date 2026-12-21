@@ -1,8 +1,9 @@
-import * as m from "@shared/i18n/messages.generated";
+import { crewFirstmateLabel } from "@shared/displayNames";
 import type { Theme } from "@shared/preferences";
 import type React from "react";
 import { useCallback, useEffect, useRef } from "react";
 import { useThemeColorsDrawn } from "../app/colorTheme";
+import { useSavedNames } from "../app/savedNames";
 import { readLiveVoiceLevel } from "../voice/liveVoiceLevel";
 import { crewMeteors } from "./crew/meteors";
 import { crewRush } from "./crew/rush";
@@ -101,6 +102,7 @@ export function Firstmate({
   theme,
   style,
 }: FirstmateProps) {
+  const names = useSavedNames();
   const ref = useRef<HTMLCanvasElement>(null);
   const pointerSetupRef = useRef(resolvePointerSetup(followPointer));
   pointerSetupRef.current = resolvePointerSetup(followPointer);
@@ -286,7 +288,7 @@ export function Firstmate({
       drawnRef.current = drawn;
       // The state name stays current while nothing can be seen: it is the
       // signal, not the paint.
-      const label = m.crewFirstmateLabel({ state: snap.state });
+      const label = crewFirstmateLabel(names, snap.state);
       if (canvas.getAttribute("aria-label") !== label) canvas.setAttribute("aria-label", label);
       if (!paint) {
         // A stopped loop steps again where the state changes on its own, such
@@ -310,7 +312,7 @@ export function Firstmate({
       );
       pictureRef.current = true;
     },
-    size,
+    `${size}:${names.captain ?? ""}:${names.firstMate ?? ""}:${names.crewmate ?? ""}:${names.crewTogether ?? ""}`,
     { followsCards: true },
   );
 
@@ -395,7 +397,7 @@ export function Firstmate({
     <canvas
       ref={ref}
       role="img"
-      aria-label={m.crewFirstmateLabel({ state: "idle" })}
+      aria-label={crewFirstmateLabel(names, "idle")}
       style={{ width: size, height: size, display: "block", ...style }}
     />
   );

@@ -52,6 +52,8 @@ object PhoneContract {
     const val ownThemesWorked = "own-themes-worked"
     const val crewGrouping = "crew-grouping"
     const val crewGroupingNone = "crew-grouping-none"
+    const val savedNames = "saved-names"
+    const val contributorTaskKey = "contributor-task-key"
     const val automationSeveralTimes = "automation-several-times"
     const val automationPreviewRule = "automation-preview-rule"
     const val projectFileRules = "project-file-rules"
@@ -203,6 +205,7 @@ enum class PhoneRequest(val raw: String) {
     `callCard`("inf:call:card"),
     `callEnd`("inf:call:end"),
     `crewGrouping`("inf:settings:crew-grouping:get"),
+    `savedNames`("inf:settings:saved-names:get"),
     `ownThemes`("inf:settings:own-themes:get"),
     `sentPicture`("inf:pictures:sent"),
     `firstRun`("inf:app:first-run"),

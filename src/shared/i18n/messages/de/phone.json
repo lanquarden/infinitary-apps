@@ -432,6 +432,7 @@
   "phoneRecordFactRunsOn": "Läuft auf",
   "phoneRecordFirstMatePending": "Dein erster Offizier hat sich noch nicht geäußert.",
   "phoneRecordFirstMateVerdict": "Erster Offizier: {verdict}",
+  "phoneRecordFirstMateVerdictNamed": "{name}: {verdict}",
   "phoneRecordFoldFiled": "Warum sie abgelegt wurde",
   "phoneRecordFoldFiledMessages": {
     "plural": "count",
@@ -637,6 +638,7 @@
   "phoneSceneComputerFallback": "Computer",
   "phoneSceneHint": "Wische zum Durchblättern. Umschalt-Befehl-C startet das Durchblättern der Crew, die Pfeiltasten verschieben die Ansicht. Tab wählt ein Crewmitglied aus, die Leertaste öffnet seine Aufgabe und Esc beendet das Durchblättern.",
   "phoneSceneLabel": "Crew-Szene",
+  "phoneSceneLabelNamed": "{name}-Szene",
   "phoneSceneNotBrowsing": "Nicht am Durchblättern",
   "phoneSceneProgramParts": {
     "plural": "count",

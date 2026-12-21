@@ -1088,6 +1088,9 @@
     </plurals>
     <string name="cardConsentUsesLine">Использует %1$s: %2$s</string>
     <string name="cardConsentUsesWhy">Зачем, по собственным словам: «%1$s»</string>
+    <string name="cardContributorCrewmateNamedOn">%2$s в %1$s</string>
+    <string name="cardContributorCrewmateOn">член экипажа в %1$s</string>
+    <string name="cardContributorFirstMate">ваш старпом</string>
     <string name="cardCreditsKeepWaiting">Ждать дальше</string>
     <string name="cardCrewRefusedHeld">Пока вы не возобновите этот аккаунт, новая работа команды на нём не начнётся, а уже идущая работа команды будет ждать. Приостановить или удалить аккаунт по-прежнему можно в Настройках.</string>
     <string name="cardCrewRefusedKeep">Оставить удержанным</string>
@@ -1362,6 +1365,7 @@
     <string name="cardRecordSpend">Расходы</string>
     <string name="cardRecordStillStarting">Всё ещё запускается. Можно продолжать работу.</string>
     <string name="cardRecordVerdict">Старпом: %1$s</string>
+    <string name="cardRecordVerdictNamed">%1$s: %2$s</string>
     <string name="cardRecordWaitsOn">Ждёт</string>
     <string name="cardRecordWhy">Зачем</string>
     <string name="cardRecordYouSaid">Вы сказали</string>
@@ -1606,6 +1610,7 @@
     <string name="cardThreadNewCount">новых: %1$s</string>
     <string name="cardThreadNoAnswer">нет ответа</string>
     <string name="cardThreadNoComment">Без комментария</string>
+    <string name="cardThreadPutAsideWayOn">Отложите карточку, чтобы продолжить; она вернётся, когда придёт ответ.</string>
     <string name="cardThreadReplyField">Ответить на эту карточку</string>
     <string name="cardThreadRevisedBy">Изменено: %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Изменено: %1$s, после закрытия карточки</string>
@@ -1619,9 +1624,21 @@
     </plurals>
     <string name="cardThreadSettingsNote">Отправлено автору как контекст. Ответ никогда не одобряет начало работы.</string>
     <string name="cardThreadSettingsSent">Настройки, отправленные с вашим ответом в %1$s</string>
+    <string name="cardThreadWaitAuthor">Сохранено. %2$s ещё не ответил. %1$s</string>
+    <string name="cardThreadWaitBackground">Сохранено. %2$s ждёт завершения фоновой работы, а затем ответит. %1$s</string>
+    <string name="cardThreadWaitChecks">Сохранено. %2$s ждёт завершения проверок, а затем ответит. %1$s</string>
+    <string name="cardThreadWaitFinishing">Сохранено. %2$s завершает задачу, а затем ответит. %1$s</string>
+    <string name="cardThreadWaitHeadroomNoReset">Сохранено, ещё не отправлено: лимит вашего тарифа %1$s%3$s исчерпан. Сообщение само уйдёт %4$s, когда лимит сбросится. %2$s</string>
+    <string name="cardThreadWaitHeadroomReset">Сохранено, ещё не отправлено: лимит вашего тарифа %1$s%4$s исчерпан, %2$s. Тогда сообщение само уйдёт %5$s. %3$s</string>
+    <string name="cardThreadWaitHeld">Сохранено, ещё не отправлено: работа на паузе, пока не сбросится лимит тарифа. Тогда сообщение само уйдёт %2$s. %1$s</string>
     <string name="cardThreadWaitModelCredits">Сохранено, ещё не отправлено: модели этой задачи нужно дополнительное использование по вашему тарифу %1$s, а оно исчерпано. Сообщение уйдёт само, как только в дополнительном использовании снова появится место или тариф сбросится, — его получит %2$s.</string>
+    <string name="cardThreadWaitRefused">Сохранено, ещё не отправлено: %1$s отклоняет этот вход%3$s. Сообщение уйдёт %4$s, когда вы войдёте в другой аккаунт %1$s%3$s или обновите %1$s. %2$s</string>
+    <string name="cardThreadWaitResetsAt">сбрасывается в %1$s</string>
+    <string name="cardThreadWaitResetsDay">сбрасывается %1$s</string>
     <string name="cardThreadWaitReworkAuthor">Ответ получен. %1$s ещё обновляет эту карточку под новую версию, и она вернётся к вам, когда это будет сделано.</string>
     <string name="cardThreadWaitReworkChecks">Ответ получен. На новой версии выполняются проверки, и эта карточка вернётся к вам, когда они закончатся.</string>
+    <string name="cardThreadWaitSignedOut">Сохранено, ещё не отправлено: %1$s просит снова войти в аккаунт%2$s. Войдите в Настройках, в разделе «Интеллект», и сообщение уйдёт %3$s.</string>
+    <string name="cardThreadWaitSooner">Чтобы продолжить раньше, попросите старпома перевести работу на другую модель.</string>
     <string name="cardThreadWhoCaptain">Вы</string>
     <string name="cardThreadWhoCrewmate">Экипаж</string>
     <string name="cardThreadWhoFirstmate">Старпом</string>
@@ -1954,11 +1971,13 @@
     <string name="correctionOfferYourCorrection">Ваша поправка</string>
     <string name="crewAPart">Часть</string>
     <string name="crewFirstmateLabel">Старпом — %1$s</string>
+    <string name="crewFirstmateLabelNamed">%1$s — %2$s</string>
     <string name="crewLabelReview">Ревью: %1$s</string>
     <string name="crewLabels">Подписи экипажа</string>
     <string name="crewNextComputers">Следующие компьютеры</string>
     <string name="crewNextProjects">Следующие проекты</string>
     <string name="crewOrbitLabel">Экипаж — работают: %2$s, свободны: %1$s</string>
+    <string name="crewOrbitLabelNamed">%2$s — работают: %3$s, свободны: %1$s</string>
     <string name="crewOutOfReach">Вне досягаемости</string>
     <string name="crewPartsCount">Завершено: %1$s, выполняется: %2$s, ждёт: %3$s</string>
     <string name="crewPreviousComputers">Предыдущие компьютеры</string>
@@ -2540,11 +2559,18 @@
     <string name="feedBuiltInPlace">Собрана прямо в папке</string>
     <string name="feedByCaptain">Капитан ·\u0020</string>
     <string name="feedByCaptainInPanel">Капитан, в панели %1$s ·\u0020</string>
+    <string name="feedByCaptainInPanelNamed">%1$s, в панели %2$s ·\u0020</string>
+    <string name="feedByCaptainNamed">%1$s ·\u0020</string>
     <string name="feedByFirstMate">Старпом ·\u0020</string>
+    <string name="feedByFirstMateNamed">%1$s ·\u0020</string>
     <string name="feedCaptainImage">Капитан: изображение</string>
+    <string name="feedCaptainImageNamed">%1$s: изображение</string>
     <string name="feedCaptainSaid">Капитан: %1$s</string>
+    <string name="feedCaptainSaidNamed">%1$s: %2$s</string>
     <string name="feedCaptainSet">Капитан · %1$s</string>
     <string name="feedCaptainSetInPanel">Капитан, в панели %1$s · %2$s</string>
+    <string name="feedCaptainSetInPanelNamed">%1$s, в панели %2$s · %3$s</string>
+    <string name="feedCaptainSetNamed">%1$s · %2$s</string>
     <string name="feedCareQuick">Быстро</string>
     <string name="feedCareReviewed">Тщательно</string>
     <string name="feedCareStandard">Стандартно</string>
@@ -2603,9 +2629,12 @@
     <string name="feedFirstMateMovedKeptConversation">Старпом перешёл на %2$s (%1$s); его разговор сохраняется.</string>
     <string name="feedFirstMateMovedNewConversation">Старпом перешёл на %2$s (%1$s); там он начнёт новый разговор.</string>
     <string name="feedFirstMateProblem">Старпом · проблема: %1$s</string>
+    <string name="feedFirstMateProblemNamed">%1$s · проблема: %2$s</string>
     <string name="feedFirstMateRenewedInstructions">Инструкции старпома изменились, поэтому он продолжает в новом разговоре на %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Старпом: %1$s</string>
+    <string name="feedFirstMateSaidNamed">%1$s: %2$s</string>
     <string name="feedFirstMateSet">Старпом · %1$s</string>
+    <string name="feedFirstMateSetNamed">%1$s · %2$s</string>
     <string name="feedFirstmateStepFiled">Записано для вашего старпома после слияния %1$s, как было указано в его карточке слияния</string>
     <string name="feedFirstmateStepFiledWhy">Записано для вашего старпома после слияния %1$s, как было указано в его карточке слияния: %2$s</string>
     <string name="feedGuidanceKeepsPlace">Ваше слияние «%1$s» сохранено, и его изменение остаётся на своём месте. Оно будет слито, как только член экипажа скажет, что ваши новые слова оставляют одобренную работу как есть.</string>
@@ -2621,6 +2650,7 @@
     <string name="feedNoChecksRecorded">Проект %1$s · не запускает проверок пул-реквестов — это выяснил член экипажа задачи %2$s. Его изменения сливаются без ожидания проверок.</string>
     <string name="feedNoted">Заметка: %1$s</string>
     <string name="feedPersonalized">Старпом · персонализация: %1$s</string>
+    <string name="feedPersonalizedNamed">%1$s · персонализация: %2$s</string>
     <string name="feedProblem">Проблема: %1$s</string>
     <string name="feedProblemFirstMateTold">что-то пошло не так — ваш старпом в курсе</string>
     <string name="feedProblemNamedFirstMateTold">%1$s — ваш старпом в курсе</string>
@@ -2639,6 +2669,7 @@
     <string name="feedPullOpened">Пул-реквест открыт</string>
     <string name="feedReleased">Выпущена вне этой задачи</string>
     <string name="feedRemembered">Старпом · запомнил: %1$s</string>
+    <string name="feedRememberedNamed">%1$s · запомнил: %2$s</string>
     <plurals name="feedRepairsCapped">
         <item quantity="one">%1$s попытка исправления не помогла пройти проверки — ваш старпом спросит вас, что делать</item>
         <item quantity="few">%1$s попытки исправления не помогли пройти проверки — ваш старпом спросит вас, что делать</item>
@@ -3577,6 +3608,9 @@
         <item quantity="many">Ещё %1$s предложенных моделей без уровня</item>
         <item quantity="other">Ещё %1$s предложенные модели без уровня</item>
     </plurals>
+    <string name="namesCrewmate">Член экипажа</string>
+    <string name="namesCrewmateNumbered">%1$s %2$s</string>
+    <string name="namesFirstMate">Старпом</string>
     <string name="noticeAskInProject">%1$s · %2$s</string>
     <string name="noticeReadyToMerge">Готово к слиянию</string>
     <string name="noticeReply">Ответ</string>
@@ -4410,6 +4444,7 @@
     <string name="phoneRecordFactRunsOn">Работает на</string>
     <string name="phoneRecordFirstMatePending">Ваш старпом пока ничего не сказал.</string>
     <string name="phoneRecordFirstMateVerdict">Старпом: %1$s</string>
+    <string name="phoneRecordFirstMateVerdictNamed">%1$s: %2$s</string>
     <string name="phoneRecordFoldFiled">Почему её отложили в бэклог</string>
     <plurals name="phoneRecordFoldFiledMessages">
         <item quantity="one">Почему её отложили в бэклог и ваше %1$s сообщение</item>
@@ -4623,6 +4658,7 @@
     <string name="phoneSceneComputerFallback">Компьютер</string>
     <string name="phoneSceneHint">Смахивайте, чтобы просматривать. Shift-Command-C включает просмотр экипажа, клавиши со стрелками сдвигают вид. Tab выбирает члена экипажа, Space открывает его задачу, а Escape завершает просмотр.</string>
     <string name="phoneSceneLabel">Сцена экипажа</string>
+    <string name="phoneSceneLabelNamed">Сцена: %1$s</string>
     <string name="phoneSceneNotBrowsing">Просмотр выключен</string>
     <plurals name="phoneSceneProgramParts">
         <item quantity="one">Программа, %1$s часть в работе</item>
@@ -9044,7 +9080,9 @@
     <string name="shellGateFreshCheckPending">Проверка…</string>
     <string name="shellGateFreshCheckTitle">Чтобы начать, проверьте %1$s ещё раз</string>
     <string name="shellGateHomeTitle">Добро пожаловать на борт Infinitary, капитан</string>
+    <string name="shellGateHomeTitleNamed">Добро пожаловать на борт Infinitary, %1$s</string>
     <string name="shellGateIntro">Я ваш старпом. Я помогу вам управлять остальным экипажем.</string>
+    <string name="shellGateIntroNamed">Я %1$s. Я помогу вам управлять остальным экипажем.</string>
     <string name="shellGateMoveLater">Позже вы сможете перенести меня на другой компьютер в разделе Настройки → Устройства.</string>
     <string name="shellGateRecoveryTitle">Настройте старпома на этом компьютере</string>
     <string name="shellGateRunLine">Подключите подписку для старпома на компьютере %1$s. Вход выполняется отсюда.</string>

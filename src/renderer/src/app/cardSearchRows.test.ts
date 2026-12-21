@@ -94,3 +94,21 @@ it("omits a visible card that its author ended", () => {
   });
   expect(cardSearchRows({ ...shell, cards: [ended] }, "installer", () => ({}))).toEqual([]);
 });
+
+it("keeps the localized role word as a search alias after a saved name replaces the author label", () => {
+  const saved = { crewmate: "Leonor" };
+  const expected = [
+    {
+      cardId: "shown",
+      label: "Review offline sync before release",
+      context: "Desktop client · APP-37 · Shown",
+      refusal: null,
+    },
+  ];
+  expect(cardSearchRows(shell, "app-37 OFFLINE client crewmate", releaseFacts, saved)).toEqual(
+    expected,
+  );
+  expect(cardSearchRows(shell, "app-37 offline client leonor", releaseFacts, saved)).toEqual(
+    expected,
+  );
+});

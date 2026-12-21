@@ -239,15 +239,16 @@ object PhoneRecord {
         data object activity : Tab
         data object crewmate : Tab
 
-        val label: String
-            get() = when (this) {
-                info -> PhoneRecordWords.info
-                timeline -> PhoneMessages.taskTabTimeline()
-                is cards -> PhoneRecordWords.cards
-                is files -> PhoneMessages.taskTabFiles()
-                activity -> PhoneRecordWords.activity
-                crewmate -> PhoneRecordWords.crewmate
-            }
+        /** The tab's word; the Crewmate tab takes the saved singular name when set. */
+        fun labelFor(names: PhoneSavedNames): String = when (this) {
+            info -> PhoneRecordWords.info
+            timeline -> PhoneMessages.taskTabTimeline()
+            is cards -> PhoneRecordWords.cards
+            is files -> PhoneMessages.taskTabFiles()
+            activity -> PhoneRecordWords.activity
+            crewmate -> names.crewmateWord
+        }
+        val label: String get() = labelFor(PhoneSavedNames())
         val id: String
             get() = when (this) {
                 info -> "info"
@@ -529,15 +530,16 @@ object PhoneRecord {
         )
 
     /** The record's one closed More row: the crewmate, the branch and the task's policies with where each came from. */
-    fun more(task: PhoneTask): More? {
+    fun more(task: PhoneTask, names: PhoneSavedNames = PhoneSavedNames()): More? {
         val facts = mutableListOf<Fact>()
         fun fact(id: String, term: String, value: String, source: String? = null) {
             facts += Fact(id, term, value, source?.let { PhoneRecordWords.policySource[it] ?: it })
         }
         if (task.deliverable == "operation") fact("deliverable", PhoneMessages.phoneRecordFactResult(), PhoneMessages.phoneRecordFactOperation())
         task.assignee?.let { assignee ->
+            val label = names.assigneeLabel(assignee)
             fact("crewmate", PhoneMessages.phoneRecordFactCrewmate(),
-                task.modelLabel?.let { PhoneMessages.phoneRecordFactCrewmateOn(crewmate = assignee, model = it) } ?: assignee)
+                task.modelLabel?.let { PhoneMessages.phoneRecordFactCrewmateOn(crewmate = label, model = it) } ?: label)
         }
         task.repo?.branch?.takeIf { it.isNotEmpty() }?.let { fact("branch", PhoneMessages.phoneRecordFactBranch(), it) }
         task.repo?.into?.takeIf { it.isNotEmpty() }?.let { fact("into", PhoneMessages.recordFactGoesInto(), it) }

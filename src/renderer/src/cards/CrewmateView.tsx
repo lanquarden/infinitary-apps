@@ -8,6 +8,7 @@ import {
   elapsedWords,
   CREWMATE_WORDS as WORDS,
 } from "@shared/crewTranscript";
+import { crewmateSurfaceLabel } from "@shared/displayNames";
 import * as m from "@shared/i18n/messages.generated";
 import { isSafeCardHref } from "@shared/linkify";
 import { messagePicturesGo, picturesBytes, toTurnFile } from "@shared/pictureSets";
@@ -20,6 +21,7 @@ import { ComposerNoticeView } from "../app/ComposerNotice";
 import { picturesRefusal, takesAnyFiles, takesPictureSets } from "../app/composer";
 import { useDictationField } from "../app/dictationField";
 import { useCommandKeys } from "../app/keyHints";
+import { useSavedNames } from "../app/savedNames";
 import { useShellStore } from "../app/store";
 import { useModelNames } from "../app/useModelNames";
 import { VoiceNotice } from "../app/VoiceNotice";
@@ -600,6 +602,8 @@ export function CrewmateView({
   dock?: BrowserDock;
 }) {
   const { value: detail, failures } = useTaskRead<TaskDetail>("tasks.detail", taskId);
+  const names = useSavedNames();
+  const surfaceLabel = crewmateSurfaceLabel(names, detail?.assignee);
   const { value: transcript, failures: transcriptFailures } = useTaskRead<CrewTranscript>(
     "tasks.crewmate",
     taskId,
@@ -701,7 +705,7 @@ export function CrewmateView({
           aria-keyshortcuts={foldKeys["aria-keyshortcuts"]}
           onClick={(event) => dock.onToggle(true, event.detail === 0)}
         >
-          <span data-thread-cue-who="">{m.cardCrewmateSurface()}</span>
+          <span data-thread-cue-who="">{surfaceLabel}</span>
           <span data-thread-cue-said="" title={preview || undefined}>
             {preview}
           </span>
@@ -771,13 +775,9 @@ export function CrewmateView({
   );
   if (dock) {
     return (
-      <section
-        data-browser-crew=""
-        className="fm-crew-browser"
-        aria-label={m.cardCrewmateSurface()}
-      >
+      <section data-browser-crew="" className="fm-crew-browser" aria-label={surfaceLabel}>
         <div className="fm-crew-browser-head">
-          {m.cardCrewmateSurface()}
+          {surfaceLabel}
           <IconButton
             label={m.cardThreadCollapse()}
             {...foldKeys}
@@ -798,7 +798,7 @@ export function CrewmateView({
       ref={surface}
       data-task-crewmate={taskId}
       data-crew-state={state}
-      aria-label={m.cardCrewmateSurface()}
+      aria-label={surfaceLabel}
       style={SURFACE}
     >
       <RecordPaneChrome

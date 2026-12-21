@@ -221,7 +221,7 @@ describe("CardService", () => {
       [
         "crewmate",
         "Right is cheaper.",
-        { actor: "crewmate", taskId: "t2", label: `the crewmate on ${other}` },
+        { actor: "crewmate", taskId: "t2", taskKey: other, label: `the crewmate on ${other}` },
       ],
       ["crewmate", "Left is safer.", undefined],
     ]);

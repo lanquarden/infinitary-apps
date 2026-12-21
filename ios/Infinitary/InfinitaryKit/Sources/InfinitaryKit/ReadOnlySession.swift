@@ -162,6 +162,11 @@ import Observation
     /// heard at the welcome or in a look push; nil until heard. A device that has not chosen its own starts from it,
     /// once (`PhoneCrewGrouping`); this device's choice is never sent to the computer.
     public private(set) var crewGrouping: String?
+    /// The home's optional names for the person, first mate and crew (docs/saved-names.md), read at each
+    /// reach and in each push; the local role words while none are saved or an older home answers neither.
+    public private(set) var savedNames = PhoneSavedNames()
+    /// Whether the computer lists `saved-names`, so this phone reads its saved names and hears their pushes.
+    public private(set) var homeReadsSavedNames = false
     /// Whether the computer answers its grouping, so the phone's Appearance offers its own choice.
     public private(set) var homeGroupsCrew = false
     /// Whether the computer counts a saved interval rule's preview from that rule's own next run when the phone names
@@ -900,6 +905,16 @@ import Observation
         }
     }
 
+    /// Reads the home's saved display names at each reach; the `inf:settings:saved-names` push carries each change.
+    private func readSavedNames() {
+        guard homeReadsSavedNames, contact == "in-reach" else { return }
+        Task { [weak self] in
+            guard let value = try? await self?.request(.savedNames, as: PhoneJSON.self), let self,
+                  self.homeReadsSavedNames else { return }
+            self.savedNames = PhoneSavedNames(value)
+        }
+    }
+
     /// Reads every open card's draft, once the cards are read at each welcome and whenever a card or opening arrives.
     private func readDrafts() {
         guard homeKeepsDrafts, contact == "in-reach" else { return }
@@ -1226,7 +1241,7 @@ import Observation
                         PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts, PhoneContract.settingsCurrent,
                         PhoneContract.choiceAttachments, PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown,
                         PhoneContract.removalNotice,
-                        PhoneContract.crewGrouping, PhoneContract.crewGroupingNone, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
+                        PhoneContract.crewGrouping, PhoneContract.crewGroupingNone, PhoneContract.savedNames, PhoneContract.contributorTaskKey, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
                         PhoneContract.sentFiles, PhoneContract.planStepsInBody, PhoneContract.projectFileRules,
                         PhoneContract.integrationUseOn,
                         PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
@@ -1393,6 +1408,8 @@ import Observation
             homeGroupsCrew = homeChanges.contains(PhoneContract.crewGrouping)
             homePreviewsRule = homeChanges.contains(PhoneContract.automationPreviewRule)
             if !homeGroupsCrew { crewGrouping = nil }
+            homeReadsSavedNames = homeChanges.contains(PhoneContract.savedNames)
+            if !homeReadsSavedNames { savedNames = PhoneSavedNames() }
             homeWorksOutOwnThemes = homeChanges.contains(PhoneContract.ownThemesWorked)
             homeTakesPushes = homeChanges.contains(PhoneContract.phonePush)
             homeTakesReports = homeChanges.contains(PhoneContract.outputReport)
@@ -1530,6 +1547,10 @@ import Observation
                let look = (frame["payload"] as? [String: Any])?["appearance"] as? [String: Any] {
                 crewGrouping = look["crewGrouping"] as? String ?? "computer"
             }
+            if homeReadsSavedNames, frame["channel"] as? String == "inf:settings:saved-names",
+               let payload = frame["payload"], let value = try? PhoneJSON.read(payload) {
+                savedNames = PhoneSavedNames(value)
+            }
             // Saving, changing or removing an own theme changes the look; a replay ends in the welcome's own read.
             if !replayed, homeWorksOutOwnThemes, frame["channel"] as? String == "inf:shell:preferences" {
                 Task { [weak self] in try? await self?.readOwnThemes() }
@@ -1659,7 +1680,7 @@ import Observation
         if reached { reachRoute() }
         contact = "in-reach"
         if missed { missed = false; returns += 1 }
-        if reached { reaches += 1; onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping()
+        if reached { reaches += 1; onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping(); readSavedNames()
             if resyncOnReach { resyncOnReach = false; onPanelResync?(); for page in readPages.values { page.resync() } }
             conversationReadable = true; readStrip()
             if let id = openOnReach { openOnReach = nil; openCard(id) }

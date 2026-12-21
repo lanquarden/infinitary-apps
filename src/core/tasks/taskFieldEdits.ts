@@ -1,5 +1,6 @@
 import { DECISION_CARDS_ENGLISH, decisionCardsFor } from "@shared/decisionCards";
 import { fixedHoldWords } from "@shared/holds";
+import { said } from "@shared/i18n/said";
 import { placementRequirementsSchema } from "@shared/placement";
 import { reasoningWordInEnglish } from "@shared/reasoning";
 import { tagExpressionRefusal } from "@shared/tagExpression";
@@ -46,6 +47,7 @@ export type TaskFieldEditContext = {
     | "repoOf"
     | "isClosed"
     | "capture"
+    | "savedNames"
   >;
 };
 
@@ -699,6 +701,9 @@ export function updateTaskFields(
       if (ref) recordReference(writer, writer.mustGet(id), kind, ref, target, actor, at);
       else writer.references.delete(id, kind);
     }
+    // A verdict names its author as they were called when it was written:
+    // the saved fact keeps later renames from relabeling past Activity.
+    const verdictName = update.verdict ? service.savedNames()?.firstMate : undefined;
     writer.addEvent({
       taskId: id,
       at,
@@ -714,7 +719,14 @@ export function updateTaskFields(
               journal: true,
             }
           : {}),
-        ...(update.verdict ? { ledger: "verdict" } : {}),
+        ...(update.verdict
+          ? {
+              ledger: "verdict",
+              said: verdictName
+                ? said("feedFirstMateSaidNamed", { name: verdictName, text: update.verdict })
+                : said("feedFirstMateSaid", { text: update.verdict }),
+            }
+          : {}),
         news: true,
       },
       feed: Boolean(update.verdict || patch.policies || patch.runsOn),

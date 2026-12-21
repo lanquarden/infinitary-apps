@@ -443,6 +443,7 @@
   "phoneRecordFactRunsOn": "S’exécute sur",
   "phoneRecordFirstMatePending": "Votre second ne s’est pas encore prononcé.",
   "phoneRecordFirstMateVerdict": "Second : {verdict}",
+  "phoneRecordFirstMateVerdictNamed": "{name} : {verdict}",
   "phoneRecordFoldFiled": "Pourquoi elle a été classée",
   "phoneRecordFoldFiledMessages": {
     "plural": "count",
@@ -656,6 +657,7 @@
   "phoneSceneComputerFallback": "Ordinateur",
   "phoneSceneHint": "Balayez pour parcourir. Maj-Commande-C lance le parcours de l’équipage ; les touches fléchées le déplacent. Tab sélectionne un équipier, Espace ouvre sa tâche, et Échap arrête le parcours.",
   "phoneSceneLabel": "Scène de l’équipage",
+  "phoneSceneLabelNamed": "Scène de {name}",
   "phoneSceneNotBrowsing": "Pas de parcours",
   "phoneSceneProgramParts": {
     "plural": "count",

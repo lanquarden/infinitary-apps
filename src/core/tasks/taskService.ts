@@ -1,5 +1,6 @@
 import type { ChangeRecord } from "@shared/change";
 import { type DecisionCards, decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
+import type { DisplayNames } from "@shared/displayNames";
 import type { OverridableHold } from "@shared/holds";
 import type { ReasoningChoice } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
@@ -293,6 +294,8 @@ export type TaskServiceOptions = {
     get(id: string): (PolicyRepo & Partial<Pick<RepoView, "name" | "origin">>) | undefined;
   };
   now?: () => number;
+  /** The names saved at authoring time, for role labels a new event records. */
+  names?: () => DisplayNames;
   /**
    * Dev boot assertion (design section 5): the migrated record columns
    * SQLite could not make NOT NULL are checked here instead. On in a dev
@@ -1034,6 +1037,11 @@ export class TaskService {
       return record;
     });
     return run();
+  }
+
+  /** The names saved at authoring time, for role labels a new event records. */
+  savedNames(): DisplayNames {
+    return this.options.names?.();
   }
 
   /** A repository by id, as the project settings hold it now. */

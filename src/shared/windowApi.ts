@@ -1102,6 +1102,7 @@ export type FirstmateApi = {
     /** Optional names for the person, first mate and crew (docs/saved-names.md). */
     getSavedNames: () => Promise<SavedNames>;
     setSavedNames: (patch: SavedNamesPatch) => Promise<SavedNames>;
+    onSavedNames: (listener: (names: SavedNames) => void) => () => void;
     /** Where long conversations summarize (Settings → Intelligence; INF-6693). */
     getSummaryPoint: () => Promise<SummaryPointView>;
     setSummaryPoint: (point: SummaryPoint) => Promise<SummaryPointView>;

@@ -421,6 +421,7 @@
   "phoneRecordFactRunsOn": "執行於",
   "phoneRecordFirstMatePending": "你的大副還沒表示意見。",
   "phoneRecordFirstMateVerdict": "大副：{verdict}",
+  "phoneRecordFirstMateVerdictNamed": "{name}：{verdict}",
   "phoneRecordFoldFiled": "排入的原因",
   "phoneRecordFoldFiledMessages": {
     "plural": "count",
@@ -618,6 +619,7 @@
   "phoneSceneComputerFallback": "電腦",
   "phoneSceneHint": "滑動即可瀏覽。Shift-Command-C 開始瀏覽船員，方向鍵可平移畫面。Tab 選取船員，空白鍵開啟它的任務，Escape 停止瀏覽。",
   "phoneSceneLabel": "船員場景",
+  "phoneSceneLabelNamed": "{name} 場景",
   "phoneSceneNotBrowsing": "未在瀏覽",
   "phoneSceneProgramParts": {
     "plural": "count",

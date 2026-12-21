@@ -1,11 +1,13 @@
 {
   "crewAPart": "一个部分",
   "crewFirstmateLabel": "大副 - {state}",
+  "crewFirstmateLabelNamed": "{name} - {state}",
   "crewLabelReview": "审查：{name}",
   "crewLabels": "船员标签",
   "crewNextComputers": "下一组电脑",
   "crewNextProjects": "下一组项目",
   "crewOrbitLabel": "船员 - {working} 个工作中，{idle} 个空闲",
+  "crewOrbitLabelNamed": "{name} - {working} 个工作中，{idle} 个空闲",
   "crewOutOfReach": "无法联系",
   "crewPartsCount": "{finished} 个已完成，{running} 个运行中，{waiting} 个等待中",
   "crewPreviousComputers": "上一组电脑",

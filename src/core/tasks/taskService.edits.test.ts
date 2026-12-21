@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { seedProject } from "../workspace/seedProject";
 import { seedTask } from "./seedTask";
+import { taskFeedLine } from "./taskFeed";
 import { TaskService } from "./taskService";
 
 /**
@@ -340,5 +341,29 @@ describe("moving work that names its own branch", () => {
         "into is checked in the repository the task is in, so it cannot be set in the same update as a move; move the task first, then set into.",
       );
     expect(tasks.get("hotfix")).toEqual(cleared);
+  });
+});
+
+describe("a task verdict's saved author", () => {
+  it("keeps the first mate name saved with each verdict rather than relabeling past Activity", () => {
+    const db = freshDatabase();
+    let names: { firstMate?: string } = { firstMate: "Manolo" };
+    const tasks = new TaskService({ db, strict: true, names: () => names });
+    try {
+      seedTask(tasks, { id: "build", title: "Build the export", status: "queued" });
+      tasks.updateFields("build", { verdict: "Listo" }, "firstmate");
+      names = {};
+      tasks.updateFields("build", { verdict: "Revisado" }, "firstmate");
+      const record = tasks.get("build");
+      if (!record) throw new Error("build missing");
+      const verdicts = tasks.timeline("build").filter((entry) => entry.data?.ledger === "verdict");
+      expect(verdicts).toHaveLength(2);
+      const [saved, cleared] = verdicts;
+      if (!saved || !cleared) throw new Error("verdict rows missing");
+      expect(taskFeedLine(record, saved)?.text).toBe("Manolo: Listo");
+      expect(taskFeedLine(record, cleared)?.text).toBe("First mate: Revisado");
+    } finally {
+      db.close();
+    }
   });
 });

@@ -1040,6 +1040,9 @@
     </plurals>
     <string name="cardConsentUsesLine">Utilise %1$s : %2$s</string>
     <string name="cardConsentUsesWhy">Pourquoi, selon lui : « %1$s »</string>
+    <string name="cardContributorCrewmateNamedOn">%2$s sur %1$s</string>
+    <string name="cardContributorCrewmateOn">l’équipier sur %1$s</string>
+    <string name="cardContributorFirstMate">votre second</string>
     <string name="cardCreditsKeepWaiting">Continuer d\'attendre</string>
     <string name="cardCrewRefusedHeld">Aucun nouveau travail de l’équipage ne démarre sur ce compte, et celui qui y tourne déjà attend, tant que vous ne le reprenez pas. Mettre en pause ou retirer le compte reste dans les Réglages.</string>
     <string name="cardCrewRefusedKeep">Le garder en attente</string>
@@ -1302,6 +1305,7 @@
     <string name="cardRecordSpend">Dépense</string>
     <string name="cardRecordStillStarting">Démarrage en cours. Vous pouvez continuer à travailler.</string>
     <string name="cardRecordVerdict">Second : %1$s</string>
+    <string name="cardRecordVerdictNamed">%1$s : %2$s</string>
     <string name="cardRecordWaitsOn">Attend</string>
     <string name="cardRecordWhy">Pourquoi</string>
     <string name="cardRecordYouSaid">Vous avez dit</string>
@@ -1534,6 +1538,7 @@
     <string name="cardThreadNewCount">%1$s nouveaux</string>
     <string name="cardThreadNoAnswer">aucune réponse</string>
     <string name="cardThreadNoComment">Aucun commentaire</string>
+    <string name="cardThreadPutAsideWayOn">Mettez la carte de côté pour continuer ; elle revient quand la réponse arrive.</string>
     <string name="cardThreadReplyField">Répondre à cette carte</string>
     <string name="cardThreadRevisedBy">Révisée par %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Révisée par %1$s, après la fermeture de la carte</string>
@@ -1546,9 +1551,21 @@
     </plurals>
     <string name="cardThreadSettingsNote">Envoyés à l’auteur comme contexte. Une réponse n’autorise jamais à construire.</string>
     <string name="cardThreadSettingsSent">Réglages envoyés avec votre réponse à %1$s</string>
+    <string name="cardThreadWaitAuthor">Enregistré. %2$s n’a pas encore répondu. %1$s</string>
+    <string name="cardThreadWaitBackground">Enregistré. %2$s attend la fin de son travail en arrière-plan, puis répond. %1$s</string>
+    <string name="cardThreadWaitChecks">Enregistré. %2$s attend la fin des vérifications, puis répond. %1$s</string>
+    <string name="cardThreadWaitFinishing">Enregistré. %2$s termine la tâche, puis répond. %1$s</string>
+    <string name="cardThreadWaitHeadroomNoReset">Enregistré, pas encore envoyé : l’allocation de votre forfait %1$s%3$s est épuisée. Il partira vers %4$s dès qu’elle se rétablit, tout seul. %2$s</string>
+    <string name="cardThreadWaitHeadroomReset">Enregistré, pas encore envoyé : l’allocation de votre forfait %1$s%4$s est épuisée et %2$s. Il partira alors vers %5$s, tout seul. %3$s</string>
+    <string name="cardThreadWaitHeld">Enregistré, pas encore envoyé : le travail est en pause jusqu’au rétablissement de l’allocation de son forfait. Il partira alors vers %2$s, tout seul. %1$s</string>
     <string name="cardThreadWaitModelCredits">Enregistré, pas encore envoyé : le modèle de cette tâche a besoin d’utilisation supplémentaire sur votre forfait %1$s, et elle est épuisée. Le message part tout seul vers %2$s dès que l’utilisation supplémentaire a de nouveau de la marge ou que le forfait se réinitialise.</string>
+    <string name="cardThreadWaitRefused">Enregistré, pas encore envoyé : %1$s refuse cette connexion%3$s. Il partira vers %4$s dès que vous vous connectez à un autre compte %1$s%3$s ou mettez %1$s à jour. %2$s</string>
+    <string name="cardThreadWaitResetsAt">se rétablit à %1$s</string>
+    <string name="cardThreadWaitResetsDay">se rétablit %1$s</string>
     <string name="cardThreadWaitReworkAuthor">Réponse donnée. %1$s met encore cette carte à jour pour la nouvelle version, et elle vous revient quand c’est fait.</string>
     <string name="cardThreadWaitReworkChecks">Réponse donnée. Les vérifications sont en cours sur la nouvelle version, et cette carte vous revient quand elles se terminent.</string>
+    <string name="cardThreadWaitSignedOut">Enregistré, pas encore envoyé : %1$s vous demande de vous reconnecter%2$s. Connectez-vous dans Réglages, sous Intelligence, et il partira vers %3$s.</string>
+    <string name="cardThreadWaitSooner">Pour continuer plus tôt, demandez à votre second de déplacer le travail sur un autre modèle.</string>
     <string name="cardThreadWhoCaptain">vous</string>
     <string name="cardThreadWhoCrewmate">équipier</string>
     <string name="cardThreadWhoFirstmate">second</string>
@@ -1880,11 +1897,13 @@
     <string name="correctionOfferYourCorrection">Votre correction</string>
     <string name="crewAPart">Une partie</string>
     <string name="crewFirstmateLabel">Second – %1$s</string>
+    <string name="crewFirstmateLabelNamed">%1$s – %2$s</string>
     <string name="crewLabelReview">Revue : %1$s</string>
     <string name="crewLabels">Étiquettes de l’équipage</string>
     <string name="crewNextComputers">Ordinateurs suivants</string>
     <string name="crewNextProjects">Projets suivants</string>
     <string name="crewOrbitLabel">Équipage – %2$s au travail, %1$s au repos</string>
+    <string name="crewOrbitLabelNamed">%2$s – %3$s au travail, %1$s au repos</string>
     <string name="crewOutOfReach">Hors de portée</string>
     <string name="crewPartsCount">%1$s terminées, %2$s en cours, %3$s en attente</string>
     <string name="crewPreviousComputers">Ordinateurs précédents</string>
@@ -2454,11 +2473,18 @@
     <string name="feedBuiltInPlace">Construite sur place</string>
     <string name="feedByCaptain">Capitaine ·\u0020</string>
     <string name="feedByCaptainInPanel">Capitaine, dans le panneau %1$s ·\u0020</string>
+    <string name="feedByCaptainInPanelNamed">%1$s, dans le panneau %2$s ·\u0020</string>
+    <string name="feedByCaptainNamed">%1$s ·\u0020</string>
     <string name="feedByFirstMate">Second ·\u0020</string>
+    <string name="feedByFirstMateNamed">%1$s ·\u0020</string>
     <string name="feedCaptainImage">Capitaine : image</string>
+    <string name="feedCaptainImageNamed">%1$s : image</string>
     <string name="feedCaptainSaid">Capitaine : %1$s</string>
+    <string name="feedCaptainSaidNamed">%1$s : %2$s</string>
     <string name="feedCaptainSet">Capitaine · %1$s</string>
     <string name="feedCaptainSetInPanel">Capitaine, dans le panneau %1$s · %2$s</string>
+    <string name="feedCaptainSetInPanelNamed">%1$s, dans le panneau %2$s · %3$s</string>
+    <string name="feedCaptainSetNamed">%1$s · %2$s</string>
     <string name="feedCareQuick">Rapide</string>
     <string name="feedCareReviewed">Minutieux</string>
     <string name="feedCareStandard">Par défaut</string>
@@ -2516,9 +2542,12 @@
     <string name="feedFirstMateMovedKeptConversation">Votre second est passé à %2$s (%1$s) ; il garde sa conversation.</string>
     <string name="feedFirstMateMovedNewConversation">Votre second est passé à %2$s (%1$s) ; il y commence une nouvelle conversation.</string>
     <string name="feedFirstMateProblem">Second · problème : %1$s</string>
+    <string name="feedFirstMateProblemNamed">%1$s · problème : %2$s</string>
     <string name="feedFirstMateRenewedInstructions">Les instructions de votre second ont changé ; il continue donc dans une nouvelle conversation sur %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Second : %1$s</string>
+    <string name="feedFirstMateSaidNamed">%1$s : %2$s</string>
     <string name="feedFirstMateSet">Second · %1$s</string>
+    <string name="feedFirstMateSetNamed">%1$s · %2$s</string>
     <string name="feedFirstmateStepFiled">Enregistrée pour votre second quand %1$s a été fusionnée, comme sa carte de fusion l’indiquait</string>
     <string name="feedFirstmateStepFiledWhy">Enregistrée pour votre second quand %1$s a été fusionnée, comme sa carte de fusion l’indiquait : %2$s</string>
     <string name="feedGuidanceKeepsPlace">Ta fusion de « %1$s » est conservée, et sa modification garde sa place. Elle sera fusionnée dès que son équipier dira que tes nouveaux mots laissent le travail approuvé tel quel.</string>
@@ -2534,6 +2563,7 @@
     <string name="feedNoChecksRecorded">Projet %1$s · n’exécute aucune vérification de demande de tirage, comme l’a constaté l’équipier de %2$s. Ses modifications sont fusionnées sans attendre de vérifications.</string>
     <string name="feedNoted">Noté : %1$s</string>
     <string name="feedPersonalized">Second · personnalisé : %1$s</string>
+    <string name="feedPersonalizedNamed">%1$s · personnalisé : %2$s</string>
     <string name="feedProblem">Problème : %1$s</string>
     <string name="feedProblemFirstMateTold">un problème est survenu – votre second est prévenu</string>
     <string name="feedProblemNamedFirstMateTold">%1$s – votre second est prévenu</string>
@@ -2552,6 +2582,7 @@
     <string name="feedPullOpened">Demande de tirage ouverte</string>
     <string name="feedReleased">Publiée en dehors de cette tâche</string>
     <string name="feedRemembered">Second · retenu : %1$s</string>
+    <string name="feedRememberedNamed">%1$s · retenu : %2$s</string>
     <plurals name="feedRepairsCapped">
         <item quantity="one">%1$s réparation n’a pas suffi à faire réussir les vérifications – votre second va vous demander quoi faire</item>
         <item quantity="many">%1$s réparations n’ont pas suffi à faire réussir les vérifications – votre second va vous demander quoi faire</item>
@@ -3463,6 +3494,9 @@
         <item quantity="many">%1$s autres modèles proposés n’ont aucun niveau</item>
         <item quantity="other">%1$s autres modèles proposés n’ont aucun niveau</item>
     </plurals>
+    <string name="namesCrewmate">Équipier</string>
+    <string name="namesCrewmateNumbered">%1$s %2$s</string>
+    <string name="namesFirstMate">Second</string>
     <string name="noticeAskInProject">%1$s · %2$s</string>
     <string name="noticeReadyToMerge">Prêt à fusionner</string>
     <string name="noticeReply">Réponse</string>
@@ -4272,6 +4306,7 @@
     <string name="phoneRecordFactRunsOn">S’exécute sur</string>
     <string name="phoneRecordFirstMatePending">Votre second ne s’est pas encore prononcé.</string>
     <string name="phoneRecordFirstMateVerdict">Second : %1$s</string>
+    <string name="phoneRecordFirstMateVerdictNamed">%1$s : %2$s</string>
     <string name="phoneRecordFoldFiled">Pourquoi elle a été classée</string>
     <plurals name="phoneRecordFoldFiledMessages">
         <item quantity="one">Pourquoi elle a été classée et votre message (%1$s)</item>
@@ -4477,6 +4512,7 @@
     <string name="phoneSceneComputerFallback">Ordinateur</string>
     <string name="phoneSceneHint">Balayez pour parcourir. Maj-Commande-C lance le parcours de l’équipage ; les touches fléchées le déplacent. Tab sélectionne un équipier, Espace ouvre sa tâche, et Échap arrête le parcours.</string>
     <string name="phoneSceneLabel">Scène de l’équipage</string>
+    <string name="phoneSceneLabelNamed">Scène de %1$s</string>
     <string name="phoneSceneNotBrowsing">Pas de parcours</string>
     <plurals name="phoneSceneProgramParts">
         <item quantity="one">Programme, %1$s partie en cours</item>
@@ -8773,7 +8809,9 @@
     <string name="shellGateFreshCheckPending">Vérification...</string>
     <string name="shellGateFreshCheckTitle">Vérifiez de nouveau %1$s pour commencer</string>
     <string name="shellGateHomeTitle">Bienvenue à bord d’Infinitary, capitaine</string>
+    <string name="shellGateHomeTitleNamed">Bienvenue à bord d’Infinitary, %1$s</string>
     <string name="shellGateIntro">Je suis votre second. Je vous aide à diriger le reste de l’équipage.</string>
+    <string name="shellGateIntroNamed">Je suis %1$s. Je vous aide à diriger le reste de l’équipage.</string>
     <string name="shellGateMoveLater">Vous pourrez me déplacer sur un autre ordinateur plus tard, dans Réglages → Appareils.</string>
     <string name="shellGateRecoveryTitle">Configurez votre second sur cet ordinateur</string>
     <string name="shellGateRunLine">Connectez-en un pour votre second sur %1$s. La connexion se fait depuis ici.</string>

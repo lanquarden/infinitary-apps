@@ -14,6 +14,7 @@ import { presentTask } from "@shared/taskWaiting";
 import { taskWaitStatus } from "@shared/taskWaits";
 import { RIGOR_LABELS } from "@shared/vocabulary";
 import { type ComponentProps, type RefObject, useEffect, useMemo, useRef, useState } from "react";
+import { useSavedNames } from "../app/savedNames";
 import { focusPanelCard } from "../app/shellCommands";
 import type { RecordView } from "../app/stack";
 import { useShellStore } from "../app/store";
@@ -193,7 +194,11 @@ export function RecordCard({
   const [frameDrawn, setFrameDrawn] = useState(false);
   const modelName = useModelNames();
   const knowledge = useKnowledgeHere();
-  const template = useMemo(() => recordTemplate(taskId, knowledge), [taskId, knowledge]);
+  const names = useSavedNames();
+  const template = useMemo(
+    () => recordTemplate(taskId, knowledge, names),
+    [taskId, knowledge, names],
+  );
 
   useEffect(() => {
     setDetail(null);

@@ -67,6 +67,11 @@ import { type StackHold, stackHold, stackHoldWords } from "./stackHold";
  * writer (`CardService.addMessage`), which holds the card for its answer.
  */
 
+/** The stored phrase an older host wrote for a crewmate's contributor row, before localized labels. */
+export function storedCrewmateContributorLabel(key: string): string {
+  return `the crewmate on ${key}`;
+}
+
 /**
  * Who is writing on a card (docs/card-threads.md, "Shared cards"): the
  * first mate, or a crewmate by its task. The host passes the caller it
@@ -160,6 +165,7 @@ export class CardThreads {
     const shown = this.stack.shown(cardId);
     const messages = this.host.cardStore.messages(cardId);
     if (!shown?.offerId) return { cardId, messages };
+    const shownOfferId = shown.offerId;
     const offers = this.host.cardStore
       .observations(cardId)
       .filter(
@@ -178,7 +184,7 @@ export class CardThreads {
         return {
           ...message,
           revisionShown: {
-            offerId: shown.offerId!,
+            offerId: shownOfferId,
             targets: resolveRevisionTargets(revision.targets, versions),
           },
         };
@@ -737,7 +743,12 @@ export class CardThreads {
   contributorOf(caller: CardCaller): CardContributor {
     if (caller.actor === "firstmate") return { actor: "firstmate", label: "your first mate" };
     const key = this.host.tasks.get(caller.taskId)?.key || caller.taskId;
-    return { actor: "crewmate", taskId: caller.taskId, label: `the crewmate on ${key}` };
+    return {
+      actor: "crewmate",
+      taskId: caller.taskId,
+      taskKey: key,
+      label: storedCrewmateContributorLabel(key),
+    };
   }
 
   /**
@@ -1170,6 +1181,7 @@ export class CardThreads {
           by: {
             actor: contributor.actor,
             ...(contributor.taskId ? { taskId: contributor.taskId } : {}),
+            ...(contributor.taskKey ? { taskKey: contributor.taskKey } : {}),
             label: contributor.label,
           },
           presented: shown !== undefined,

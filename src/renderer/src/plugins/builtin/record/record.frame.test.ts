@@ -1,3 +1,4 @@
+import type { DisplayNames } from "@shared/displayNames";
 import { placeThisComputer, recordPersonalNone } from "@shared/i18n/messages.generated";
 import type { RecordFact } from "@shared/recordFacts";
 import type { TaskActivityRow, TaskDetail, TaskEventView } from "@shared/tasks";
@@ -98,7 +99,9 @@ class Node {
   }
 }
 
-function mount(options: { knowledge?: boolean; state?: unknown; home?: string } = {}) {
+function mount(
+  options: { knowledge?: boolean; state?: unknown; home?: string; names?: DisplayNames } = {},
+) {
   const nodes = new Map<string, Node>();
   const node = (selector: string) => {
     if (!nodes.has(selector)) nodes.set(selector, new Node());
@@ -109,7 +112,7 @@ function mount(options: { knowledge?: boolean; state?: unknown; home?: string } 
   // And the record's words, as the window words them in English.
   node("[data-record]").setAttribute(
     "data-record-words",
-    JSON.stringify(recordWords(options.home)),
+    JSON.stringify(recordWords(options.home, options.names)),
   );
   const listeners = new Map<string, (value: unknown) => void>();
   /** Reads of other tasks' records (a parent the board does not list), by id. */
@@ -773,6 +776,16 @@ describe("compact task record frame", () => {
     expect(frame.node("note").hidden).toBe(true);
   });
 
+  it("shows saved names with braces literally in both role labels", () => {
+    const crewmate = "Ana {constructor}";
+    const firstmate = "Ana {toString}";
+    const frame = mount({ names: { crewmate, firstMate: firstmate } });
+    frame.push(task({ assignee: "crewmate 21" }));
+    expect(frame.node("facts").text()).toContain(`\u2068${crewmate}\u2069 21`);
+    frame.push(task({ assignee: "firstmate" }));
+    expect(frame.node("facts").text()).toContain(firstmate);
+  });
+
   it("paints stable fact identities independently of their displayed labels", () => {
     const frame = mount();
     frame.push(
@@ -802,13 +815,13 @@ describe("compact task record frame", () => {
           value.text(),
         ]),
     ).toEqual([
-      ["crewmate", "Crewmate", "crewmate 21 on GPT-6 Sol"],
+      ["crewmate", "Crewmate", "Crewmate 21 on GPT-6 Sol"],
       ["branch", "Branch", "fm/task-ab12"],
       ["delivery", "Delivery", "As a pull request · rigor: Default"],
     ]);
     expect(frame.node("more-preview").text()).toBe("branch · delivery");
     const facts = frame.node("facts").text();
-    expect(facts).toContain("Crewmate crewmate 21 on GPT-6 Sol");
+    expect(facts).toContain("Crewmate Crewmate 21 on GPT-6 Sol");
     expect(facts).toContain("Branch fm/task-ab12");
     expect(facts).toContain("Delivery As a pull request · rigor: Default");
     expect(facts).not.toContain("openai/gpt-6-sol");

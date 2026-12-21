@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { CUT_OFF_CLASSES } from "./authFailure";
 import * as m from "./i18n/messages.generated.ts";
+import { saidPartSchema } from "./i18n/said.ts";
 
 /**
  * The typed cut-off behind a paused-for-access posture, when one stands on
@@ -21,6 +22,12 @@ export const accountHoldSchema = z.object({
    * absent for this Mac's own.
    */
   where: z.string().optional(),
+  /**
+   * Where the account is as typed place words ("on Mac mini", "as Builder"),
+   * which a view words in its own language; `where` keeps the English words
+   * for an older view. Absent from an older home.
+   */
+  whereSaid: saidPartSchema.optional(),
 });
 export type AccountHold = z.infer<typeof accountHoldSchema>;
 

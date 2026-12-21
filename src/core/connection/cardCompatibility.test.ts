@@ -4,6 +4,7 @@ import { cardNavigationParts } from "@shared/cardParts";
 import {
   type CardAnswer,
   cardAnswerSchema,
+  cardContributorSchema,
   cardMessageSchema,
   cardSchema,
   cardThreadSchema,
@@ -27,6 +28,7 @@ import {
   pastCardFor,
   SENT_FILES,
   SENT_PICTURES,
+  threadAnswerFor,
   threadLinesFor,
   withoutFileKinds,
 } from "./cardCompatibility";
@@ -940,5 +942,103 @@ describe("what a card file's bytes said it is", () => {
   it("touches nothing else named kind, and hands back a value with no card file as it was", () => {
     const thread = { notes: [{ kind: "paragraph", excerpt: "The gauge reads 1.2 bar." }] };
     expect(withoutFileKinds(thread)).toBe(thread);
+  });
+});
+
+// contributor-task-key.md: a shared contributor's typed task key lets closed
+// work keep the saved crewmate word; an older strict contributor schema
+// refuses the field, so views without `contributor-task-key` get answers,
+// pushes and replay without it.
+describe("contributor task key compatibility", () => {
+  const contributor = {
+    actor: "crewmate" as const,
+    taskId: "t-closed",
+    taskKey: "APP-37",
+    label: "the crewmate on APP-37",
+  };
+  const value = cardThreadSchema.parse({
+    cardId: "card-saved-names",
+    messages: [
+      {
+        id: 1,
+        cardId: "card-saved-names",
+        who: "crewmate",
+        text: "Closed.",
+        at: 1,
+        contributor,
+      },
+    ],
+  });
+  const strictContributor = cardContributorSchema.omit({ taskKey: true }).strict();
+  const reads = {
+    updates: true,
+    ended: true,
+    annotations: true,
+    files: true,
+    fileOrigins: true,
+    fileKinds: true,
+    through: true,
+    skipped: true,
+    places: true,
+    liveReads: true,
+    answeredByCrewmate: true,
+    sent: true,
+    sentFiles: true,
+    planSteps: true,
+    fseventsd: true,
+    fseventsdAutomatic: true,
+    askedReplied: true,
+    modelEffort: true,
+    contributorTaskKey: false,
+  };
+  const lineReads = {
+    sharing: true,
+    annotations: true,
+    through: true,
+    skipped: true,
+    places: true,
+    sent: true,
+    sentFiles: true,
+    contributorTaskKey: false,
+  };
+
+  it("leaves the contributor task key out for an older reader and keeps it for one that lists contributor-task-key", () => {
+    expect(() => strictContributor.parse(value.messages[0]?.contributor)).toThrow();
+    const older = threadLinesFor(value, lineReads) as typeof value;
+    expect(strictContributor.parse(older.messages[0]?.contributor)).toEqual(
+      older.messages[0]?.contributor,
+    );
+    expect(older.messages[0]?.contributor).not.toHaveProperty("taskKey");
+    expect(threadLinesFor(value, { ...lineReads, contributorTaskKey: true })).toEqual(value);
+  });
+
+  it("does the same to a thread answer, a pushed thread and a replayed push", () => {
+    const answered = threadAnswerFor("inf:cards:thread", value, reads, true) as typeof value;
+    expect(answered.messages[0]?.contributor).toEqual({
+      actor: "crewmate",
+      taskId: "t-closed",
+      label: "the crewmate on APP-37",
+    });
+    expect(
+      threadAnswerFor("inf:cards:thread", value, { ...reads, contributorTaskKey: true }, true),
+    ).toEqual(value);
+    const entry = {
+      seq: 1,
+      channel: "inf:cards:thread",
+      frame: JSON.stringify({
+        t: "push",
+        seq: 1,
+        channel: "inf:cards:thread",
+        payload: value,
+      }),
+    };
+    const pushed = JSON.parse(cardPushFor(entry, OWN_SPELLING, reads)).payload as typeof value;
+    expect(pushed.messages[0]?.contributor).not.toHaveProperty("taskKey");
+    expect(strictContributor.parse(pushed.messages[0]?.contributor)).toEqual(
+      pushed.messages[0]?.contributor,
+    );
+    expect(
+      JSON.parse(cardPushFor(entry, OWN_SPELLING, { ...reads, contributorTaskKey: true })).payload,
+    ).toEqual(value);
   });
 });

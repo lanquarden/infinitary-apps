@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "68f0531d5b016c12"
   "#general":
-    "7bd7e01a5bd4c9df"
+    "0fe871c45da0972e"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -100,6 +100,7 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
 - **Nomes** salva nomes opcionais para você, seu imediato, um tripulante e toda a tripulação; deixe um campo em branco para manter o padrão.
   Antes de salvar, explica para onde os nomes viajam: seu imediato os compartilha entre seus computadores e celulares conectados, e eles chegam aos modelos que escrevem ou falam por você, incluindo tripulantes compatíveis e voz ao vivo; o Antigravity recebe só rótulos de tela; use apelidos se preferir privacidade.
   Nomes mudam como as pessoas aparecem no app, não a personalidade do seu imediato, permissões, descrições de papel nem mensagens passadas.
+  Nomes salvos substituem os rótulos curtos de papel, as saudações, os rótulos da animação da tripulação, a atividade e as linhas de autor dos cartões nos aplicativos de computador e celular; o substantivo comum “imediato” e os próprios papéis continuam iguais.
 
 Em um computador que sua organização gerencia, Geral também mostra **Definido pela sua organização**: o que a política dela desativa e de onde vem cada ajuste.
 Nada ali pode ser alterado no app; veja [Gerenciar o Infinitary na sua organização](/pt-br/manage-in-your-organization/).

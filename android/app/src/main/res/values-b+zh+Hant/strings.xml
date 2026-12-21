@@ -944,6 +944,9 @@
     </plurals>
     <string name="cardConsentUsesLine">使用 %1$s：%2$s</string>
     <string name="cardConsentUsesWhy">原因，用它自己的話說：「%1$s」</string>
+    <string name="cardContributorCrewmateNamedOn">%1$s 的%2$s</string>
+    <string name="cardContributorCrewmateOn">%1$s 的船員</string>
+    <string name="cardContributorFirstMate">你的大副</string>
     <string name="cardCreditsKeepWaiting">繼續等待</string>
     <string name="cardCrewRefusedHeld">在你恢復之前，這個帳戶不會開始新的乘組工作，已在其上的乘組工作也會等待。暫停或移除帳戶仍在設定中進行。</string>
     <string name="cardCrewRefusedKeep">繼續保留</string>
@@ -1182,6 +1185,7 @@
     <string name="cardRecordSpend">花費</string>
     <string name="cardRecordStillStarting">仍在啟動中。你可以繼續工作。</string>
     <string name="cardRecordVerdict">大副：%1$s</string>
+    <string name="cardRecordVerdictNamed">%1$s：%2$s</string>
     <string name="cardRecordWaitsOn">等待</string>
     <string name="cardRecordWhy">原因</string>
     <string name="cardRecordYouSaid">你說了</string>
@@ -1390,6 +1394,7 @@
     <string name="cardThreadNewCount">%1$s 則新訊息</string>
     <string name="cardThreadNoAnswer">沒有回答</string>
     <string name="cardThreadNoComment">沒有留言</string>
+    <string name="cardThreadPutAsideWayOn">把卡片放到一旁即可繼續；回答抵達後它會回來。</string>
     <string name="cardThreadReplyField">回覆這張卡片</string>
     <string name="cardThreadRevisedBy">由 %1$s 修改</string>
     <string name="cardThreadRevisedByAfterClose">由 %1$s 修改，於卡片關閉後</string>
@@ -1400,9 +1405,21 @@
     </plurals>
     <string name="cardThreadSettingsNote">已作為背景資訊送給作者。回覆絕不代表核准建置。</string>
     <string name="cardThreadSettingsSent">設定已在 %1$s 隨你的回覆送出</string>
+    <string name="cardThreadWaitAuthor">已儲存。%2$s 還沒有回答。%1$s</string>
+    <string name="cardThreadWaitBackground">已儲存。%2$s 正在等待背景工作結束，之後會回答。%1$s</string>
+    <string name="cardThreadWaitChecks">已儲存。%2$s 正在等待檢查結束，之後會回答。%1$s</string>
+    <string name="cardThreadWaitFinishing">已儲存。%2$s 正在完成任務，之後會回答。%1$s</string>
+    <string name="cardThreadWaitHeadroomNoReset">已儲存，尚未傳送：你 %1$s 方案的額度%3$s已用完。額度重設後會自動傳給 %4$s。%2$s</string>
+    <string name="cardThreadWaitHeadroomReset">已儲存，尚未傳送：你 %1$s 方案的額度%4$s已用完，%2$s。屆時會自動傳給 %5$s。%3$s</string>
+    <string name="cardThreadWaitHeld">已儲存，尚未傳送：工作會暫停到它方案的額度重設。屆時會自動傳給 %2$s。%1$s</string>
     <string name="cardThreadWaitModelCredits">已儲存，尚未傳送：這個任務的模型需要你 %1$s 方案的額外用量，而它已用完。額外用量重新有餘裕或方案重置後，它會自動傳給 %2$s。</string>
+    <string name="cardThreadWaitRefused">已儲存，尚未傳送：%1$s 拒絕了這次登入%3$s。你登入另一個 %1$s 帳號%3$s或更新 %1$s 後，就會傳給 %4$s。%2$s</string>
+    <string name="cardThreadWaitResetsAt">將在 %1$s 重設</string>
+    <string name="cardThreadWaitResetsDay">將在 %1$s 重設</string>
     <string name="cardThreadWaitReworkAuthor">已回答。%1$s 仍在為新版本更新這張卡片，完成後它會回到你面前。</string>
     <string name="cardThreadWaitReworkChecks">已回答。新版本的檢查執行中，檢查結束後這張卡片會回到你面前。</string>
+    <string name="cardThreadWaitSignedOut">已儲存，尚未傳送：%1$s 需要你重新登入%2$s。請在設定中的「智慧」裡登入，之後會傳給 %3$s。</string>
+    <string name="cardThreadWaitSooner">想更快繼續，請讓大副把工作換到另一個模型。</string>
     <string name="cardThreadWhoCaptain">你</string>
     <string name="cardThreadWhoCrewmate">船員</string>
     <string name="cardThreadWhoFirstmate">大副</string>
@@ -1732,11 +1749,13 @@
     <string name="correctionOfferYourCorrection">你的修正</string>
     <string name="crewAPart">一個部分</string>
     <string name="crewFirstmateLabel">大副 - %1$s</string>
+    <string name="crewFirstmateLabelNamed">%1$s - %2$s</string>
     <string name="crewLabelReview">審查：%1$s</string>
     <string name="crewLabels">船員標籤</string>
     <string name="crewNextComputers">下一組電腦</string>
     <string name="crewNextProjects">下一組專案</string>
     <string name="crewOrbitLabel">船員 - %2$s 位工作中，%1$s 位閒置</string>
+    <string name="crewOrbitLabelNamed">%2$s - %3$s 位工作中，%1$s 位閒置</string>
     <string name="crewOutOfReach">連絡不上</string>
     <string name="crewPartsCount">%1$s 個已完成，%2$s 個執行中，%3$s 個等待中</string>
     <string name="crewPreviousComputers">上一組電腦</string>
@@ -2282,11 +2301,18 @@
     <string name="feedBuiltInPlace">已就地建置</string>
     <string name="feedByCaptain">船長 ·\u0020</string>
     <string name="feedByCaptainInPanel">船長，在 %1$s 面板中 ·\u0020</string>
+    <string name="feedByCaptainInPanelNamed">%1$s，在 %2$s 面板中 ·\u0020</string>
+    <string name="feedByCaptainNamed">%1$s ·\u0020</string>
     <string name="feedByFirstMate">大副 ·\u0020</string>
+    <string name="feedByFirstMateNamed">%1$s ·\u0020</string>
     <string name="feedCaptainImage">船長：圖片</string>
+    <string name="feedCaptainImageNamed">%1$s：圖片</string>
     <string name="feedCaptainSaid">船長：%1$s</string>
+    <string name="feedCaptainSaidNamed">%1$s：%2$s</string>
     <string name="feedCaptainSet">船長 · %1$s</string>
     <string name="feedCaptainSetInPanel">船長，在 %1$s 面板中 · %2$s</string>
+    <string name="feedCaptainSetInPanelNamed">%1$s，在 %2$s 面板中 · %3$s</string>
+    <string name="feedCaptainSetNamed">%1$s · %2$s</string>
     <string name="feedCareQuick">快速</string>
     <string name="feedCareReviewed">謹慎</string>
     <string name="feedCareStandard">預設</string>
@@ -2342,9 +2368,12 @@
     <string name="feedFirstMateMovedKeptConversation">你的大副已換到 %2$s (%1$s)；它保留原來的對話。</string>
     <string name="feedFirstMateMovedNewConversation">你的大副已換到 %2$s (%1$s)；它會在那裡開始新對話。</string>
     <string name="feedFirstMateProblem">大副 · 問題：%1$s</string>
+    <string name="feedFirstMateProblemNamed">%1$s · 問題：%2$s</string>
     <string name="feedFirstMateRenewedInstructions">你的大副的指示已變更，所以它在 %2$s (%1$s) 上的新對話中繼續。</string>
     <string name="feedFirstMateSaid">大副：%1$s</string>
+    <string name="feedFirstMateSaidNamed">%1$s：%2$s</string>
     <string name="feedFirstMateSet">大副 · %1$s</string>
+    <string name="feedFirstMateSetNamed">%1$s · %2$s</string>
     <string name="feedFirstmateStepFiled">%1$s 合併時，依其合併卡片所列，記為大副的任務</string>
     <string name="feedFirstmateStepFiledWhy">%1$s 合併時，依其合併卡片所列，記為大副的任務：%2$s</string>
     <string name="feedGuidanceKeepsPlace">你對「%1$s」的合併仍然保留，它的變更也留在原位。等船員說你的新話不改變你核准的工作後，它就會合併。</string>
@@ -2360,6 +2389,7 @@
     <string name="feedNoChecksRecorded">專案 %1$s · 不執行 pull request 檢查，這是 %2$s 的船員發現的。它的變更不等檢查就會合併。</string>
     <string name="feedNoted">已記下：%1$s</string>
     <string name="feedPersonalized">大副 · 已個人化：%1$s</string>
+    <string name="feedPersonalizedNamed">%1$s · 已個人化：%2$s</string>
     <string name="feedProblem">問題：%1$s</string>
     <string name="feedProblemFirstMateTold">出了點問題，已告知你的大副</string>
     <string name="feedProblemNamedFirstMateTold">%1$s，已告知你的大副</string>
@@ -2378,6 +2408,7 @@
     <string name="feedPullOpened">已開啟 pull request</string>
     <string name="feedReleased">已在這項任務之外發布</string>
     <string name="feedRemembered">大副 · 已記住：%1$s</string>
+    <string name="feedRememberedNamed">%1$s · 已記住：%2$s</string>
     <plurals name="feedRepairsCapped">
         <item quantity="other">修正了 %1$s 次，檢查仍未通過，大副會問你接下來怎麼做</item>
     </plurals>
@@ -3235,6 +3266,9 @@
     <plurals name="modelWhyUnplaced">
         <item quantity="other">另有 %1$s 個提供的模型沒有等級</item>
     </plurals>
+    <string name="namesCrewmate">船員</string>
+    <string name="namesCrewmateNumbered">%1$s %2$s</string>
+    <string name="namesFirstMate">大副</string>
     <string name="noticeAskInProject">%1$s · %2$s</string>
     <string name="noticeReadyToMerge">可以合併</string>
     <string name="noticeReply">回覆</string>
@@ -3996,6 +4030,7 @@
     <string name="phoneRecordFactRunsOn">執行於</string>
     <string name="phoneRecordFirstMatePending">你的大副還沒表示意見。</string>
     <string name="phoneRecordFirstMateVerdict">大副：%1$s</string>
+    <string name="phoneRecordFirstMateVerdictNamed">%1$s：%2$s</string>
     <string name="phoneRecordFoldFiled">排入的原因</string>
     <plurals name="phoneRecordFoldFiledMessages">
         <item quantity="other">排入的原因，以及你的 %1$s 則訊息</item>
@@ -4185,6 +4220,7 @@
     <string name="phoneSceneComputerFallback">電腦</string>
     <string name="phoneSceneHint">滑動即可瀏覽。Shift-Command-C 開始瀏覽船員，方向鍵可平移畫面。Tab 選取船員，空白鍵開啟它的任務，Escape 停止瀏覽。</string>
     <string name="phoneSceneLabel">船員場景</string>
+    <string name="phoneSceneLabelNamed">%1$s 場景</string>
     <string name="phoneSceneNotBrowsing">未在瀏覽</string>
     <plurals name="phoneSceneProgramParts">
         <item quantity="other">程序，%1$s 個部分執行中</item>
@@ -8231,7 +8267,9 @@
     <string name="shellGateFreshCheckPending">檢查中…</string>
     <string name="shellGateFreshCheckTitle">再檢查一次 %1$s 即可開始</string>
     <string name="shellGateHomeTitle">歡迎登上 Infinitary，船長</string>
+    <string name="shellGateHomeTitleNamed">歡迎登上 Infinitary，%1$s</string>
     <string name="shellGateIntro">我是你的大副。我會幫你管理其他船員。</string>
+    <string name="shellGateIntroNamed">我是%1$s。我會幫你管理其他船員。</string>
     <string name="shellGateMoveLater">之後可以在「設定 → 裝置」中把我搬到另一台電腦。</string>
     <string name="shellGateRecoveryTitle">在這台電腦上設定你的大副</string>
     <string name="shellGateRunLine">在 %1$s 上為你的大副連結一個方案。登入會從這裡進行。</string>
