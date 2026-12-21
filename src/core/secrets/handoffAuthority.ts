@@ -137,12 +137,13 @@ export function verifyHandoffGrant(
 
 /**
  * The opt-in protected approval authority for a custom-profile headless home
- * (docs/secrets.md, "Protected approval handoff"). It keeps its enrolled
- * devices, caller and broker trust roots, sealed signing key and decision
- * journal in an isolated directory behind custody; it never sees a secret
- * value and never reads an agent's request as instructions. Every operation
- * runs in one writer turn, journals before committing or delivering, and
- * fails closed on an uncertain write, expiry or tampered state.
+ * (docs/secrets.md, "Protected approval handoff"). It keeps caller and broker
+ * trust roots, its sealed signing key and decision journal in an isolated
+ * directory behind custody, and reads current enrolled devices from the
+ * supplied directory; it never sees a secret value and never reads an agent's
+ * request as instructions. Every operation runs in one writer turn, journals
+ * before committing or delivering, and fails closed on an uncertain write,
+ * expiry or tampered state.
  */
 export class HandoffAuthority {
   readonly home: string;

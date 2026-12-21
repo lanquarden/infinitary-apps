@@ -252,8 +252,8 @@ function parseHead(text: string): Head | undefined {
 }
 
 /**
- * The isolated handoff store: one authority record (devices, trust roots and
- * the authority's sealed signing key), one MAC-chained decision journal, and
+ * The isolated handoff store: one authority record (caller and broker trust
+ * roots and the authority's sealed signing key), one MAC-chained decision journal, and
  * one custody head that covers both. Every append syncs the journal line and
  * then moves the head in custody; a changed or rolled-back file, a missing
  * root beside stored data, or a locked/unavailable custody refuses to open.
