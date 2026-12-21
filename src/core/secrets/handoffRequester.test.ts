@@ -4,6 +4,7 @@ import {
   handoffClaimMessage,
   handoffContextMessage,
   handoffControlMessage,
+  handoffDenyMessage,
   handoffGrantMessage,
   handoffRequestSchema,
   handoffStatusMessage,
@@ -166,6 +167,31 @@ describe("protected approval handoff trusted context", () => {
       ok: false,
       why: "authentication",
     });
+
+    let resolvePending: (value: HandoffAuthenticatedCaller | undefined) => void = () => {};
+    const pendingAuth = new Promise<HandoffAuthenticatedCaller | undefined>((resolve) => {
+      resolvePending = resolve;
+    });
+    const closing = await HandoffRequesterHost.open({
+      custody: disposableCustody(),
+      initialize: { home: HOME },
+      authenticate: () => pendingAuth,
+      now: () => NOW,
+    });
+    expect(closing.state).toBe("open");
+    if (closing.state !== "open") throw new Error("closing host did not open");
+    const pendingPrepare = closing.host.prepare({
+      credential: "owner-channel",
+      agent: { reason: "read the pilot field" },
+    });
+    closing.host.close();
+    resolvePending({ home: HOME, owner: OWNER, task: TASK, caller: CALLER, role: "owner" });
+    expect(await pendingPrepare).toEqual({ ok: false, why: "identity" });
+    expect(await closing.host.prepare({ credential: "owner-channel", agent: {} })).toEqual({
+      ok: false,
+      why: "identity",
+    });
+
     const reopened = await HandoffRequesterHost.open({
       custody,
       authenticate: authenticatedFor(HOME),
@@ -487,6 +513,17 @@ describe("protected approval handoff trusted context", () => {
     );
     expect(handoffApprovalsMessage("approving-device", NOW)).toBe(
       "infinitary-handoff-approvals/1\ndevice:approving-device\nat:1800000000000",
+    );
+    expect(
+      handoffDenyMessage(
+        "approving-device",
+        1,
+        "vector-request-0000000001",
+        "e9f243fae9355d4d50b27d00a1347d4a58b67d4b6351a3190bd9cccb50dc1fb2",
+        NOW,
+      ),
+    ).toBe(
+      "infinitary-handoff-deny/1\ndevice:approving-device\ngeneration:1\nrequest:vector-request-0000000001\ndigest:e9f243fae9355d4d50b27d00a1347d4a58b67d4b6351a3190bd9cccb50dc1fb2\nat:1800000000000",
     );
     expect(
       handoffGrantMessage({

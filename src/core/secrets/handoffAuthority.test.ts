@@ -6,7 +6,8 @@ import {
   randomUUID,
   sign as signing,
 } from "node:crypto";
-import { readFile, rm, writeFile } from "node:fs/promises";
+import { chmodSync } from "node:fs";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   type HandoffCallerContext,
@@ -15,6 +16,7 @@ import {
   handoffClaimMessage,
   handoffContextMessage,
   handoffControlMessage,
+  handoffDenyMessage,
   handoffRequestSchema,
   handoffStatusMessage,
   handoffSubmitMessage,
@@ -37,7 +39,12 @@ import {
   verifyHandoffGrant,
 } from "./handoffAuthority";
 import { generateP256, signP256 } from "./handoffCrypto";
-import { HandoffDeviceFlow, handoffDevicesFromProtected } from "./handoffDeviceFlow";
+import {
+  type HandoffConfirmationChoice,
+  type HandoffConfirmationPrompt,
+  HandoffDeviceFlow,
+  handoffDevicesFromProtected,
+} from "./handoffDeviceFlow";
 import { buildHandoffRequest, HandoffRequesterHost } from "./handoffRequester";
 import { handoffRequestDigest } from "./handoffStore";
 import { ProtectedSecrets } from "./protected";
@@ -754,6 +761,8 @@ describe("protected approval handoff authority", () => {
     expect(await reopened.authority.status(statusQuery(world, submitted.request.request))).toEqual({
       state: "delivered",
     });
+    await world.authority.close();
+    expect(await openWorld(world)).toEqual({ state: "busy" });
     await reopened.authority.close();
   });
 
@@ -880,7 +889,7 @@ describe("protected approval handoff authority", () => {
       expect(await openWorld(malformed)).toEqual({ state: "tampered" });
     }
 
-    for (const loss of ["root", "authority-head", "journal"] as const) {
+    for (const loss of ["root", "authority-head", "journal", "record"] as const) {
       const damaged = await makeWorld();
       const damagedRequest = await submit(damaged, { request: randomUUID() });
       const damagedView = (await viewsFor(damaged, damaged.p256)).find(
@@ -893,6 +902,7 @@ describe("protected approval handoff authority", () => {
         ),
       ).toMatchObject({ state: "approved" });
       if (loss === "journal") await rm(join(damaged.dir, "handoff-journal.jsonl"));
+      else if (loss === "record") await rm(join(damaged.dir, "handoff-authority.json"));
       else damaged.custody.slots.delete(loss);
       expect(
         await damaged.authority.claim(
@@ -903,7 +913,79 @@ describe("protected approval handoff authority", () => {
         await expect(readFile(join(damaged.dir, "handoff-journal.jsonl"))).rejects.toThrow();
       } else {
         expect(await journalText(damaged.dir)).not.toContain('"kind":"delivered"');
+        if (loss === "record") {
+          await expect(readFile(join(damaged.dir, "handoff-authority.json"))).rejects.toThrow();
+        }
       }
+    }
+
+    const sameLength = await makeWorld();
+    const sameLengthRequest = await submit(sameLength, { request: randomUUID() });
+    const sameLengthView = (await viewsFor(sameLength, sameLength.p256)).find(
+      (one) => one.request === sameLengthRequest.request.request,
+    );
+    expect(
+      await sameLength.authority.approve(
+        sameLengthRequest.request.request,
+        decisionFor(sameLength, sameLength.p256, sameLengthView),
+      ),
+    ).toMatchObject({ state: "approved" });
+    const sameLengthPath = join(sameLength.dir, "handoff-journal.jsonl");
+    const journalBefore = await readFile(sameLengthPath, "utf8");
+    const journalDamaged = journalBefore.replace(
+      "onepassword.pilot.password",
+      "onepassword.other.password",
+    );
+    expect(journalDamaged.length).toBe(journalBefore.length);
+    await writeFile(sameLengthPath, journalDamaged);
+    expect(
+      await sameLength.authority.claim(
+        claimEnvelope(sameLength, sameLengthRequest.request.request, sameLengthRequest.digest),
+      ),
+    ).toEqual({ state: "tampered" });
+    expect(await readFile(sameLengthPath, "utf8")).toBe(journalDamaged);
+    expect(await readFile(sameLengthPath, "utf8")).not.toContain('"kind":"delivered"');
+
+    const recordDamaged = await makeWorld();
+    const recordDamagedRequest = await submit(recordDamaged, { request: randomUUID() });
+    const recordDamagedView = (await viewsFor(recordDamaged, recordDamaged.p256)).find(
+      (one) => one.request === recordDamagedRequest.request.request,
+    );
+    expect(
+      await recordDamaged.authority.approve(
+        recordDamagedRequest.request.request,
+        decisionFor(recordDamaged, recordDamaged.p256, recordDamagedView),
+      ),
+    ).toMatchObject({ state: "approved" });
+    const recordPathDamaged = join(recordDamaged.dir, "handoff-authority.json");
+    const recordBefore = await readFile(recordPathDamaged, "utf8");
+    const recordAfter = recordBefore.replace("Lorena", "Other!");
+    expect(recordAfter.length).toBe(recordBefore.length);
+    await writeFile(recordPathDamaged, recordAfter);
+    expect(
+      await recordDamaged.authority.claim(
+        claimEnvelope(
+          recordDamaged,
+          recordDamagedRequest.request.request,
+          recordDamagedRequest.digest,
+        ),
+      ),
+    ).toEqual({ state: "tampered" });
+    expect(await journalText(recordDamaged.dir)).not.toContain('"kind":"delivered"');
+
+    const blockedDir = scratchDir("handoff-lock-error-");
+    await mkdir(blockedDir, { recursive: true });
+    chmodSync(blockedDir, 0o500);
+    try {
+      expect(
+        await HandoffAuthority.open({
+          dir: blockedDir,
+          custody: disposableCustody(),
+          devices: () => [],
+        }),
+      ).toEqual({ state: "unavailable" });
+    } finally {
+      chmodSync(blockedDir, 0o700);
     }
   });
 
@@ -1027,7 +1109,7 @@ describe("protected approval handoff authority", () => {
     expect(await openWorld(world)).toEqual({ state: "tampered" });
   });
 
-  it("connects current device enrollment, one-use confirmation, denial and removal to the protected device flow", async () => {
+  it("connects current device enrollment, exact-use confirmation, denial and removal to the protected device flow", async () => {
     const protectedOwner = await ProtectedSecrets.open({
       dir: scratchDir("handoff-protected-"),
       custody: disposableCustody(),
@@ -1045,17 +1127,38 @@ describe("protected approval handoff authority", () => {
       paired: "paired-phone",
     };
     const world = await makeWorld({ deviceDirectory: handoffDevicesFromProtected(protectedOwner) });
-    const flow = new HandoffDeviceFlow(
-      world.authority,
-      {
-        device: device.device,
-        generation: device.generation,
-        sign: (message) => signP256(deviceKeys.privateKey, message),
+    let signQueryCalls = 0;
+    let signDecisionCalls = 0;
+    const signerFor = (generation: number) => ({
+      device: device.device,
+      generation,
+      signQuery: (message: string) => {
+        signQueryCalls += 1;
+        return signP256(deviceKeys.privateKey, message);
       },
-      () => world.clock.now,
-    );
+      signDecision: (message: string) => {
+        signDecisionCalls += 1;
+        return signP256(deviceKeys.privateKey, message);
+      },
+    });
+    let nextChoice: HandoffConfirmationChoice = "allow";
+    const prompts: HandoffConfirmationPrompt[] = [];
+    const confirmation = {
+      present: (prompt: HandoffConfirmationPrompt) => {
+        prompts.push(prompt);
+        return nextChoice;
+      },
+    };
+    const flow = new HandoffDeviceFlow({
+      channel: world.authority,
+      device: signerFor(1),
+      confirmation,
+      now: () => world.clock.now,
+    });
     const beforeEnrollment = await submit(world, { request: randomUUID() });
     expect(await flow.pending()).toEqual({ state: "refused" });
+    expect(signQueryCalls).toBe(1);
+    expect(signDecisionCalls).toBe(0);
 
     const proposal = protectedOwner.proposeAuthority({ rules: [], devices: [device] });
     if (!proposal) throw new Error("no enrollment proposal");
@@ -1073,26 +1176,125 @@ describe("protected approval handoff authority", () => {
     const view = pending.views.find((one) => one.request === beforeEnrollment.request.request);
     expect(view).toBeDefined();
     if (!view) throw new Error("view missing");
-    expect(await flow.allow(view)).toMatchObject({ state: "approved" });
-    expect(await flow.allow(view)).toEqual({ state: "refused", why: "not-waiting" });
+    expect(signDecisionCalls).toBe(0);
+    nextChoice = "allow";
+    expect(await flow.confirm(view)).toMatchObject({ state: "approved" });
+    expect(prompts).toHaveLength(1);
+    expect(prompts[0]).toEqual({
+      authority: AUTHORITY_HOME,
+      request: view.request,
+      digest: view.digest,
+      home: HOME,
+      owner: OWNER,
+      task: TASK,
+      caller: CALLER,
+      reason: "Read the pilot vault password for the crew's request.",
+      alias: ALIAS,
+      aliasRevision: REVISION,
+      operation: OPERATION,
+      destination: DESTINATION,
+      requestedAt: NOW,
+      expiresAt: NOW + LIFETIME,
+    });
+    expect(prompts[0] && "nonce" in prompts[0]).toBe(false);
+    expect(signDecisionCalls).toBe(1);
+    expect(await flow.confirm(view)).toEqual({ state: "refused", why: "not-waiting" });
     expect(
       await world.authority.claim(
         claimEnvelope(world, beforeEnrollment.request.request, beforeEnrollment.digest),
       ),
     ).toMatchObject({ state: "grant" });
 
-    const toDeny = await submit(world, { request: randomUUID() });
-    const denyViews = await flow.pending();
-    if (denyViews.state !== "views") throw new Error("no views");
-    const denyView = denyViews.views.find((one) => one.request === toDeny.request.request);
-    if (!denyView) throw new Error("deny view missing");
-    expect(await flow.deny(denyView.request)).toEqual({
-      state: "denied",
-      request: denyView.request,
+    const toDecide = await submit(world, { request: randomUUID() });
+    const decidePending = await flow.pending();
+    if (decidePending.state !== "views") throw new Error("no views");
+    const decideView = decidePending.views.find((one) => one.request === toDecide.request.request);
+    if (!decideView) throw new Error("deny view missing");
+    expect(await world.authority.deny({ request: decideView.request })).toEqual({
+      state: "refused",
+      why: "decision",
     });
+    const forgedAt = world.clock.now;
     expect(
-      await world.authority.claim(claimEnvelope(world, toDeny.request.request, toDeny.digest)),
+      await world.authority.deny({
+        device: device.device,
+        generation: device.generation,
+        request: decideView.request,
+        digest: decideView.digest,
+        at: forgedAt,
+        signature: signP256(
+          generateP256().privateKey,
+          handoffDenyMessage(
+            device.device,
+            device.generation,
+            decideView.request,
+            decideView.digest,
+            forgedAt,
+          ),
+        ),
+      }),
+    ).toEqual({ state: "refused", why: "decision" });
+    expect(
+      await world.authority.claim(claimEnvelope(world, toDecide.request.request, toDecide.digest)),
+    ).toEqual({ state: "waiting" });
+
+    const decisionsBefore = signDecisionCalls;
+    nextChoice = "cancel";
+    expect(await flow.confirm(decideView)).toEqual({ state: "refused", why: "cancelled" });
+    expect(signDecisionCalls).toBe(decisionsBefore);
+    nextChoice = "unavailable";
+    expect(await flow.confirm(decideView)).toEqual({ state: "refused", why: "unavailable" });
+    expect(signDecisionCalls).toBe(decisionsBefore);
+    const throwingFlow = new HandoffDeviceFlow({
+      channel: world.authority,
+      device: signerFor(1),
+      confirmation: {
+        present: () => {
+          throw new Error("confirmation unavailable");
+        },
+      },
+      now: () => world.clock.now,
+    });
+    expect(await throwingFlow.confirm(decideView)).toEqual({
+      state: "refused",
+      why: "unavailable",
+    });
+    expect(signDecisionCalls).toBe(decisionsBefore);
+    nextChoice = "deny";
+    expect(await flow.confirm(decideView)).toEqual({
+      state: "denied",
+      request: decideView.request,
+    });
+    expect(signDecisionCalls).toBe(decisionsBefore + 1);
+    expect(
+      await world.authority.claim(claimEnvelope(world, toDecide.request.request, toDecide.digest)),
     ).toEqual({ state: "denied" });
+
+    const boundary = await submit(world, { request: randomUUID() });
+    const boundaryPending = await flow.pending();
+    if (boundaryPending.state !== "views") throw new Error("no views");
+    const boundaryView = boundaryPending.views.find(
+      (one) => one.request === boundary.request.request,
+    );
+    if (!boundaryView) throw new Error("boundary view missing");
+    const oldDecision = {
+      kind: "remote" as const,
+      device: device.device,
+      generation: 1,
+      nonce: boundaryView.nonce,
+      signature: signP256(
+        deviceKeys.privateKey,
+        decisionMessage({
+          home: world.authority.home,
+          device: device.device,
+          generation: 1,
+          request: boundaryView.request,
+          digest: boundaryView.digest,
+          nonce: boundaryView.nonce,
+          expires: boundaryView.expiresAt,
+        }),
+      ),
+    };
 
     const removal = protectedOwner.proposeAuthorityRemoval(
       { rules: [], devices: [] },
@@ -1116,15 +1318,76 @@ describe("protected approval handoff authority", () => {
     ).toBe(true);
     expect(protectedOwner.authority()?.devices).toEqual([]);
 
-    const afterRemoval = await submit(world, { request: randomUUID() });
     expect(await flow.pending()).toEqual({ state: "refused" });
+    expect(await world.authority.approve(boundary.request.request, oldDecision)).toEqual({
+      state: "refused",
+      why: "decision",
+    });
+    const removedDenyAt = world.clock.now;
+    const removedDenial = {
+      device: device.device,
+      generation: 1,
+      request: boundary.request.request,
+      digest: boundary.digest,
+      at: removedDenyAt,
+      signature: signP256(
+        deviceKeys.privateKey,
+        handoffDenyMessage(
+          device.device,
+          1,
+          boundary.request.request,
+          boundary.digest,
+          removedDenyAt,
+        ),
+      ),
+    };
+    expect(await world.authority.deny(removedDenial)).toEqual({
+      state: "refused",
+      why: "decision",
+    });
     expect(
-      await flow.allow({
-        ...view,
-        request: afterRemoval.request.request,
-        digest: afterRemoval.digest,
-      }),
-    ).toEqual({ state: "refused", why: "decision" });
+      await world.authority.claim(claimEnvelope(world, boundary.request.request, boundary.digest)),
+    ).toEqual({ state: "waiting" });
+
+    const nextDevice: ApprovalDevice = { ...device, generation: 2 };
+    const reProposal = protectedOwner.proposeAuthority({ rules: [], devices: [nextDevice] });
+    if (!reProposal) throw new Error("no re-enrollment proposal");
+    const reProof = await protectedOwner.confirmAuthority(
+      reProposal.digest,
+      Date.now() + 300_000,
+      "Re-enroll device",
+    );
+    expect(reProof).toBeDefined();
+    expect(await protectedOwner.saveAuthority(reProposal.authority, reProof)).toBe("stored");
+    expect(protectedOwner.authority()?.devices[0]?.generation).toBe(2);
+
+    expect(await world.authority.approve(boundary.request.request, oldDecision)).toEqual({
+      state: "refused",
+      why: "decision",
+    });
+    expect(await world.authority.deny(removedDenial)).toEqual({
+      state: "refused",
+      why: "decision",
+    });
+    const currentFlow = new HandoffDeviceFlow({
+      channel: world.authority,
+      device: signerFor(2),
+      confirmation: { present: () => "allow" },
+      now: () => world.clock.now,
+    });
+    const currentPending = await currentFlow.pending();
+    if (currentPending.state !== "views") throw new Error("no current views");
+    const currentView = currentPending.views.find(
+      (one) => one.request === boundary.request.request,
+    );
+    if (!currentView) throw new Error("current view missing");
+    expect(await currentFlow.confirm(currentView)).toMatchObject({ state: "approved" });
+    const boundaryClaim = await world.authority.claim(
+      claimEnvelope(world, boundary.request.request, boundary.digest),
+    );
+    expect(boundaryClaim.state).toBe("grant");
+    if (boundaryClaim.state !== "grant") throw new Error("expected grant");
+    expect(boundaryClaim.grant.device).toBe(device.device);
     await world.authority.close();
   });
 });

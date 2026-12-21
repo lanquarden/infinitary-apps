@@ -270,7 +270,6 @@ export class HandoffStore {
     readonly authorityPrivateKey: string,
     private readonly lines: HandoffJournalLine[],
     private head: Head,
-    private journalBytes: number,
     private readonly now: () => number,
   ) {}
 
@@ -380,7 +379,6 @@ export class HandoffStore {
         authorityPrivateKey,
         lines,
         head,
-        Buffer.byteLength(journalText, "utf8"),
         now,
       ),
     };
@@ -430,7 +428,7 @@ export class HandoffStore {
     }
     return {
       state: "open",
-      store: new HandoffStore(dir, custody, keys, record, pair.privateKey, [], head, 0, now),
+      store: new HandoffStore(dir, custody, keys, record, pair.privateKey, [], head, now),
     };
   }
 
@@ -454,26 +452,16 @@ export class HandoffStore {
   }
 
   /**
-   * Verify the live custody root, head and journal continuity before each
-   * write: a root or head lost or replaced after open, or another writer's
-   * head, refuses the write instead of overwriting it from cached state.
+   * Verify the live custody root, head, persisted record and every journal
+   * line before each write, including a newly written pending line after the
+   * append: a same-length change, missing record or journal, replaced head or
+   * another writer refuses the write instead of overwriting cached state.
    */
   private async liveState(
-    extraJournalBytes = 0,
+    pendingLine?: HandoffJournalLine,
   ): Promise<
     { ok: true; head: Head } | { ok: false; state: "lost" | "tampered" | "locked" | "unavailable" }
   > {
-    let journalSize: number;
-    try {
-      journalSize = (await stat(join(this.dir, "handoff-journal.jsonl"))).size;
-    } catch (error) {
-      return {
-        ok: false,
-        state: (error as NodeJS.ErrnoException).code === "ENOENT" ? "tampered" : "unavailable",
-      };
-    }
-    if (journalSize !== this.journalBytes + extraJournalBytes)
-      return { ok: false, state: "tampered" };
     let root: CustodyRead;
     try {
       root = await this.custody.read("root");
@@ -491,6 +479,59 @@ export class HandoffStore {
       root.bytes.fill(0);
     }
     if (!rootMatches) return { ok: false, state: "lost" };
+    const recordText = await readIfPresent(join(this.dir, "handoff-authority.json"));
+    if (recordText === "error") return { ok: false, state: "unavailable" };
+    if (recordText === undefined) return { ok: false, state: "tampered" };
+    let stored: StoredRecord;
+    try {
+      stored = JSON.parse(recordText) as StoredRecord;
+    } catch {
+      return { ok: false, state: "tampered" };
+    }
+    if (
+      !stored ||
+      typeof stored !== "object" ||
+      !validRecord(stored.record) ||
+      typeof stored.mac !== "string" ||
+      canonical(stored.record) !== canonical(this.record) ||
+      !this.keys.verify("authority", canonical(stored.record), stored.mac)
+    )
+      return { ok: false, state: "tampered" };
+    const journalText = await readIfPresent(join(this.dir, "handoff-journal.jsonl"));
+    if (journalText === "error") return { ok: false, state: "unavailable" };
+    if (journalText === undefined) return { ok: false, state: "tampered" };
+    let rows: string[] = [];
+    if (journalText.length > 0) {
+      if (!journalText.endsWith("\n")) return { ok: false, state: "tampered" };
+      rows = journalText.slice(0, -1).split("\n");
+    }
+    const expectedLines = pendingLine ? [...this.lines, pendingLine] : this.lines;
+    if (rows.length !== expectedLines.length) return { ok: false, state: "tampered" };
+    let lastMac = "";
+    for (const [index, row] of rows.entries()) {
+      let line: HandoffJournalLine;
+      try {
+        line = JSON.parse(row) as HandoffJournalLine;
+      } catch {
+        return { ok: false, state: "tampered" };
+      }
+      const expected = expectedLines[index];
+      if (
+        !expected ||
+        !line ||
+        typeof line !== "object" ||
+        line.seq !== index ||
+        typeof line.mac !== "string" ||
+        line.mac !== expected.mac ||
+        canonical(line) !== canonical(expected)
+      )
+        return { ok: false, state: "tampered" };
+      const { mac, ...rest } = line;
+      if (!this.keys.verify("journal", lastMac + canonical(rest), mac))
+        return { ok: false, state: "tampered" };
+      lastMac = mac;
+    }
+    if (lastMac !== (expectedLines.at(-1)?.mac ?? "")) return { ok: false, state: "tampered" };
     let headRead: CustodyRead;
     try {
       headRead = await this.custody.read("authority-head");
@@ -501,13 +542,12 @@ export class HandoffStore {
       return { ok: false, state: headRead.kind };
     if (headRead.kind !== "value") return { ok: false, state: "tampered" };
     const head = parseHead(headRead.bytes.toString("utf8"));
-    const lastMac = this.lines.at(-1)?.mac ?? "";
     if (
       !head ||
       head.revision !== this.head.revision ||
       head.digest !== this.head.digest ||
       head.journal.seq !== this.lines.length ||
-      head.journal.mac !== lastMac
+      head.journal.mac !== (this.lines.at(-1)?.mac ?? "")
     )
       return { ok: false, state: "tampered" };
     return { ok: true, head };
@@ -546,7 +586,7 @@ export class HandoffStore {
       this.broken = state;
       throw new HandoffStoreError(state);
     }
-    const stillLive = await this.liveState(bytes.length);
+    const stillLive = await this.liveState(line);
     if (!stillLive.ok) {
       this.broken = stillLive.state;
       throw new HandoffStoreError(stillLive.state);
@@ -567,7 +607,6 @@ export class HandoffStore {
       throw new HandoffStoreError(moved);
     }
     this.head = nextHead;
-    this.journalBytes += bytes.length;
     this.lines.push(line);
     return seq;
   }

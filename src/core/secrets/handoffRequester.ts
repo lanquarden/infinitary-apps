@@ -172,15 +172,18 @@ function prepareHandoffContext(input: {
  */
 export class HandoffRequesterHost {
   private closed = false;
+  private signerKey: string;
 
   private constructor(
     readonly home: string,
     readonly publicKey: string,
-    private readonly privateKey: string,
+    privateKey: string,
     private readonly authenticate: HandoffRequesterHostOptions["authenticate"],
     private readonly now: () => number,
     private readonly lifetimeMs: number | undefined,
-  ) {}
+  ) {
+    this.signerKey = privateKey;
+  }
 
   static async open(options: HandoffRequesterHostOptions): Promise<HandoffRequesterHostOpen> {
     const now = options.now ?? Date.now;
@@ -247,13 +250,15 @@ export class HandoffRequesterHost {
 
   /** Sign a caller context only for a host-authenticated owner credential. */
   async prepare(input: { credential: unknown; agent: unknown }): Promise<HandoffHostPreparation> {
-    if (this.closed || !this.privateKey) return { ok: false, why: "identity" };
+    if (this.closed || !this.signerKey) return { ok: false, why: "identity" };
     let authenticated: HandoffAuthenticatedCaller | undefined;
     try {
       authenticated = await this.authenticate(input.credential);
     } catch {
       authenticated = undefined;
     }
+    // A close while authentication was pending drops the signer before any signature.
+    if (this.closed || !this.signerKey) return { ok: false, why: "identity" };
     if (
       !authenticated ||
       typeof authenticated !== "object" ||
@@ -267,7 +272,7 @@ export class HandoffRequesterHost {
     if (authenticated.role !== "owner") return { ok: false, why: "non-owner" };
     if (authenticated.home !== this.home) return { ok: false, why: "trusted" };
     return prepareHandoffContext({
-      identity: { home: this.home, privateKey: this.privateKey },
+      identity: { home: this.home, privateKey: this.signerKey },
       trusted: {
         home: authenticated.home,
         owner: authenticated.owner,
@@ -280,9 +285,10 @@ export class HandoffRequesterHost {
     });
   }
 
-  /** Drop the in-memory signer; a later prepare refuses until the host reopens it. */
+  /** Drop the in-memory signer; a pending or later prepare refuses until the host reopens it. */
   close(): void {
     this.closed = true;
+    this.signerKey = "";
   }
 }
 

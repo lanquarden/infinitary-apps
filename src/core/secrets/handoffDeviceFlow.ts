@@ -1,5 +1,9 @@
-import type { HandoffApprovalView, HandoffDecisionAnswer } from "@shared/handoff";
-import { handoffApprovalsMessage } from "@shared/handoff";
+import type {
+  HandoffApprovalView,
+  HandoffDecisionAnswer,
+  HandoffDenyEnvelope,
+} from "@shared/handoff";
+import { handoffApprovalsMessage, handoffDenyMessage } from "@shared/handoff";
 import { decisionMessage, type RemoteDecision } from "./approvals";
 import type { Authority } from "./authority";
 import type {
@@ -8,45 +12,118 @@ import type {
   HandoffDeviceDirectory,
 } from "./handoffAuthority";
 
-/** What one authenticated device uses to read its views and confirm or deny one use. */
+/** What one authenticated device channel uses to read views, confirm or deny one use. */
 export type HandoffDeviceChannel = {
   approvals(query: HandoffApprovalsQuery): Promise<HandoffApprovalsAnswer>;
   approve(request: string, decision: RemoteDecision): Promise<HandoffDecisionAnswer>;
-  deny(request: string): Promise<HandoffDecisionAnswer>;
+  deny(envelope: HandoffDenyEnvelope): Promise<HandoffDecisionAnswer>;
 };
 
-/** A device's own signer over the same messages the existing protected device flow signs. */
+/** The exact use a protected confirmation boundary presents; no nonce or signing capability crosses it. */
+export type HandoffConfirmationPrompt = Omit<HandoffApprovalView, "nonce">;
+
+/** What the person's confirmation boundary chose for one exact use. */
+export type HandoffConfirmationChoice = "allow" | "deny" | "cancel" | "unavailable";
+
+/** The protected confirmation boundary: presents the exact use and returns only the person's choice. */
+export type HandoffDeviceConfirmation = {
+  present(
+    prompt: HandoffConfirmationPrompt,
+  ): Promise<HandoffConfirmationChoice> | HandoffConfirmationChoice;
+};
+
+/** A device's own signers: polling and decision signing are separate capabilities. */
 export type HandoffDeviceSigner = {
   device: string;
   generation: number;
-  sign(message: string): string | Promise<string>;
+  signQuery(message: string): string | Promise<string>;
+  signDecision(message: string): string | Promise<string>;
+};
+
+export type HandoffDeviceFlowOptions = {
+  channel: HandoffDeviceChannel;
+  device: HandoffDeviceSigner;
+  confirmation: HandoffDeviceConfirmation;
+  now?: () => number;
 };
 
 /**
  * The device side of the protected handoff (docs/secrets.md, "Protected
  * approval handoff"): an Infinitary device with an enrolled approval key
- * reads pending views with its signed query, confirms one with the existing
- * one-use `decisionMessage` signature, or denies it without granting anything.
- * It works offline against either `HandoffAuthority` or the pinned client, and
- * every call reads the current enrollment rather than a snapshot.
+ * reads pending views with its signed query, then presents the exact use to
+ * a protected confirmation boundary. Only an explicit one-use Allow signs
+ * the decision; Deny signs the device-bound denial, while Cancel and
+ * Unavailable return typed refusals without signing. It works offline against
+ * either `HandoffAuthority` or the pinned client and reads current enrollment.
  */
 export class HandoffDeviceFlow {
-  constructor(
-    private readonly channel: HandoffDeviceChannel,
-    private readonly device: HandoffDeviceSigner,
-    private readonly now: () => number = Date.now,
-  ) {}
+  private readonly channel: HandoffDeviceChannel;
+  private readonly device: HandoffDeviceSigner;
+  private readonly confirmation: HandoffDeviceConfirmation;
+  private readonly now: () => number;
 
-  /** Pending views for this enrolled device now. */
+  constructor(options: HandoffDeviceFlowOptions) {
+    this.channel = options.channel;
+    this.device = options.device;
+    this.confirmation = options.confirmation;
+    this.now = options.now ?? Date.now;
+  }
+
+  /** Pending views for this enrolled device now, signed with the polling capability alone. */
   async pending(): Promise<HandoffApprovalsAnswer> {
     const at = this.now();
-    const signature = await this.device.sign(handoffApprovalsMessage(this.device.device, at));
+    const signature = await this.device.signQuery(handoffApprovalsMessage(this.device.device, at));
     return this.channel.approvals({ device: this.device.device, at, signature });
   }
 
-  /** Confirm one exact view with a fresh one-use signature. */
-  async allow(view: HandoffApprovalView): Promise<HandoffDecisionAnswer> {
-    const signature = await this.device.sign(
+  /** Present the exact use to the confirmation boundary and act only on its explicit choice. */
+  async confirm(view: HandoffApprovalView): Promise<HandoffDecisionAnswer> {
+    const prompt: HandoffConfirmationPrompt = {
+      authority: view.authority,
+      request: view.request,
+      digest: view.digest,
+      home: view.home,
+      owner: view.owner,
+      task: view.task,
+      caller: view.caller,
+      reason: view.reason,
+      alias: view.alias,
+      aliasRevision: view.aliasRevision,
+      operation: view.operation,
+      destination: view.destination,
+      requestedAt: view.requestedAt,
+      expiresAt: view.expiresAt,
+    };
+    let choice: HandoffConfirmationChoice;
+    try {
+      choice = await this.confirmation.present(prompt);
+    } catch {
+      return { state: "refused", why: "unavailable" };
+    }
+    if (choice === "cancel") return { state: "refused", why: "cancelled" };
+    if (choice === "unavailable") return { state: "refused", why: "unavailable" };
+    if (choice === "deny") {
+      const at = this.now();
+      const signature = await this.device.signDecision(
+        handoffDenyMessage(
+          this.device.device,
+          this.device.generation,
+          view.request,
+          view.digest,
+          at,
+        ),
+      );
+      return this.channel.deny({
+        device: this.device.device,
+        generation: this.device.generation,
+        request: view.request,
+        digest: view.digest,
+        at,
+        signature,
+      });
+    }
+    if (choice !== "allow") return { state: "refused", why: "decision" };
+    const signature = await this.device.signDecision(
       decisionMessage({
         home: view.authority,
         device: this.device.device,
@@ -64,11 +141,6 @@ export class HandoffDeviceFlow {
       nonce: view.nonce,
       signature,
     });
-  }
-
-  /** Deny a request; like the existing protected flow, a denial needs no key and grants nothing. */
-  deny(request: string): Promise<HandoffDecisionAnswer> {
-    return this.channel.deny(request);
   }
 }
 

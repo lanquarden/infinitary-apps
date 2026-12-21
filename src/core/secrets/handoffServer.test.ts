@@ -5,6 +5,7 @@ import { join } from "node:path";
 import {
   handoffApprovalsMessage,
   handoffClaimMessage,
+  handoffDenyMessage,
   handoffStatusMessage,
   handoffSubmitMessage,
 } from "@shared/handoff";
@@ -261,11 +262,45 @@ describe("protected approval handoff transport", () => {
         }),
       ).toEqual({ state: "delivered" });
 
+      expect(server.url.startsWith("https://127.0.0.1:")).toBe(true);
       const deniedId = randomUUID();
       const deniedBuilt = await envelope(f, deniedId);
       const pinned = new HandoffAuthorityClient(server.url, pin);
       expect(await pinned.submit(deniedBuilt.submit)).toMatchObject({ state: "waiting" });
-      expect(await pinned.deny(deniedId)).toEqual({ state: "denied", request: deniedId });
+      const unsignedDeny = await rawRequest(
+        server.url,
+        "/v1/handoff/deny",
+        "POST",
+        JSON.stringify({ request: deniedId }),
+      );
+      expect(unsignedDeny.status).toBe(200);
+      expect(JSON.parse(unsignedDeny.body)).toEqual({ state: "refused", why: "decision" });
+      expect(
+        await pinned.status({
+          broker: BROKER,
+          request: deniedId,
+          signature: signP256(f.broker.privateKey, handoffStatusMessage(BROKER, deniedId)),
+        }),
+      ).toEqual({ state: "waiting" });
+      const denyAt = NOW;
+      const denial = {
+        device: f.device.device,
+        generation: f.device.generation,
+        request: deniedId,
+        digest: deniedBuilt.digest,
+        at: denyAt,
+        signature: signP256(
+          f.deviceKeys.privateKey,
+          handoffDenyMessage(
+            f.device.device,
+            f.device.generation,
+            deniedId,
+            deniedBuilt.digest,
+            denyAt,
+          ),
+        ),
+      };
+      expect(await pinned.deny(denial)).toEqual({ state: "denied", request: deniedId });
       expect(
         await pinned.status({
           broker: BROKER,

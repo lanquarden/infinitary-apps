@@ -12,6 +12,7 @@ export const HANDOFF_SUBMIT_FORMAT = "infinitary-handoff-submit/1";
 export const HANDOFF_CLAIM_FORMAT = "infinitary-handoff-claim/1";
 export const HANDOFF_CONTROL_FORMAT = "infinitary-handoff-control/1";
 export const HANDOFF_APPROVALS_FORMAT = "infinitary-handoff-approvals/1";
+export const HANDOFF_DENY_FORMAT = "infinitary-handoff-deny/1";
 export const HANDOFF_STATUS_FORMAT = "infinitary-handoff-status/1";
 export const HANDOFF_GRANT_FORMAT = "infinitary-handoff-grant/1";
 
@@ -141,6 +142,8 @@ export type HandoffDecisionAnswer =
       state: "refused";
       why:
         | "decision"
+        | "digest"
+        | "cancelled"
         | "not-waiting"
         | "expired"
         | "journal"
@@ -207,6 +210,33 @@ export function handoffStatusMessage(broker: string, request: string): string {
 export function handoffApprovalsMessage(device: string, at: number): string {
   return [HANDOFF_APPROVALS_FORMAT, line("device", device), line("at", at)].join("\n");
 }
+
+/** The exact bytes an enrolled device signs to deny one request, bound to its current generation and freshness. */
+export function handoffDenyMessage(
+  device: string,
+  generation: number,
+  request: string,
+  digest: string,
+  at: number,
+): string {
+  return [
+    HANDOFF_DENY_FORMAT,
+    line("device", device),
+    line("generation", generation),
+    line("request", request),
+    line("digest", digest),
+    line("at", at),
+  ].join("\n");
+}
+
+export type HandoffDenyEnvelope = {
+  device: string;
+  generation: number;
+  request: string;
+  digest: string;
+  at: number;
+  signature: string;
+};
 
 /** The exact bytes the authority signs for its one committed grant. */
 export function handoffGrantMessage(grant: SignedHandoffGrant): string {

@@ -68,16 +68,15 @@ async function bodyOf(request: IncomingMessage): Promise<unknown | undefined> {
 }
 
 /**
- * Serve the isolated approval authority over TLS 1.3 on loopback (or behind a
- * local proxy owned by the deployment). The authority's TLS certificate is
- * persisted in its isolated directory and pinned by the broker; every request
- * carries its own application signature checked by `HandoffAuthority`, so the
- * server never trusts a route, address or agent body as identity. It never
- * logs request bodies, reasons or grants.
+ * Serve the isolated approval authority over TLS 1.3 on 127.0.0.1 loopback for
+ * the deployment's local proxy; the listener has no host override. The
+ * authority's TLS certificate is persisted in its isolated directory and
+ * pinned by the broker; every request carries its own application signature
+ * checked by `HandoffAuthority`, so the server never trusts a route, address
+ * or agent body as identity. It never logs request bodies, reasons or grants.
  */
 export async function serveHandoffAuthority(options: {
   authority: HandoffAuthority;
-  host?: string;
   port?: number;
 }): Promise<HandoffServer> {
   const identity = loadOrCreateHomeIdentity(join(options.authority.dir, "tls"));
@@ -117,9 +116,7 @@ export async function serveHandoffAuthority(options: {
         if (!body || typeof body !== "object" || Array.isArray(body)) {
           return reply(response, 400, { error: "bad-request" });
         }
-        const one = body as { request?: unknown };
-        if (typeof one.request !== "string") return reply(response, 400, { error: "bad-request" });
-        return reply(response, 200, await options.authority.deny(one.request));
+        return reply(response, 200, await options.authority.deny(body));
       }
       if (path === "/v1/handoff/control") {
         return reply(
@@ -152,7 +149,7 @@ export async function serveHandoffAuthority(options: {
       void handler(request, response);
     },
   );
-  const host = options.host ?? "127.0.0.1";
+  const host = "127.0.0.1";
   await new Promise<void>((resolve, reject) => {
     const onError = (error: Error) => {
       server.off("listening", onListening);
@@ -168,7 +165,7 @@ export async function serveHandoffAuthority(options: {
   });
   const port = (server.address() as AddressInfo).port;
   return {
-    url: `https://${host === "0.0.0.0" || host === "::" ? "127.0.0.1" : host}:${port}`,
+    url: `https://${host}:${port}`,
     pin: identity.pin,
     port,
     close: async () => {

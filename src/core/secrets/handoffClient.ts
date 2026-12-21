@@ -4,6 +4,7 @@ import type { TLSSocket } from "node:tls";
 import type {
   HandoffClaimAnswer,
   HandoffDecisionAnswer,
+  HandoffDenyEnvelope,
   HandoffSubmitAnswer,
 } from "@shared/handoff";
 import { keyPin } from "../devices/identity";
@@ -49,8 +50,8 @@ export class HandoffAuthorityClient {
     return this.post("/v1/handoff/approve", { request, decision });
   }
 
-  deny(request: string): Promise<HandoffDecisionAnswer> {
-    return this.post("/v1/handoff/deny", { request });
+  deny(envelope: HandoffDenyEnvelope): Promise<HandoffDecisionAnswer> {
+    return this.post("/v1/handoff/deny", envelope);
   }
 
   control(envelope: HandoffControlEnvelope): Promise<HandoffControlAnswer> {

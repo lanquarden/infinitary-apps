@@ -18,6 +18,7 @@ import {
   handoffClaimMessage,
   handoffContextMessage,
   handoffControlMessage,
+  handoffDenyMessage,
   handoffGrantMessage,
   handoffGrantSchema,
   handoffRequestSchema,
@@ -180,7 +181,13 @@ export class HandoffAuthority {
       return { state: "unavailable" };
     }
     const lockPath = join(options.dir, "handoff-writer.lock");
-    if (!acquireMoveLock(lockPath)) return { state: "busy" };
+    let acquired = false;
+    try {
+      acquired = acquireMoveLock(lockPath);
+    } catch {
+      return { state: "unavailable" };
+    }
+    if (!acquired) return { state: "busy" };
     let opened: Awaited<ReturnType<typeof HandoffStore.open>>;
     try {
       opened = await HandoffStore.open(options.dir, options.custody, {
@@ -232,14 +239,14 @@ export class HandoffAuthority {
     return { state: "open", authority };
   }
 
-  /** Release writer ownership and derived keys; later calls refuse until opened again. */
+  /** Release writer ownership and derived keys once; later calls refuse until opened again. */
   async close(): Promise<void> {
     await this.run(async () => {
       if (this.closed) return;
       this.closed = true;
       this.store.close();
+      releaseMoveLock(this.lockPath, process.pid);
     });
-    releaseMoveLock(this.lockPath, process.pid);
   }
 
   private currentDevices(): readonly ApprovalDevice[] {
@@ -538,17 +545,53 @@ export class HandoffAuthority {
   }
 
   /**
-   * A device denies a waiting or undelivered committed request. Like the
-   * existing protected device flow, a refusal needs no key because it grants
-   * nothing; the broker can also deny through `control`.
+   * An enrolled device denies a waiting or undelivered committed request with
+   * a signed envelope bound to its current generation, the exact request
+   * digest and a fresh timestamp; the broker can also deny through `control`.
    */
-  deny(request: string): Promise<HandoffDecisionAnswer> {
+  deny(envelope: unknown): Promise<HandoffDecisionAnswer> {
     return this.run(async () => {
       const broken = this.broken();
       if (broken) return { state: "refused", why: broken };
-      const held = typeof request === "string" ? this.requests.get(request) : undefined;
-      if (!held) return { state: "refused", why: "not-waiting" };
+      if (
+        !isObject(envelope) ||
+        typeof envelope.device !== "string" ||
+        !Number.isInteger(envelope.generation) ||
+        typeof envelope.request !== "string" ||
+        typeof envelope.digest !== "string" ||
+        !Number.isInteger(envelope.at) ||
+        !isSignature(envelope.signature)
+      )
+        return { state: "refused", why: "decision" };
+      const {
+        device: deviceId,
+        generation,
+        request,
+        digest,
+        at,
+      } = envelope as {
+        device: string;
+        generation: number;
+        request: string;
+        digest: string;
+        at: number;
+        signature: string;
+      };
+      const device = this.currentDevices().find((one) => one.device === deviceId);
+      if (!device || device.generation !== generation) return { state: "refused", why: "decision" };
+      if (
+        !verifyApprovalMessage(
+          device.publicKey,
+          handoffDenyMessage(deviceId, generation, request, digest, at),
+          envelope.signature,
+        )
+      )
+        return { state: "refused", why: "decision" };
       const now = this.now();
+      if (Math.abs(now - at) > HANDOFF_QUERY_SKEW_MS) return { state: "refused", why: "decision" };
+      const held = this.requests.get(request);
+      if (!held) return { state: "refused", why: "not-waiting" };
+      if (held.digest !== digest) return { state: "refused", why: "digest" };
       if (
         (held.state === "waiting" || held.state === "committed") &&
         now >= held.request.expiresAt
