@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "protected-approval-handoff-authority",
+      "reason": "Adds the opt-in isolated approval authority core, wire contract and disposable custody proofs for the future Manolo secret broker; the stock app, its windows and existing custom-profile flow are not wired to it yet."
+    }
+  ]
+}
