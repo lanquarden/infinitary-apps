@@ -1,3 +1,5 @@
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
 import {
   HANDOFF_CONTEXT_FORMAT,
   HANDOFF_QUERY_SKEW_MS,
@@ -22,9 +24,11 @@ import {
   handoffStatusMessage,
   handoffSubmitMessage,
 } from "@shared/handoff";
-import { RemoteApprovals, type RemoteDecision } from "./approvals";
+import { acquireMoveLock, releaseMoveLock } from "../storage/moveLock";
+import { RemoteApprovals, type RemoteDecision, verifyApprovalMessage } from "./approvals";
+import type { ApprovalDevice } from "./authority";
 import type { SecretCustody } from "./custody";
-import { signP256, verifyDeviceMessage, verifyP256 } from "./handoffCrypto";
+import { signP256, verifyP256 } from "./handoffCrypto";
 import {
   type HandoffInit,
   type HandoffJournalLine,
@@ -87,7 +91,10 @@ type Registration = {
 
 export type HandoffAuthorityOpen =
   | { state: "open"; authority: HandoffAuthority }
-  | { state: RefusalState | "uninitialized" };
+  | { state: RefusalState | "uninitialized" | "busy" };
+
+/** The current enrolled devices, read live from the protected device flow on every decision. */
+export type HandoffDeviceDirectory = () => readonly ApprovalDevice[];
 
 export type HandoffApprovalsAnswer =
   | { state: "views"; views: HandoffApprovalView[] }
@@ -144,10 +151,13 @@ export class HandoffAuthority {
   private readonly requests = new Map<string, Registration>();
   private readonly remote: RemoteApprovals;
   private readonly queue = { tail: Promise.resolve() as Promise<unknown> };
+  private closed = false;
 
   private constructor(
     private readonly store: HandoffStore,
     private readonly now: () => number,
+    private readonly deviceDirectory: HandoffDeviceDirectory,
+    private readonly lockPath: string,
   ) {
     this.home = store.record.home;
     this.authorityPublicKey = store.record.authorityPublicKey;
@@ -158,19 +168,49 @@ export class HandoffAuthority {
   static async open(options: {
     dir: string;
     custody: SecretCustody;
+    devices: HandoffDeviceDirectory;
     initialize?: HandoffInit;
     now?: () => number;
   }): Promise<HandoffAuthorityOpen> {
     const now = options.now ?? Date.now;
-    const opened = await HandoffStore.open(options.dir, options.custody, {
-      ...(options.initialize ? { initialize: options.initialize } : {}),
-      now,
-    });
-    if (opened.state !== "open") return { state: opened.state };
-    const authority = new HandoffAuthority(opened.store, now);
-    const recovered = authority.recover(opened.store.journalLines);
-    if (recovered) return { state: "tampered" };
     try {
+      await mkdir(options.dir, { recursive: true, mode: 0o700 });
+    } catch {
+      return { state: "unavailable" };
+    }
+    const lockPath = join(options.dir, "handoff-writer.lock");
+    if (!acquireMoveLock(lockPath)) return { state: "busy" };
+    let opened: Awaited<ReturnType<typeof HandoffStore.open>>;
+    try {
+      opened = await HandoffStore.open(options.dir, options.custody, {
+        ...(options.initialize ? { initialize: options.initialize } : {}),
+        now,
+      });
+    } catch {
+      releaseMoveLock(lockPath, process.pid);
+      return { state: "unavailable" };
+    }
+    if (opened.state !== "open") {
+      releaseMoveLock(lockPath, process.pid);
+      return { state: opened.state };
+    }
+    const authority = new HandoffAuthority(opened.store, now, options.devices, lockPath);
+    const recovered = authority.recover(opened.store.journalLines);
+    if (recovered) {
+      opened.store.close();
+      releaseMoveLock(lockPath, process.pid);
+      return { state: "tampered" };
+    }
+    try {
+      for (const registration of [...authority.requests.values()]) {
+        if (
+          (registration.state === "waiting" || registration.state === "committed") &&
+          now() >= registration.request.expiresAt
+        ) {
+          const failed = await authority.expire(registration, now());
+          if (failed) throw new HandoffStoreError(failed);
+        }
+      }
       for (const registration of authority.requests.values()) {
         if (registration.state !== "waiting") continue;
         await opened.store.append(
@@ -184,9 +224,46 @@ export class HandoffAuthority {
         registration.state = "invalidated";
       }
     } catch (error) {
+      opened.store.close();
+      releaseMoveLock(lockPath, process.pid);
       return { state: storeStateOf(error) };
     }
     return { state: "open", authority };
+  }
+
+  /** Release writer ownership and derived keys; later calls refuse until opened again. */
+  async close(): Promise<void> {
+    await this.run(async () => {
+      if (this.closed) return;
+      this.closed = true;
+      this.store.close();
+    });
+    releaseMoveLock(this.lockPath, process.pid);
+  }
+
+  private currentDevices(): readonly ApprovalDevice[] {
+    try {
+      const devices = this.deviceDirectory();
+      return Array.isArray(devices) ? devices : [];
+    } catch {
+      return [];
+    }
+  }
+
+  /** Durably retire one expired waiting or committed request and discard any undelivered grant. */
+  private async expire(held: Registration, at: number): Promise<RefusalState | undefined> {
+    if (held.state !== "waiting" && held.state !== "committed") return undefined;
+    try {
+      await this.store.append(
+        { kind: "expired", request: held.request.request, digest: held.digest },
+        at,
+      );
+    } catch (error) {
+      return storeStateOf(error);
+    }
+    delete held.grant;
+    held.state = "expired";
+    return undefined;
   }
 
   private recover(lines: readonly HandoffJournalLine[]): boolean {
@@ -227,8 +304,13 @@ export class HandoffAuthority {
         held.state = "denied";
         continue;
       }
+      if (entry.kind === "expired") {
+        if (held.state !== "waiting" && held.state !== "committed") return true;
+        delete held.grant;
+        held.state = "expired";
+        continue;
+      }
       if (held.state !== "waiting") return true;
-      if (entry.kind === "expired") held.state = "expired";
       if (entry.kind === "invalidated") held.state = "invalidated";
     }
     return false;
@@ -244,7 +326,7 @@ export class HandoffAuthority {
   }
 
   private broken(): RefusalState | undefined {
-    return this.store.brokenState;
+    return this.closed ? "unavailable" : this.store.brokenState;
   }
 
   /** The stored digest for a request id, for a broker checking its own request against a view or grant. */
@@ -327,10 +409,10 @@ export class HandoffAuthority {
       const at = query.at;
       if (!Number.isInteger(at)) return { state: "refused" };
       const deviceId = query.device;
-      const device = this.store.record.devices.find((one) => one.device === deviceId);
+      const device = this.currentDevices().find((one) => one.device === deviceId);
       if (!device) return { state: "refused" };
       if (
-        !verifyDeviceMessage(
+        !verifyApprovalMessage(
           device.publicKey,
           handoffApprovalsMessage(deviceId, at as number),
           query.signature,
@@ -340,17 +422,13 @@ export class HandoffAuthority {
       if (Math.abs(this.now() - (at as number)) > HANDOFF_QUERY_SKEW_MS)
         return { state: "refused" };
       const now = this.now();
-      for (const held of this.requests.values()) {
-        if (held.state === "waiting" && now >= held.request.expiresAt) {
-          try {
-            await this.store.append(
-              { kind: "expired", request: held.request.request, digest: held.digest },
-              now,
-            );
-          } catch (error) {
-            return { state: storeStateOf(error) };
-          }
-          held.state = "expired";
+      for (const held of [...this.requests.values()]) {
+        if (
+          (held.state === "waiting" || held.state === "committed") &&
+          now >= held.request.expiresAt
+        ) {
+          const failed = await this.expire(held, now);
+          if (failed) return { state: failed };
         }
       }
       const views: HandoffApprovalView[] = [];
@@ -400,13 +478,12 @@ export class HandoffAuthority {
       const held = this.requests.get(request);
       if (!held) return { state: "refused", why: "not-waiting" };
       const now = this.now();
-      if (held.state === "waiting" && now >= held.request.expiresAt) {
-        try {
-          await this.store.append({ kind: "expired", request, digest: held.digest }, now);
-        } catch (error) {
-          return { state: "refused", why: decisionWhyOf(error) };
-        }
-        held.state = "expired";
+      if (
+        (held.state === "waiting" || held.state === "committed") &&
+        now >= held.request.expiresAt
+      ) {
+        const failed = await this.expire(held, now);
+        if (failed) return { state: "refused", why: failed };
         return { state: "refused", why: "expired" };
       }
       if (held.state !== "waiting") return { state: "refused", why: "not-waiting" };
@@ -414,7 +491,7 @@ export class HandoffAuthority {
         home: this.home,
         request,
         digest: held.digest,
-        devices: this.store.record.devices,
+        devices: [...this.currentDevices()],
       });
       if (!device) return { state: "refused", why: "decision" };
       const requestFacts = held.request;
@@ -459,6 +536,39 @@ export class HandoffAuthority {
     });
   }
 
+  /**
+   * A device denies a waiting or undelivered committed request. Like the
+   * existing protected device flow, a refusal needs no key because it grants
+   * nothing; the broker can also deny through `control`.
+   */
+  deny(request: string): Promise<HandoffDecisionAnswer> {
+    return this.run(async () => {
+      const broken = this.broken();
+      if (broken) return { state: "refused", why: broken };
+      const held = typeof request === "string" ? this.requests.get(request) : undefined;
+      if (!held) return { state: "refused", why: "not-waiting" };
+      const now = this.now();
+      if (
+        (held.state === "waiting" || held.state === "committed") &&
+        now >= held.request.expiresAt
+      ) {
+        const failed = await this.expire(held, now);
+        if (failed) return { state: "refused", why: failed };
+        return { state: "refused", why: "expired" };
+      }
+      if (held.state !== "waiting" && held.state !== "committed")
+        return { state: "refused", why: "not-waiting" };
+      try {
+        await this.store.append({ kind: "denied", request, digest: held.digest }, now);
+      } catch (error) {
+        return { state: "refused", why: decisionWhyOf(error) };
+      }
+      delete held.grant;
+      held.state = "denied";
+      return { state: "denied", request };
+    });
+  }
+
   /** A broker denies a waiting request or cancels an undelivered one; neither ever yields a grant. */
   control(envelope: unknown): Promise<HandoffControlAnswer> {
     return this.run(async () => {
@@ -488,13 +598,12 @@ export class HandoffAuthority {
       if (!held) return { state: "refused", why: "not-waiting" };
       if (held.digest !== digest) return { state: "refused", why: "digest" };
       const now = this.now();
-      if (held.state === "waiting" && now >= held.request.expiresAt) {
-        try {
-          await this.store.append({ kind: "expired", request, digest }, now);
-        } catch (error) {
-          return { state: "refused", why: storeStateOf(error) };
-        }
-        held.state = "expired";
+      if (
+        (held.state === "waiting" || held.state === "committed") &&
+        now >= held.request.expiresAt
+      ) {
+        const failed = await this.expire(held, now);
+        if (failed) return { state: "refused", why: failed };
         return { state: "refused", why: "expired" };
       }
       if (action === "deny") {
@@ -549,22 +658,25 @@ export class HandoffAuthority {
       const held = this.requests.get(request);
       if (!held || held.digest !== digest) return { state: "refused" };
       const now = this.now();
+      if (
+        (held.state === "waiting" || held.state === "committed") &&
+        now >= held.request.expiresAt
+      ) {
+        const failed = await this.expire(held, now);
+        if (failed) return { state: failed };
+        return { state: "expired" };
+      }
       if (held.state === "waiting") {
-        if (now >= held.request.expiresAt) {
-          try {
-            await this.store.append({ kind: "expired", request, digest }, now);
-          } catch (error) {
-            return { state: storeStateOf(error) };
-          }
-          held.state = "expired";
-          return { state: "expired" };
-        }
         return { state: "waiting" };
       }
       if (held.state !== "committed") return { state: held.state };
       const grant = held.grant;
       if (!grant) return { state: "refused" };
-      if (now >= grant.expiresAt) return { state: "expired" };
+      if (now >= grant.expiresAt) {
+        const failed = await this.expire(held, now);
+        if (failed) return { state: failed };
+        return { state: "expired" };
+      }
       try {
         await this.store.append({ kind: "delivered", request, digest }, now);
       } catch (error) {
@@ -572,6 +684,8 @@ export class HandoffAuthority {
       }
       delete held.grant;
       held.state = "delivered";
+      // The clock can cross the deadline while storage is awaited; never release an expired grant.
+      if (this.now() >= grant.expiresAt) return { state: "expired" };
       return { state: "grant", grant };
     });
   }
@@ -601,18 +715,13 @@ export class HandoffAuthority {
       const held = this.requests.get(query.request);
       if (!held) return { state: "refused" };
       const now = this.now();
-      if (held.state === "waiting" && now >= held.request.expiresAt) {
-        try {
-          await this.store.append(
-            { kind: "expired", request: query.request, digest: held.digest },
-            now,
-          );
-        } catch (error) {
-          return { state: storeStateOf(error) };
-        }
-        held.state = "expired";
+      if (
+        (held.state === "waiting" || held.state === "committed") &&
+        now >= held.request.expiresAt
+      ) {
+        const failed = await this.expire(held, now);
+        if (failed) return { state: failed };
       }
-      if (held.state === "committed" && now >= held.request.expiresAt) return { state: "expired" };
       return { state: held.state === "committed" ? "approved" : held.state };
     });
   }

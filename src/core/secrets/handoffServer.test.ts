@@ -16,20 +16,20 @@ import type { ApprovalDevice } from "./authority";
 import { HandoffAuthority, verifyHandoffGrant } from "./handoffAuthority";
 import { HandoffAuthorityClient } from "./handoffClient";
 import { generateP256, signP256 } from "./handoffCrypto";
-import { buildHandoffRequest, prepareHandoffContext } from "./handoffRequester";
+import { buildHandoffRequest, HandoffRequesterHost } from "./handoffRequester";
 import { type HandoffServer, serveHandoffAuthority } from "./handoffServer";
 import { handoffRequestDigest } from "./handoffStore";
 
 /**
  * Intent: the broker and enrolled device reach the isolated authority over
  * pinned TLS 1.3, and malformed transport input cannot change its state
- * (docs/secrets.md, "Protected approval handoff"; HOO-37).
+ * (docs/secrets.md, "Protected approval handoff").
  */
 
 const NOW = 1_800_000_000_000;
 const HOME = "custom-profile-home";
 const OWNER = "Lorena";
-const TASK = "19fe9378";
+const TASK = "task-example-01";
 const CALLER = "profile:manolo";
 const BROKER = "manolo-broker";
 const ALIAS = "onepassword.pilot.password";
@@ -37,7 +37,17 @@ const ALIAS = "onepassword.pilot.password";
 async function fixture() {
   const dir = scratchDir("handoff-server-");
   const custody = disposableCustody();
-  const caller = generateP256();
+  const hostOpen = await HandoffRequesterHost.open({
+    custody: disposableCustody(),
+    initialize: { home: HOME },
+    authenticate: (credential) =>
+      credential === "owner-channel"
+        ? { home: HOME, owner: OWNER, task: TASK, caller: CALLER, role: "owner" }
+        : undefined,
+    now: () => NOW,
+  });
+  if (hostOpen.state !== "open") throw new Error(hostOpen.state);
+  const host = hostOpen.host;
   const broker = generateP256();
   const deviceKeys = generateP256();
   const device: ApprovalDevice = {
@@ -49,27 +59,22 @@ async function fixture() {
   const opened = await HandoffAuthority.open({
     dir,
     custody,
+    devices: () => [device],
     initialize: {
       home: "authority-home",
-      devices: [device],
-      callers: [{ home: HOME, owner: OWNER, publicKey: caller.publicKey }],
+      callers: [{ home: HOME, owner: OWNER, publicKey: host.publicKey }],
       brokers: [{ broker: BROKER, publicKey: broker.publicKey }],
     },
     now: () => NOW,
   });
   if (opened.state !== "open") throw new Error(opened.state);
-  return { dir, authority: opened.authority, caller, broker, device, deviceKeys };
+  return { dir, authority: opened.authority, host, broker, device, deviceKeys };
 }
 
-function envelope(
-  keys: { caller: { privateKey: string }; broker: { privateKey: string } },
-  requestId: string,
-) {
-  const context = prepareHandoffContext({
-    identity: { home: HOME, privateKey: keys.caller.privateKey },
-    trusted: { home: HOME, owner: OWNER, task: TASK, caller: CALLER },
+async function envelope(f: Awaited<ReturnType<typeof fixture>>, requestId: string) {
+  const context = await f.host.prepare({
+    credential: "owner-channel",
     agent: { reason: "Read the pilot vault password through the broker." },
-    requestedAt: NOW,
   });
   if (!context.ok) throw new Error(context.why);
   const request = buildHandoffRequest({
@@ -89,7 +94,7 @@ function envelope(
     digest,
     submit: {
       broker: BROKER,
-      brokerSignature: signP256(keys.broker.privateKey, handoffSubmitMessage(BROKER, digest)),
+      brokerSignature: signP256(f.broker.privateKey, handoffSubmitMessage(BROKER, digest)),
       request,
       context: context.context,
       contextSignature: context.contextSignature,
@@ -135,7 +140,6 @@ function rawRequest(
 describe("protected approval handoff transport", () => {
   it("serves the isolated authority over pinned TLS and refuses wrong pins and malformed input", async () => {
     const f = await fixture();
-    const keys = { caller: f.caller, broker: f.broker };
     let server: HandoffServer | undefined;
     try {
       server = await serveHandoffAuthority({ authority: f.authority });
@@ -143,7 +147,7 @@ describe("protected approval handoff transport", () => {
       const before = await readFile(journalPath, "utf8");
       const wrong = new HandoffAuthorityClient(server.url, "A".repeat(43));
       const requestId = randomUUID();
-      const built = envelope(keys, requestId);
+      const built = await envelope(f, requestId);
       await expect(wrong.submit(built.submit)).rejects.toThrow("pin mismatch");
       expect(await readFile(journalPath, "utf8")).toBe(before);
 
@@ -256,8 +260,22 @@ describe("protected approval handoff transport", () => {
           signature: signP256(f.broker.privateKey, handoffStatusMessage(BROKER, requestId)),
         }),
       ).toEqual({ state: "delivered" });
+
+      const deniedId = randomUUID();
+      const deniedBuilt = await envelope(f, deniedId);
+      const pinned = new HandoffAuthorityClient(server.url, pin);
+      expect(await pinned.submit(deniedBuilt.submit)).toMatchObject({ state: "waiting" });
+      expect(await pinned.deny(deniedId)).toEqual({ state: "denied", request: deniedId });
+      expect(
+        await pinned.status({
+          broker: BROKER,
+          request: deniedId,
+          signature: signP256(f.broker.privateKey, handoffStatusMessage(BROKER, deniedId)),
+        }),
+      ).toEqual({ state: "denied" });
     } finally {
       if (server) await server.close();
+      await f.authority.close();
     }
   });
 });

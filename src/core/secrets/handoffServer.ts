@@ -28,6 +28,7 @@ const ROUTES = new Set([
   "/v1/handoff/submit",
   "/v1/handoff/approvals",
   "/v1/handoff/approve",
+  "/v1/handoff/deny",
   "/v1/handoff/control",
   "/v1/handoff/claim",
   "/v1/handoff/status",
@@ -110,6 +111,14 @@ export async function serveHandoffAuthority(options: {
           200,
           await options.authority.approve(one.request, one.decision as RemoteDecision),
         );
+      }
+      if (path === "/v1/handoff/deny") {
+        if (!body || typeof body !== "object" || Array.isArray(body)) {
+          return reply(response, 400, { error: "bad-request" });
+        }
+        const one = body as { request?: unknown };
+        if (typeof one.request !== "string") return reply(response, 400, { error: "bad-request" });
+        return reply(response, 200, await options.authority.deny(one.request));
       }
       if (path === "/v1/handoff/control") {
         return reply(

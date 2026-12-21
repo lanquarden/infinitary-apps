@@ -289,6 +289,15 @@ export function verifyRowsDecision(
   return verifyMessage(publicKey, rowsDecisionMessage(fields), signature);
 }
 
+/** Verify another device-signed message with the same enrolled approval-key rules. */
+export function verifyApprovalMessage(
+  publicKey: string,
+  message: string,
+  signature: string,
+): boolean {
+  return verifyMessage(publicKey, message, signature);
+}
+
 function verifyMessage(publicKey: string, message: string, signature: string): boolean {
   const held = approvalKeyOf(publicKey);
   if (!held) return false;

@@ -49,6 +49,10 @@ export class HandoffAuthorityClient {
     return this.post("/v1/handoff/approve", { request, decision });
   }
 
+  deny(request: string): Promise<HandoffDecisionAnswer> {
+    return this.post("/v1/handoff/deny", { request });
+  }
+
   control(envelope: HandoffControlEnvelope): Promise<HandoffControlAnswer> {
     return this.post("/v1/handoff/control", envelope);
   }

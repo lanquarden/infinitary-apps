@@ -1,3 +1,4 @@
+import { createPrivateKey, createPublicKey } from "node:crypto";
 import {
   HANDOFF_REQUEST_FORMAT,
   HANDOFF_REQUEST_LIFETIME_MS,
@@ -7,17 +8,14 @@ import {
   handoffContextMessage,
   handoffRequestSchema,
 } from "@shared/handoff";
-import { signP256 } from "./handoffCrypto";
+import type { CustodyRead, CustodyWrite, SecretCustody } from "./custody";
+import { generateP256, signP256, validP256PublicKey } from "./handoffCrypto";
 
-/** The identity a custom-profile headless home keeps for its own caller context. */
-export type HandoffRequesterIdentity = { home: string; privateKey: string };
+/** The identity a custom-profile headless home keeps in its own isolated custody. */
+type HandoffRequesterIdentity = { home: string; privateKey: string };
 
-/**
- * The fields the host authenticates before calling this helper: the home's
- * own id, the owner, the task that holds the authenticated channel, and the
- * caller. Nothing here comes from the agent's request body.
- */
-export type HandoffTrustedContext = {
+/** The fields the host authenticates before this module signs anything; none comes from the agent. */
+type HandoffTrustedContext = {
   home: string;
   owner: string;
   task: string;
@@ -33,14 +31,88 @@ export type HandoffContextPreparation =
   | ({ ok: true; reason: string } & HandoffContextAssertion)
   | { ok: false; why: "identity" | "trusted" | "reason" | "lifetime" | "clock" };
 
+export type HandoffHostPreparation =
+  | HandoffContextPreparation
+  | { ok: false; why: "authentication" | "non-owner" };
+
+/** What the host's authenticated channel resolves for one credential; never supplied by the agent. */
+export type HandoffAuthenticatedCaller = {
+  home: string;
+  owner: string;
+  task: string;
+  caller: string;
+  role: "owner" | "non-owner";
+};
+
+export type HandoffRequesterHostOptions = {
+  /** This home's own isolated custody; the caller signing key never leaves it or the host's signer. */
+  custody: SecretCustody;
+  /** Resolve the host credential (task channel or session) to the authenticated caller. */
+  authenticate: (
+    credential: unknown,
+  ) => HandoffAuthenticatedCaller | undefined | Promise<HandoffAuthenticatedCaller | undefined>;
+  /** First open only: creates the home's caller signing identity in custody. */
+  initialize?: { home: string };
+  now?: () => number;
+  lifetimeMs?: number;
+};
+
+export type HandoffRequesterHostOpen =
+  | { state: "open"; host: HandoffRequesterHost }
+  | { state: "locked" | "unavailable" | "tampered" | "uninitialized" };
+
+const IDENTITY_FORMAT = "infinitary-handoff-caller/1";
+type StoredIdentity = { format: typeof IDENTITY_FORMAT; home: string; privateKey: string };
+
+function parseIdentity(text: string): HandoffRequesterIdentity | undefined {
+  try {
+    const stored = JSON.parse(text) as Partial<StoredIdentity>;
+    if (
+      stored.format !== IDENTITY_FORMAT ||
+      typeof stored.home !== "string" ||
+      !handoffCallerContextSchema.shape.home.safeParse(stored.home).success ||
+      typeof stored.privateKey !== "string"
+    )
+      return undefined;
+    const privateKey = createPrivateKey({
+      key: Buffer.from(stored.privateKey, "base64"),
+      format: "der",
+      type: "pkcs8",
+    });
+    const publicKey = createPublicKey(privateKey)
+      .export({ type: "spki", format: "der" })
+      .toString("base64");
+    if (!validP256PublicKey(publicKey)) return undefined;
+    return { home: stored.home, privateKey: stored.privateKey };
+  } catch {
+    return undefined;
+  }
+}
+
+function publicKeyOf(privateKey: string): string | undefined {
+  try {
+    const key = createPrivateKey({
+      key: Buffer.from(privateKey, "base64"),
+      format: "der",
+      type: "pkcs8",
+    });
+    const publicKey = createPublicKey(key)
+      .export({ type: "spki", format: "der" })
+      .toString("base64");
+    return validP256PublicKey(publicKey) ? publicKey : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
- * Resolve owner/task/caller from host-authenticated context, take only the
- * reason as untrusted display text, and sign the context assertion the broker
- * attaches to its exact-use request. Any owner, task, caller or home field
- * the agent supplied in its own payload is ignored by construction: only
- * `agent.reason` is read.
+ * Resolve owner/task/caller only from the host's authenticated credential,
+ * take only the reason as untrusted display text, and sign the context
+ * assertion the broker attaches to its exact-use request. Any owner, task,
+ * caller or home field the agent supplied in its own payload is ignored by
+ * construction: only `agent.reason` is read.
  */
-export function prepareHandoffContext(input: {
+function prepareHandoffContext(input: {
   identity: HandoffRequesterIdentity;
   trusted: HandoffTrustedContext;
   agent: unknown;
@@ -89,6 +161,129 @@ export function prepareHandoffContext(input: {
     return { ok: false, why: "identity" };
   }
   return { ok: true, reason, context, contextSignature };
+}
+
+/**
+ * The opt-in host entry for a custom-profile headless home: it keeps the
+ * home's caller key in isolated custody, authenticates each request's host
+ * credential itself, refuses a non-owner caller, and returns only the signed
+ * context plus untrusted reason to the broker. The agent cannot name its own
+ * home, owner, task, caller or key.
+ */
+export class HandoffRequesterHost {
+  private closed = false;
+
+  private constructor(
+    readonly home: string,
+    readonly publicKey: string,
+    private readonly privateKey: string,
+    private readonly authenticate: HandoffRequesterHostOptions["authenticate"],
+    private readonly now: () => number,
+    private readonly lifetimeMs: number | undefined,
+  ) {}
+
+  static async open(options: HandoffRequesterHostOptions): Promise<HandoffRequesterHostOpen> {
+    const now = options.now ?? Date.now;
+    let read: CustodyRead;
+    try {
+      read = await options.custody.read("root");
+    } catch {
+      return { state: "unavailable" };
+    }
+    if (read.kind === "locked" || read.kind === "unavailable") return { state: read.kind };
+    if (read.kind === "value") {
+      let text: string;
+      try {
+        text = read.bytes.toString("utf8");
+      } finally {
+        read.bytes.fill(0);
+      }
+      const identity = parseIdentity(text);
+      if (!identity) return { state: "tampered" };
+      const publicKey = publicKeyOf(identity.privateKey);
+      if (!publicKey) return { state: "tampered" };
+      return {
+        state: "open",
+        host: new HandoffRequesterHost(
+          identity.home,
+          publicKey,
+          identity.privateKey,
+          options.authenticate,
+          now,
+          options.lifetimeMs,
+        ),
+      };
+    }
+    if (!options.initialize) return { state: "uninitialized" };
+    const home = options.initialize.home;
+    if (!handoffCallerContextSchema.shape.home.safeParse(home).success) {
+      return { state: "tampered" };
+    }
+    const pair = generateP256();
+    const stored: StoredIdentity = {
+      format: IDENTITY_FORMAT,
+      home,
+      privateKey: pair.privateKey,
+    };
+    let written: CustodyWrite;
+    try {
+      written = await options.custody.write("root", Buffer.from(JSON.stringify(stored)));
+    } catch {
+      written = "unavailable";
+    }
+    if (written !== "stored") return { state: written };
+    return {
+      state: "open",
+      host: new HandoffRequesterHost(
+        home,
+        pair.publicKey,
+        pair.privateKey,
+        options.authenticate,
+        now,
+        options.lifetimeMs,
+      ),
+    };
+  }
+
+  /** Sign a caller context only for a host-authenticated owner credential. */
+  async prepare(input: { credential: unknown; agent: unknown }): Promise<HandoffHostPreparation> {
+    if (this.closed || !this.privateKey) return { ok: false, why: "identity" };
+    let authenticated: HandoffAuthenticatedCaller | undefined;
+    try {
+      authenticated = await this.authenticate(input.credential);
+    } catch {
+      authenticated = undefined;
+    }
+    if (
+      !authenticated ||
+      typeof authenticated !== "object" ||
+      typeof authenticated.home !== "string" ||
+      typeof authenticated.owner !== "string" ||
+      typeof authenticated.task !== "string" ||
+      typeof authenticated.caller !== "string" ||
+      (authenticated.role !== "owner" && authenticated.role !== "non-owner")
+    )
+      return { ok: false, why: "authentication" };
+    if (authenticated.role !== "owner") return { ok: false, why: "non-owner" };
+    if (authenticated.home !== this.home) return { ok: false, why: "trusted" };
+    return prepareHandoffContext({
+      identity: { home: this.home, privateKey: this.privateKey },
+      trusted: {
+        home: authenticated.home,
+        owner: authenticated.owner,
+        task: authenticated.task,
+        caller: authenticated.caller,
+      },
+      agent: input.agent,
+      requestedAt: this.now(),
+      ...(this.lifetimeMs !== undefined ? { lifetimeMs: this.lifetimeMs } : {}),
+    });
+  }
+
+  /** Drop the in-memory signer; a later prepare refuses until the host reopens it. */
+  close(): void {
+    this.closed = true;
+  }
 }
 
 /**

@@ -425,6 +425,16 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the source is stopped and nothing is kept; the crewmate asks again for fewer secrets at a time",
     ),
   },
+  "src/core/secrets/handoffClient.ts": {
+    MAX_RESPONSE_BYTES: physical(
+      "an authority response over 1 MiB is refused and not buffered; the broker treats the answer as unavailable",
+    ),
+  },
+  "src/core/secrets/handoffServer.ts": {
+    MAX_BODY_BYTES: physical(
+      "a request body over 128 KiB is refused with 400 and never parsed; signed envelopes are far smaller",
+    ),
+  },
   "src/core/browser/browserLimit.ts": {
     TASK_BROWSERS_FLOOR: record("every computer runs one task browser, however little memory it reads"),
     TASK_BROWSERS_CEILING: record(

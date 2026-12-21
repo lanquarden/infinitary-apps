@@ -1,16 +1,14 @@
 import { createPrivateKey, createPublicKey, randomUUID } from "node:crypto";
+import { constants as fsConstants } from "node:fs";
 import { mkdir, open, readFile, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 import {
   type HandoffGrant,
   type HandoffRequest,
-  handoffCanonical,
   handoffGrantMessage,
   handoffGrantSchema,
   handoffRequestSchema,
 } from "@shared/handoff";
-import { approvalKey } from "./approvals";
-import type { ApprovalDevice } from "./authority";
 import {
   type CustodyRead,
   type CustodyWrite,
@@ -47,14 +45,13 @@ export type HandoffAuthorityRecord = {
   home: string;
   authorityPublicKey: string;
   sealedAuthorityKey: SealedBytes;
-  devices: ApprovalDevice[];
   callers: HandoffCallerRoot[];
+  /** Exactly one configured broker: no second broker can query, cancel, deny or claim another's request. */
   brokers: HandoffBrokerRoot[];
 };
 
 export type HandoffInit = {
   home?: string;
-  devices: ApprovalDevice[];
   callers: HandoffCallerRoot[];
   brokers: HandoffBrokerRoot[];
 };
@@ -89,7 +86,7 @@ const HEX64 = /^[0-9a-f]{64}$/;
 const KEY_AAD = "infinitary-handoff-authority-key/1";
 
 export class HandoffStoreError extends Error {
-  constructor(readonly state: "locked" | "unavailable" | "tampered") {
+  constructor(readonly state: "locked" | "unavailable" | "tampered" | "lost") {
     super(`Handoff store is ${state}.`);
   }
 }
@@ -98,98 +95,77 @@ function validP256(publicKey: string): boolean {
   return validP256PublicKey(publicKey);
 }
 
-function validCaller(caller: HandoffCallerRoot): boolean {
+function validCaller(caller: unknown): caller is HandoffCallerRoot {
+  if (!caller || typeof caller !== "object" || Array.isArray(caller)) return false;
+  const one = caller as Partial<HandoffCallerRoot>;
   return (
-    typeof caller.home === "string" &&
-    TEXT.test(caller.home) &&
-    typeof caller.owner === "string" &&
-    TEXT.test(caller.owner) &&
-    typeof caller.publicKey === "string" &&
-    validP256(caller.publicKey) &&
-    (caller.label === undefined || (typeof caller.label === "string" && TEXT.test(caller.label)))
+    typeof one.home === "string" &&
+    TEXT.test(one.home) &&
+    typeof one.owner === "string" &&
+    TEXT.test(one.owner) &&
+    typeof one.publicKey === "string" &&
+    validP256(one.publicKey) &&
+    (one.label === undefined || (typeof one.label === "string" && TEXT.test(one.label)))
   );
 }
 
-function validBroker(broker: HandoffBrokerRoot): boolean {
+function validBroker(broker: unknown): broker is HandoffBrokerRoot {
+  if (!broker || typeof broker !== "object" || Array.isArray(broker)) return false;
+  const one = broker as Partial<HandoffBrokerRoot>;
   return (
-    typeof broker.broker === "string" &&
-    TOKEN.test(broker.broker) &&
-    typeof broker.publicKey === "string" &&
-    validP256(broker.publicKey) &&
-    (broker.label === undefined || (typeof broker.label === "string" && TEXT.test(broker.label)))
+    typeof one.broker === "string" &&
+    TOKEN.test(one.broker) &&
+    typeof one.publicKey === "string" &&
+    validP256(one.publicKey) &&
+    (one.label === undefined || (typeof one.label === "string" && TEXT.test(one.label)))
   );
 }
 
-function validDevice(device: ApprovalDevice): boolean {
-  return (
-    typeof device.device === "string" &&
-    TEXT.test(device.device) &&
-    typeof device.label === "string" &&
-    TEXT.test(device.label) &&
-    Number.isInteger(device.generation) &&
-    device.generation > 0 &&
-    typeof device.publicKey === "string" &&
-    approvalKey(device.publicKey) !== undefined
-  );
+function validCallers(callers: unknown): callers is HandoffCallerRoot[] {
+  if (!Array.isArray(callers) || callers.length === 0) return false;
+  const seen = new Set<string>();
+  return callers.every((caller) => {
+    if (!validCaller(caller)) return false;
+    const key = `${caller.home}\u0000${caller.owner}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
-function validInit(init: HandoffInit): boolean {
-  const callerKeys = new Set<string>();
-  const brokerIds = new Set<string>();
-  const deviceIds = new Set<string>();
+function validBrokers(brokers: unknown): brokers is HandoffBrokerRoot[] {
+  // One broker keeps every follow-up route bound to the submitting broker.
+  return Array.isArray(brokers) && brokers.length === 1 && validBroker(brokers[0]);
+}
+
+function validInit(init: unknown): init is HandoffInit {
+  if (!init || typeof init !== "object" || Array.isArray(init)) return false;
+  const one = init as Partial<HandoffInit>;
   return (
-    (init.home === undefined || (typeof init.home === "string" && TEXT.test(init.home))) &&
-    Array.isArray(init.devices) &&
-    init.devices.length > 0 &&
-    init.devices.every((device) => {
-      const fresh = validDevice(device) && !deviceIds.has(device.device);
-      deviceIds.add(device.device);
-      return fresh;
-    }) &&
-    Array.isArray(init.callers) &&
-    init.callers.length > 0 &&
-    init.callers.every((caller) => {
-      const key = `${caller.home}\u0000${caller.owner}`;
-      const fresh = validCaller(caller) && !callerKeys.has(key);
-      callerKeys.add(key);
-      return fresh;
-    }) &&
-    Array.isArray(init.brokers) &&
-    init.brokers.length > 0 &&
-    init.brokers.every((broker) => {
-      const fresh = validBroker(broker) && !brokerIds.has(broker.broker);
-      brokerIds.add(broker.broker);
-      return fresh;
-    })
+    (one.home === undefined || (typeof one.home === "string" && TEXT.test(one.home))) &&
+    validCallers(one.callers) &&
+    validBrokers(one.brokers)
   );
 }
 
 function validRecord(record: unknown): record is HandoffAuthorityRecord {
-  if (!record || typeof record !== "object") return false;
+  if (!record || typeof record !== "object" || Array.isArray(record)) return false;
   const one = record as Partial<HandoffAuthorityRecord>;
+  const sealed = one.sealedAuthorityKey;
   return (
     one.format === "infinitary-handoff-authority/1" &&
     typeof one.home === "string" &&
     TEXT.test(one.home) &&
     typeof one.authorityPublicKey === "string" &&
     validP256(one.authorityPublicKey) &&
-    one.sealedAuthorityKey !== undefined &&
-    typeof one.sealedAuthorityKey.iv === "string" &&
-    typeof one.sealedAuthorityKey.tag === "string" &&
-    typeof one.sealedAuthorityKey.data === "string" &&
-    Array.isArray(one.devices) &&
-    one.devices.length > 0 &&
-    new Set(one.devices.map((device) => device.device)).size === one.devices.length &&
-    one.devices.every(validDevice) &&
-    Array.isArray(one.callers) &&
-    one.callers.length > 0 &&
-    new Set(one.callers.map((caller) => `${caller.home}\u0000${caller.owner}`)).size ===
-      one.callers.length &&
-    one.callers.every(validCaller) &&
-    Array.isArray(one.brokers) &&
-    one.brokers.length > 0 &&
-    new Set(one.brokers.map((broker) => broker.broker)).size === one.brokers.length &&
-    one.brokers.every(validBroker)
+    !!sealed &&
+    typeof sealed === "object" &&
+    !Array.isArray(sealed) &&
+    typeof sealed.iv === "string" &&
+    typeof sealed.tag === "string" &&
+    typeof sealed.data === "string" &&
+    validCallers(one.callers) &&
+    validBrokers(one.brokers)
   );
 }
 
@@ -207,7 +183,7 @@ function validEntry(
     return (
       parsed.success &&
       typeof one.digest === "string" &&
-      one.digest === sha256(handoffCanonical(parsed.data))
+      one.digest === sha256(canonical(parsed.data))
     );
   }
   if (!requestId(one.request) || !digest(one.digest)) return false;
@@ -283,7 +259,7 @@ function parseHead(text: string): Head | undefined {
  * root beside stored data, or a locked/unavailable custody refuses to open.
  */
 export class HandoffStore {
-  private broken: "tampered" | "locked" | "unavailable" | undefined;
+  private broken: "tampered" | "locked" | "unavailable" | "lost" | undefined;
 
   private constructor(
     readonly dir: string,
@@ -292,7 +268,8 @@ export class HandoffStore {
     readonly record: HandoffAuthorityRecord,
     readonly authorityPrivateKey: string,
     private readonly lines: HandoffJournalLine[],
-    private readonly head: Head,
+    private head: Head,
+    private journalBytes: number,
     private readonly now: () => number,
   ) {}
 
@@ -381,7 +358,7 @@ export class HandoffStore {
       const { mac, ...rest } = line;
       if (
         typeof mac !== "string" ||
-        !keys.verify("journal", lastMac + handoffCanonical(rest), mac) ||
+        !keys.verify("journal", lastMac + canonical(rest), mac) ||
         !validEntry(rest.entry, line.seq, stored.record) ||
         !Number.isInteger(line.at) ||
         line.at < 0
@@ -402,6 +379,7 @@ export class HandoffStore {
         authorityPrivateKey,
         lines,
         head,
+        Buffer.byteLength(journalText, "utf8"),
         now,
       ),
     };
@@ -425,7 +403,6 @@ export class HandoffStore {
         Buffer.from(pair.privateKey, "base64"),
         KEY_AAD,
       ),
-      devices: structuredClone(init.devices),
       callers: structuredClone(init.callers),
       brokers: structuredClone(init.brokers),
     };
@@ -452,7 +429,7 @@ export class HandoffStore {
     }
     return {
       state: "open",
-      store: new HandoffStore(dir, custody, keys, record, pair.privateKey, [], head, now),
+      store: new HandoffStore(dir, custody, keys, record, pair.privateKey, [], head, 0, now),
     };
   }
 
@@ -465,33 +442,117 @@ export class HandoffStore {
   }
 
   /** The write state once an append became uncertain; read-only calls also refuse from then on. */
-  get brokenState(): "tampered" | "locked" | "unavailable" | undefined {
+  get brokenState(): "tampered" | "locked" | "unavailable" | "lost" | undefined {
     return this.broken;
+  }
+
+  /** Release the derived keys when the authority shuts down; no later call may use them. */
+  close(): void {
+    this.broken = this.broken ?? "unavailable";
+    this.keys.destroy();
+  }
+
+  /**
+   * Verify the live custody root, head and journal continuity before each
+   * write: a root or head lost or replaced after open, or another writer's
+   * head, refuses the write instead of overwriting it from cached state.
+   */
+  private async liveState(
+    extraJournalBytes = 0,
+  ): Promise<
+    { ok: true; head: Head } | { ok: false; state: "lost" | "tampered" | "locked" | "unavailable" }
+  > {
+    let journalSize: number;
+    try {
+      journalSize = (await stat(join(this.dir, "handoff-journal.jsonl"))).size;
+    } catch (error) {
+      return {
+        ok: false,
+        state: (error as NodeJS.ErrnoException).code === "ENOENT" ? "tampered" : "unavailable",
+      };
+    }
+    if (journalSize !== this.journalBytes + extraJournalBytes)
+      return { ok: false, state: "tampered" };
+    let root: CustodyRead;
+    try {
+      root = await this.custody.read("root");
+    } catch {
+      return { ok: false, state: "unavailable" };
+    }
+    if (root.kind === "locked" || root.kind === "unavailable")
+      return { ok: false, state: root.kind };
+    if (root.kind !== "value") return { ok: false, state: "lost" };
+    let rootMatches = false;
+    try {
+      rootMatches =
+        root.bytes.length === 32 && sha256(root.bytes).slice(0, 16) === this.keys.fingerprint;
+    } finally {
+      root.bytes.fill(0);
+    }
+    if (!rootMatches) return { ok: false, state: "lost" };
+    let headRead: CustodyRead;
+    try {
+      headRead = await this.custody.read("authority-head");
+    } catch {
+      return { ok: false, state: "unavailable" };
+    }
+    if (headRead.kind === "locked" || headRead.kind === "unavailable")
+      return { ok: false, state: headRead.kind };
+    if (headRead.kind !== "value") return { ok: false, state: "tampered" };
+    const head = parseHead(headRead.bytes.toString("utf8"));
+    const lastMac = this.lines.at(-1)?.mac ?? "";
+    if (
+      !head ||
+      head.revision !== this.head.revision ||
+      head.digest !== this.head.digest ||
+      head.journal.seq !== this.lines.length ||
+      head.journal.mac !== lastMac
+    )
+      return { ok: false, state: "tampered" };
+    return { ok: true, head };
   }
 
   /** Append one entry, sync the journal, then move the custody head. Refuses once a write is uncertain. */
   async append(entry: HandoffJournalEntry, at = this.now()): Promise<number> {
     if (this.broken) throw new HandoffStoreError(this.broken);
+    const live = await this.liveState();
+    if (!live.ok) {
+      this.broken = live.state;
+      throw new HandoffStoreError(live.state);
+    }
     const seq = this.lines.length;
     const body = { seq, at, entry };
-    const mac = this.keys.mac("journal", (this.lines.at(-1)?.mac ?? "") + handoffCanonical(body));
+    const mac = this.keys.mac("journal", (this.lines.at(-1)?.mac ?? "") + canonical(body));
     const line: HandoffJournalLine = { ...body, mac };
     const path = join(this.dir, "handoff-journal.jsonl");
+    const bytes = Buffer.from(`${JSON.stringify(line)}\n`);
+    let writeFailure: NodeJS.ErrnoException | undefined;
     try {
-      const handle = await open(path, "a", 0o600);
+      // No O_CREAT: a journal that vanished after open is never silently recreated.
+      const handle = await open(path, fsConstants.O_WRONLY | fsConstants.O_APPEND, 0o600);
       try {
-        await handle.write(`${JSON.stringify(line)}\n`);
+        const written = await handle.write(bytes);
+        if (written.bytesWritten !== bytes.length) throw new Error("short journal write");
         await handle.sync();
       } finally {
         await handle.close();
       }
-    } catch {
-      this.broken = "unavailable";
-      throw new HandoffStoreError("unavailable");
+    } catch (error) {
+      writeFailure = error as NodeJS.ErrnoException;
+    }
+    if (writeFailure) {
+      const state = writeFailure.code === "ENOENT" ? "tampered" : "unavailable";
+      this.broken = state;
+      throw new HandoffStoreError(state);
+    }
+    const stillLive = await this.liveState(bytes.length);
+    if (!stillLive.ok) {
+      this.broken = stillLive.state;
+      throw new HandoffStoreError(stillLive.state);
     }
     const nextHead: Head = {
-      revision: this.head.revision,
-      digest: this.head.digest,
+      revision: stillLive.head.revision,
+      digest: stillLive.head.digest,
       journal: { seq: seq + 1, mac },
     };
     let moved: CustodyWrite;
@@ -504,11 +565,13 @@ export class HandoffStore {
       this.broken = moved;
       throw new HandoffStoreError(moved);
     }
+    this.head = nextHead;
+    this.journalBytes += bytes.length;
     this.lines.push(line);
     return seq;
   }
 }
 
 export function handoffRequestDigest(request: HandoffRequest): string {
-  return sha256(handoffCanonical(request));
+  return sha256(canonical(request));
 }

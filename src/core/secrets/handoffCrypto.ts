@@ -3,14 +3,11 @@ import {
   createDecipheriv,
   createPrivateKey,
   createPublicKey,
-  constants as cryptoConstants,
   generateKeyPairSync,
   randomBytes,
   sign,
   verify,
 } from "node:crypto";
-import { approvalKey } from "./approvals";
-
 /** DER SPKI, base64, of a P-256 key: caller homes, the broker and the authority's own signing key. */
 export function validP256PublicKey(publicKey: string): boolean {
   try {
@@ -57,28 +54,6 @@ export function verifyP256(publicKey: string, message: string, signature: string
       "sha256",
       Buffer.from(message),
       { key, dsaEncoding: "der" },
-      Buffer.from(signature, "base64"),
-    );
-  } catch {
-    return false;
-  }
-}
-
-/** Verify a message under an enrolled device key, P-256 or Windows Hello's RSA-2048. */
-export function verifyDeviceMessage(
-  publicKey: string,
-  message: string,
-  signature: string,
-): boolean {
-  const key = approvalKey(publicKey);
-  if (!key) return false;
-  try {
-    return verify(
-      "sha256",
-      Buffer.from(message),
-      key.asymmetricKeyType === "rsa"
-        ? { key, padding: cryptoConstants.RSA_PKCS1_PADDING }
-        : { key, dsaEncoding: "der" },
       Buffer.from(signature, "base64"),
     );
   } catch {

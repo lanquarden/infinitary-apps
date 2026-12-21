@@ -6,9 +6,10 @@ import {
   randomUUID,
   sign as signing,
 } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
+  type HandoffCallerContext,
   type HandoffRequest,
   handoffApprovalsMessage,
   handoffClaimMessage,
@@ -24,6 +25,7 @@ import {
   disposableCustody,
 } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { hostEnv } from "../hostEnv";
 import { decisionMessage } from "./approvals";
 import type { ApprovalDevice } from "./authority";
 import {
@@ -35,19 +37,21 @@ import {
   verifyHandoffGrant,
 } from "./handoffAuthority";
 import { generateP256, signP256 } from "./handoffCrypto";
-import { buildHandoffRequest, prepareHandoffContext } from "./handoffRequester";
+import { HandoffDeviceFlow, handoffDevicesFromProtected } from "./handoffDeviceFlow";
+import { buildHandoffRequest, HandoffRequesterHost } from "./handoffRequester";
 import { handoffRequestDigest } from "./handoffStore";
+import { ProtectedSecrets } from "./protected";
 
 /**
  * Intent: the protected approval handoff authority keeps authority, device
  * confirmation, trust roots and the decision journal outside the agent's
  * request and shows an enrolled device the exact use before any one-attempt
- * grant exists (docs/secrets.md, "Protected approval handoff"; HOO-37).
+ * grant exists (docs/secrets.md, "Protected approval handoff").
  */
 
 const HOME = "custom-profile-home";
 const OWNER = "Lorena";
-const TASK = "19fe9378";
+const TASK = "task-example-01";
 const CALLER = "profile:manolo";
 const BROKER = "manolo-broker";
 const AUTHORITY_HOME = "authority-home";
@@ -95,26 +99,49 @@ function publicDevice(device: TestDevice): ApprovalDevice {
 
 type World = Awaited<ReturnType<typeof makeWorld>>;
 
-async function makeWorld(options: { devices?: TestDevice[]; custody?: DisposableCustody } = {}) {
+function authenticateFor() {
+  return (credential: unknown) =>
+    credential === "owner-channel"
+      ? { home: HOME, owner: OWNER, task: TASK, caller: CALLER, role: "owner" as const }
+      : credential === "guest-channel"
+        ? { home: HOME, owner: OWNER, task: TASK, caller: CALLER, role: "non-owner" as const }
+        : undefined;
+}
+
+async function makeWorld(
+  options: {
+    devices?: TestDevice[];
+    deviceDirectory?: () => readonly ApprovalDevice[];
+    custody?: DisposableCustody;
+  } = {},
+) {
   const clock = { now: NOW };
   const dir = scratchDir("handoff-authority-");
   const custody = options.custody ?? disposableCustody();
-  const caller = generateP256();
+  const requesterCustody = disposableCustody();
+  const openedHost = await HandoffRequesterHost.open({
+    custody: requesterCustody,
+    initialize: { home: HOME },
+    authenticate: authenticateFor(),
+    now: () => clock.now,
+  });
+  if (openedHost.state !== "open")
+    throw new Error(`requester host did not open: ${openedHost.state}`);
+  const host = openedHost.host;
   const broker = generateP256();
   const p256 = p256Device("device-p256-01");
   const rsa = rsaDevice("device-rsa-01");
   const devices = options.devices ?? [p256, rsa];
+  const deviceList = devices.map(publicDevice);
   const init = {
     home: AUTHORITY_HOME,
-    devices: devices.map(publicDevice),
-    callers: [
-      { home: HOME, owner: OWNER, publicKey: caller.publicKey, label: "Manolo custom home" },
-    ],
+    callers: [{ home: HOME, owner: OWNER, publicKey: host.publicKey, label: "Manolo custom home" }],
     brokers: [{ broker: BROKER, publicKey: broker.publicKey, label: "Manolo broker" }],
   };
   const opening = await HandoffAuthority.open({
     dir,
     custody,
+    devices: options.deviceDirectory ?? (() => deviceList),
     initialize: init,
     now: () => clock.now,
   });
@@ -123,9 +150,11 @@ async function makeWorld(options: { devices?: TestDevice[]; custody?: Disposable
     clock,
     dir,
     custody,
-    caller,
+    requesterCustody,
+    host,
     broker,
     devices,
+    deviceList,
     p256,
     rsa,
     init,
@@ -137,31 +166,44 @@ function openWorld(world: World, overrides: { dir?: string; custody?: Disposable
   return HandoffAuthority.open({
     dir: overrides.dir ?? world.dir,
     custody: overrides.custody ?? world.custody,
+    devices: () => world.deviceList,
     now: () => world.clock.now,
   });
 }
 
-function trustedContext(
+async function trustedContext(
   world: World,
   options: { at?: number; lifetimeMs?: number; reason?: string } = {},
 ) {
-  const prepared = prepareHandoffContext({
-    identity: { home: HOME, privateKey: world.caller.privateKey },
-    trusted: { home: HOME, owner: OWNER, task: TASK, caller: CALLER },
+  let host = world.host;
+  if (options.lifetimeMs !== undefined) {
+    const opened = await HandoffRequesterHost.open({
+      custody: world.requesterCustody,
+      authenticate: authenticateFor(),
+      now: () => world.clock.now,
+      lifetimeMs: options.lifetimeMs,
+    });
+    if (opened.state !== "open") throw new Error(`host did not open: ${opened.state}`);
+    host = opened.host;
+  }
+  const prepared = await host.prepare({
+    credential: "owner-channel",
     agent: {
       reason: options.reason ?? "Read the pilot vault password for the crew's request.",
       owner: "agent-supplied-owner",
       task: "agent-supplied-task",
       caller: "agent-supplied-caller",
     },
-    requestedAt: options.at ?? world.clock.now,
-    ...(options.lifetimeMs !== undefined ? { lifetimeMs: options.lifetimeMs } : {}),
   });
   if (!prepared.ok) throw new Error(`context was not prepared: ${prepared.why}`);
+  if (options.at !== undefined && options.at !== world.clock.now) {
+    // The host stamps its clock; tests use the world clock, so only same-clock requests are built here.
+    throw new Error("test clock mismatch");
+  }
   return prepared;
 }
 
-function validRequest(
+async function validRequest(
   world: World,
   options: {
     request?: string;
@@ -175,7 +217,7 @@ function validRequest(
     inputDigest?: string;
   } = {},
 ) {
-  const ready = trustedContext(world, options);
+  const ready = await trustedContext(world, options);
   const request = buildHandoffRequest({
     context: ready.context,
     request: options.request ?? randomUUID(),
@@ -194,7 +236,7 @@ function submitEnvelope(
   world: World,
   built: {
     request: HandoffRequest;
-    context: ReturnType<typeof trustedContext>["context"];
+    context: HandoffCallerContext;
     contextSignature: string;
   },
   signedDigest = handoffRequestDigest(built.request),
@@ -209,7 +251,7 @@ function submitEnvelope(
 }
 
 async function submit(world: World, options: Parameters<typeof validRequest>[1] = {}) {
-  const built = validRequest(world, options);
+  const built = await validRequest(world, options);
   const digest = handoffRequestDigest(built.request);
   const answer = await world.authority.submit(submitEnvelope(world, built));
   return { ...built, digest, answer };
@@ -403,7 +445,7 @@ describe("protected approval handoff authority", () => {
   });
   it("binds alias revision, operation, destination, digest and a five-minute deadline, refusing changed, stale or duplicate requests", async () => {
     const world = await makeWorld();
-    const built = validRequest(world);
+    const built = await validRequest(world);
     const digest = handoffRequestDigest(built.request);
     expect(await world.authority.submit(submitEnvelope(world, built))).toMatchObject({
       state: "waiting",
@@ -433,27 +475,42 @@ describe("protected approval handoff authority", () => {
       state: "replayed",
     });
 
-    const overlong = validRequest(world, { lifetimeMs: LIFETIME });
+    const overlong = await trustedContext(world, { lifetimeMs: LIFETIME });
     const overlongContext = {
       ...overlong.context,
       expiresAt: overlong.context.expiresAt + 1,
     };
     const overlongRequest = handoffRequestSchemaFor({
-      ...overlong.request,
-      expiresAt: overlong.request.expiresAt + 1,
+      ...built.request,
+      request: randomUUID(),
+      expiresAt: built.request.expiresAt + 1,
     });
+    const overlongKey = generateP256();
+    const overlongOpened = await HandoffAuthority.open({
+      dir: scratchDir("handoff-overlong-"),
+      custody: disposableCustody(),
+      devices: () => [],
+      initialize: {
+        home: AUTHORITY_HOME,
+        callers: [{ home: HOME, owner: OWNER, publicKey: overlongKey.publicKey }],
+        brokers: [{ broker: BROKER, publicKey: world.broker.publicKey }],
+      },
+      now: () => world.clock.now,
+    });
+    if (overlongOpened.state !== "open") throw new Error(overlongOpened.state);
     expect(
-      await world.authority.submit(
+      await overlongOpened.authority.submit(
         submitEnvelope(world, {
           request: overlongRequest,
           context: overlongContext,
           contextSignature: signP256(
-            world.caller.privateKey,
+            overlongKey.privateKey,
             handoffContextMessage(overlongContext),
           ),
         }),
       ),
     ).toEqual({ state: "expired" });
+    await overlongOpened.authority.close();
 
     const short = await submit(world, { lifetimeMs: 60_000 });
     expect(short.answer).toMatchObject({ state: "waiting", expiresAt: NOW + 60_000 });
@@ -492,6 +549,73 @@ describe("protected approval handoff authority", () => {
         claimEnvelope(world, waitingToCancel.request.request, waitingToCancel.digest),
       ),
     ).toEqual({ state: "cancelled" });
+
+    world.clock.now = NOW;
+    const expiring = await submit(world, { request: randomUUID() });
+    const expiringView = (await viewsFor(world, world.p256)).find(
+      (one) => one.request === expiring.request.request,
+    );
+    expect(
+      await world.authority.approve(
+        expiring.request.request,
+        decisionFor(world, world.p256, expiringView),
+      ),
+    ).toMatchObject({ state: "approved" });
+    world.clock.now = NOW + LIFETIME + 1;
+    expect(await world.authority.status(statusQuery(world, expiring.request.request))).toEqual({
+      state: "expired",
+    });
+    expect(await journalText(world.dir)).toContain('"kind":"expired"');
+    await world.authority.close();
+    world.clock.now = NOW + LIFETIME + 100;
+    const reopenedExpired = await openWorld(world);
+    if (reopenedExpired.state !== "open") throw new Error(reopenedExpired.state);
+    world.clock.now = NOW + 1000;
+    expect(
+      await reopenedExpired.authority.claim(
+        claimEnvelope(world, expiring.request.request, expiring.digest),
+      ),
+    ).toEqual({ state: "expired" });
+
+    let crossingWorld: World | undefined;
+    let bump = false;
+    const crossingBase = disposableCustody();
+    const crossingCustody: DisposableCustody = {
+      ...crossingBase,
+      async write(slot, bytes) {
+        const result = await crossingBase.write(slot, bytes);
+        if (bump && slot === "authority-head" && crossingWorld) {
+          bump = false;
+          crossingWorld.clock.now = NOW + LIFETIME + 1;
+        }
+        return result;
+      },
+    };
+    const crossing = await makeWorld({ custody: crossingCustody });
+    crossingWorld = crossing;
+    const crossingRequest = await submit(crossing, { request: randomUUID() });
+    const crossingView = (await viewsFor(crossing, crossing.p256)).find(
+      (one) => one.request === crossingRequest.request.request,
+    );
+    expect(
+      await crossing.authority.approve(
+        crossingRequest.request.request,
+        decisionFor(crossing, crossing.p256, crossingView),
+      ),
+    ).toMatchObject({ state: "approved" });
+    bump = true;
+    expect(
+      await crossing.authority.claim(
+        claimEnvelope(crossing, crossingRequest.request.request, crossingRequest.digest),
+      ),
+    ).toEqual({ state: "expired" });
+    expect(
+      await crossing.authority.claim(
+        claimEnvelope(crossing, crossingRequest.request.request, crossingRequest.digest),
+      ),
+    ).toEqual({ state: "delivered" });
+    await reopenedExpired.authority.close();
+    await crossing.authority.close();
   });
 
   it("journals commitment before delivery, gives one grant once, and refuses replayed decisions or cancellation after delivery", async () => {
@@ -510,13 +634,18 @@ describe("protected approval handoff authority", () => {
     expect(beforeClaim.map((line) => line.entry.kind)).toEqual(["requested", "committed"]);
     expect(beforeClaim[1]?.entry.grant).toBeDefined();
 
-    const claimed = await world.authority.claim(
-      claimEnvelope(world, submitted.request.request, submitted.digest),
-    );
+    const [firstClaim, secondClaim] = await Promise.all([
+      world.authority.claim(claimEnvelope(world, submitted.request.request, submitted.digest)),
+      world.authority.claim(claimEnvelope(world, submitted.request.request, submitted.digest)),
+    ]);
+    const claimed = firstClaim.state === "grant" ? firstClaim : secondClaim;
+    const otherClaim = claimed === firstClaim ? secondClaim : firstClaim;
     expect(claimed.state).toBe("grant");
+    expect(otherClaim).toEqual({ state: "delivered" });
     if (claimed.state !== "grant") throw new Error("expected grant");
     expect(claimed.grant.attempt).toBe(1);
     expect(verifyHandoffGrant(world.authority.authorityPublicKey, claimed.grant)).toBe(true);
+    expect(await openWorld(world)).toEqual({ state: "busy" });
     const afterClaim = (await journalText(world.dir))
       .trim()
       .split("\n")
@@ -613,20 +742,36 @@ describe("protected approval handoff authority", () => {
         claimEnvelope(world, deniedAfterApproval.request.request, deniedAfterApproval.digest),
       ),
     ).toEqual({ state: "denied" });
+
+    await world.authority.close();
+    const reopened = await openWorld(world);
+    if (reopened.state !== "open") throw new Error(reopened.state);
+    expect(
+      await reopened.authority.claim(
+        claimEnvelope(world, submitted.request.request, submitted.digest),
+      ),
+    ).toEqual({ state: "delivered" });
+    expect(await reopened.authority.status(statusQuery(world, submitted.request.request))).toEqual({
+      state: "delivered",
+    });
+    await reopened.authority.close();
   });
 
   it("fails closed on locked custody, a lost root, changed records, a rolled-back journal and unknown keys", async () => {
     const locked = await makeWorld();
+    await locked.authority.close();
     locked.custody.state = "locked";
     expect(await openWorld(locked)).toEqual({ state: "locked" });
     locked.custody.state = "unavailable";
     expect(await openWorld(locked)).toEqual({ state: "unavailable" });
 
     const lost = await makeWorld();
+    await lost.authority.close();
     lost.custody.slots.delete("root");
     expect(await openWorld(lost)).toEqual({ state: "lost" });
 
     const changedRecord = await makeWorld();
+    await changedRecord.authority.close();
     const recordPath = join(changedRecord.dir, "handoff-authority.json");
     const recordText = await readFile(recordPath, "utf8");
     await writeFile(recordPath, recordText.replace("Lorena", "Other"));
@@ -634,6 +779,7 @@ describe("protected approval handoff authority", () => {
 
     const changedJournal = await makeWorld();
     await submit(changedJournal);
+    await changedJournal.authority.close();
     const journalPath = join(changedJournal.dir, "handoff-journal.jsonl");
     const journal = await readFile(journalPath, "utf8");
     await writeFile(journalPath, journal.replace(ALIAS, "other.alias"));
@@ -653,11 +799,13 @@ describe("protected approval handoff authority", () => {
       claimEnvelope(rolledBack, submitted.request.request, submitted.digest),
     );
     expect(claimed.state).toBe("grant");
+    await rolledBack.authority.close();
     await writeFile(journalPathFor(rolledBack), committedOnly);
     expect(await openWorld(rolledBack)).toEqual({ state: "tampered" });
 
     const restart = await makeWorld();
     const waiting = await submit(restart);
+    await restart.authority.close();
     const restarted = await openWorld(restart);
     expect(restarted.state).toBe("open");
     if (restarted.state !== "open") throw new Error("restart refused");
@@ -684,7 +832,7 @@ describe("protected approval handoff authority", () => {
     ).toEqual({ state: "refused", why: "not-waiting" });
 
     const unknownBroker = await makeWorld();
-    const built = validRequest(unknownBroker);
+    const built = await validRequest(unknownBroker);
     const strangerBroker = generateP256();
     expect(
       await unknownBroker.authority.submit({
@@ -701,6 +849,62 @@ describe("protected approval handoff authority", () => {
         broker: "unknown-broker",
       }),
     ).toEqual({ state: "refused" });
+
+    const twoBrokers = await HandoffAuthority.open({
+      dir: scratchDir("handoff-two-brokers-"),
+      custody: disposableCustody(),
+      devices: () => [],
+      initialize: {
+        home: AUTHORITY_HOME,
+        callers: [{ home: HOME, owner: OWNER, publicKey: generateP256().publicKey }],
+        brokers: [
+          { broker: BROKER, publicKey: generateP256().publicKey },
+          { broker: "second-broker", publicKey: generateP256().publicKey },
+        ],
+      },
+    });
+    expect(twoBrokers).toEqual({ state: "tampered" });
+
+    for (const mutate of [
+      (record: Record<string, unknown>) => ({ ...record, sealedAuthorityKey: null }),
+      (record: Record<string, unknown>) => ({ ...record, callers: [null] }),
+      (record: Record<string, unknown>) => ({ ...record, brokers: [null] }),
+    ]) {
+      const malformed = await makeWorld();
+      await malformed.authority.close();
+      const path = join(malformed.dir, "handoff-authority.json");
+      const stored = JSON.parse(await readFile(path, "utf8")) as {
+        record: Record<string, unknown>;
+      };
+      await writeFile(path, JSON.stringify({ ...stored, record: mutate(stored.record) }));
+      expect(await openWorld(malformed)).toEqual({ state: "tampered" });
+    }
+
+    for (const loss of ["root", "authority-head", "journal"] as const) {
+      const damaged = await makeWorld();
+      const damagedRequest = await submit(damaged, { request: randomUUID() });
+      const damagedView = (await viewsFor(damaged, damaged.p256)).find(
+        (one) => one.request === damagedRequest.request.request,
+      );
+      expect(
+        await damaged.authority.approve(
+          damagedRequest.request.request,
+          decisionFor(damaged, damaged.p256, damagedView),
+        ),
+      ).toMatchObject({ state: "approved" });
+      if (loss === "journal") await rm(join(damaged.dir, "handoff-journal.jsonl"));
+      else damaged.custody.slots.delete(loss);
+      expect(
+        await damaged.authority.claim(
+          claimEnvelope(damaged, damagedRequest.request.request, damagedRequest.digest),
+        ),
+      ).toEqual({ state: loss === "root" ? "lost" : "tampered" });
+      if (loss === "journal") {
+        await expect(readFile(join(damaged.dir, "handoff-journal.jsonl"))).rejects.toThrow();
+      } else {
+        expect(await journalText(damaged.dir)).not.toContain('"kind":"delivered"');
+      }
+    }
   });
 
   it("accepts P-256 and Windows Hello RSA-2048 enrolled devices and refuses missing or cross-bound challenges", async () => {
@@ -768,26 +972,28 @@ describe("protected approval handoff authority", () => {
     ).toEqual({ state: "refused", why: "not-waiting" });
 
     const badKey = generateKeyPairSync("ec", { namedCurve: "secp384r1" });
+    const badDevice: ApprovalDevice = {
+      device: "bad-key",
+      label: "Other curve",
+      generation: 1,
+      publicKey: badKey.publicKey.export({ format: "der", type: "spki" }).toString("base64"),
+    };
     const badDir = scratchDir("handoff-bad-key-");
-    const badCustody = disposableCustody();
     const bad = await HandoffAuthority.open({
       dir: badDir,
-      custody: badCustody,
+      custody: disposableCustody(),
+      devices: () => [badDevice],
       initialize: {
         home: AUTHORITY_HOME,
-        devices: [
-          {
-            device: "bad-key",
-            label: "Other curve",
-            generation: 1,
-            publicKey: badKey.publicKey.export({ format: "der", type: "spki" }).toString("base64"),
-          },
-        ],
         callers: [{ home: HOME, owner: OWNER, publicKey: generateP256().publicKey }],
         brokers: [{ broker: BROKER, publicKey: generateP256().publicKey }],
       },
     });
-    expect(bad).toEqual({ state: "tampered" });
+    expect(bad.state).toBe("open");
+    if (bad.state !== "open") throw new Error("bad-key authority did not open");
+    const badSigner = p256Device("bad-key");
+    expect(await bad.authority.approvals(query(badSigner, NOW))).toEqual({ state: "refused" });
+    await bad.authority.close();
   });
 
   it("refuses to grant when a journal append cannot move the custody head, and stays closed on reopen", async () => {
@@ -817,6 +1023,108 @@ describe("protected approval handoff authority", () => {
     ).toEqual({ state: "unavailable" });
     expect(await journalText(world.dir)).toContain('"kind":"committed"');
     failHead = false;
+    await world.authority.close();
     expect(await openWorld(world)).toEqual({ state: "tampered" });
+  });
+
+  it("connects current device enrollment, one-use confirmation, denial and removal to the protected device flow", async () => {
+    const protectedOwner = await ProtectedSecrets.open({
+      dir: scratchDir("handoff-protected-"),
+      custody: disposableCustody(),
+      authentication: { available: async () => true, confirm: async () => true },
+      environment: () => hostEnv({}),
+      initialize: true,
+    });
+    expect(protectedOwner.availability).toBe("available");
+    const deviceKeys = generateP256();
+    const device: ApprovalDevice = {
+      device: "protected-device-01",
+      label: "Phone",
+      generation: 1,
+      publicKey: deviceKeys.publicKey,
+      paired: "paired-phone",
+    };
+    const world = await makeWorld({ deviceDirectory: handoffDevicesFromProtected(protectedOwner) });
+    const flow = new HandoffDeviceFlow(
+      world.authority,
+      {
+        device: device.device,
+        generation: device.generation,
+        sign: (message) => signP256(deviceKeys.privateKey, message),
+      },
+      () => world.clock.now,
+    );
+    const beforeEnrollment = await submit(world, { request: randomUUID() });
+    expect(await flow.pending()).toEqual({ state: "refused" });
+
+    const proposal = protectedOwner.proposeAuthority({ rules: [], devices: [device] });
+    if (!proposal) throw new Error("no enrollment proposal");
+    const proof = await protectedOwner.confirmAuthority(
+      proposal.digest,
+      Date.now() + 300_000,
+      "Enroll device",
+    );
+    expect(proof).toBeDefined();
+    expect(await protectedOwner.saveAuthority(proposal.authority, proof)).toBe("stored");
+
+    const pending = await flow.pending();
+    expect(pending.state).toBe("views");
+    if (pending.state !== "views") throw new Error("no views");
+    const view = pending.views.find((one) => one.request === beforeEnrollment.request.request);
+    expect(view).toBeDefined();
+    if (!view) throw new Error("view missing");
+    expect(await flow.allow(view)).toMatchObject({ state: "approved" });
+    expect(await flow.allow(view)).toEqual({ state: "refused", why: "not-waiting" });
+    expect(
+      await world.authority.claim(
+        claimEnvelope(world, beforeEnrollment.request.request, beforeEnrollment.digest),
+      ),
+    ).toMatchObject({ state: "grant" });
+
+    const toDeny = await submit(world, { request: randomUUID() });
+    const denyViews = await flow.pending();
+    if (denyViews.state !== "views") throw new Error("no views");
+    const denyView = denyViews.views.find((one) => one.request === toDeny.request.request);
+    if (!denyView) throw new Error("deny view missing");
+    expect(await flow.deny(denyView.request)).toEqual({
+      state: "denied",
+      request: denyView.request,
+    });
+    expect(
+      await world.authority.claim(claimEnvelope(world, toDeny.request.request, toDeny.digest)),
+    ).toEqual({ state: "denied" });
+
+    const removal = protectedOwner.proposeAuthorityRemoval(
+      { rules: [], devices: [] },
+      "paired-phone",
+      Date.now() + 300_000,
+    );
+    if (!removal) throw new Error("no removal challenge");
+    const fields = {
+      ...removal.challenge,
+      device: device.device,
+      generation: device.generation,
+    };
+    expect(
+      await removal.save({
+        kind: "remote",
+        device: device.device,
+        generation: device.generation,
+        nonce: removal.challenge.nonce,
+        signature: signP256(deviceKeys.privateKey, decisionMessage(fields)),
+      }),
+    ).toBe(true);
+    expect(protectedOwner.authority()?.devices).toEqual([]);
+
+    const afterRemoval = await submit(world, { request: randomUUID() });
+    expect(await flow.pending()).toEqual({ state: "refused" });
+    expect(
+      await flow.allow({
+        ...view,
+        request: afterRemoval.request.request,
+        digest: afterRemoval.digest,
+      }),
+    ).toEqual({ state: "refused", why: "decision" });
+    await world.authority.close();
   });
 });
