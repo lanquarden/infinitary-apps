@@ -87,6 +87,7 @@ const KEY_AAD = "infinitary-handoff-authority-key/1";
 
 export class HandoffStoreError extends Error {
   constructor(readonly state: "locked" | "unavailable" | "tampered" | "lost") {
+    // i18n-exempt: internal typed store state for callers and logs, never shown to a person
     super(`Handoff store is ${state}.`);
   }
 }

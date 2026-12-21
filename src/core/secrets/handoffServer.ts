@@ -36,6 +36,7 @@ const ROUTES = new Set([
 
 function reply(response: ServerResponse, status: number, body: unknown): void {
   const bytes = Buffer.from(JSON.stringify(body));
+  // i18n-exempt: HTTP media type header, not display text for a person
   response.writeHead(status, {
     "content-type": "application/json; charset=utf-8",
     "content-length": bytes.length,
