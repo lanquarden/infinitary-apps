@@ -1,4 +1,5 @@
-import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:https";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { createServer } from "node:https";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { loadOrCreateHomeIdentity } from "../devices/identity";
@@ -126,7 +127,7 @@ export async function serveHandoffAuthority(options: {
       else response.destroy();
     }
   };
-  const server: Server = createServer(
+  const server = createServer(
     {
       key: identity.key,
       cert: identity.cert,
@@ -136,7 +137,6 @@ export async function serveHandoffAuthority(options: {
       headersTimeout: 10_000,
       requestTimeout: 10_000,
       keepAliveTimeout: 5_000,
-      maxRequestsPerSocket: 8,
     },
     (request, response) => {
       void handler(request, response);

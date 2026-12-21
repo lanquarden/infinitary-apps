@@ -1,19 +1,21 @@
 import type { X509Certificate } from "node:crypto";
 import { request as httpsRequest } from "node:https";
 import type { TLSSocket } from "node:tls";
+import type {
+  HandoffClaimAnswer,
+  HandoffDecisionAnswer,
+  HandoffSubmitAnswer,
+} from "@shared/handoff";
 import { keyPin } from "../devices/identity";
 import type { RemoteDecision } from "./approvals";
 import type {
   HandoffApprovalsAnswer,
   HandoffApprovalsQuery,
-  HandoffClaimAnswer,
   HandoffClaimEnvelope,
   HandoffControlAnswer,
   HandoffControlEnvelope,
-  HandoffDecisionAnswer,
   HandoffStatusAnswer,
   HandoffStatusQuery,
-  HandoffSubmitAnswer,
   HandoffSubmitEnvelope,
 } from "./handoffAuthority";
 

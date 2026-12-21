@@ -131,7 +131,7 @@ export type HandoffClaimAnswer =
   | { state: "waiting" }
   | { state: "delivered" }
   | { state: "refused" | "tampered" | "locked" | "unavailable" | "lost" }
-  | Exclude<HandoffStatus, "waiting" | "approved" | "delivered" | "refused">;
+  | { state: Exclude<HandoffStatus, "waiting" | "approved" | "delivered" | "refused"> };
 
 export type HandoffDecisionAnswer =
   | { state: "approved"; request: string; digest: string; journal: number }
