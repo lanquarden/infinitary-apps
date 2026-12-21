@@ -969,7 +969,7 @@ A replayed request id is refused; a broker denial or cancellation, expiry or a f
 
 `HandoffDeviceFlow` (`src/core/secrets/handoffDeviceFlow.ts`) is the device side of the same protected device flow: it signs its approvals query, reads `HandoffAuthority.approvals`, and presents the exact use (task, caller, reason, alias, alias revision, operation, destination and expiry, without the nonce or signing capability) to a protected confirmation boundary.
 `HandoffDeviceFlow.confirm` resolves the selected request from a current authoritative pending snapshot and uses that same private snapshot for the prompt and the signed allow or deny, so caller-held display fields or a changed selection cannot redirect the decision.
-Only an explicit one-use Allow signs the existing `decisionMessage`; Deny signs a device-bound, timestamped denial message; Cancel and Unavailable return typed refusals without signing.
+Only an explicit one-use Allow signs the existing `decisionMessage`; Deny signs a device-bound, timestamped denial message; Cancel and Unavailable produce no decision signature, though the pending query is signed before the prompt.
 Polling and decision signing are separate capabilities.
 Each view carries task, caller, reason, alias, alias revision, operation, destination, request id, digest, expiry and one-use challenge nonce; the reason stays one display line and the approval grants only the exact typed fields under the signed digest.
 `HandoffAuthority.approve` accepts only the existing one-use `decisionMessage` signature (`docs/secrets.md`, "Remote decisions") from a device currently enrolled at its current generation, so P-256 and Windows Hello RSA-2048 enrolled keys keep their verification path and decision format.

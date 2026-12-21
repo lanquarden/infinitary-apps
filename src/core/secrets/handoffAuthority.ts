@@ -474,10 +474,10 @@ export class HandoffAuthority {
   }
 
   /**
-   * Record one device's decision. A signed allow from a current enrolled
+   * Record one device's allow decision. A signed allow from a current enrolled
    * device signs the one-use decision over the exact request digest; the
-   * grant is signed and journaled before it can be claimed. A denial needs no
-   * signature because it grants nothing; a refusal leaves no usable grant.
+   * grant is signed and journaled before it can be claimed, and a refusal
+   * leaves no usable grant.
    */
   approve(request: string, decision: unknown): Promise<HandoffDecisionAnswer> {
     return this.run(async () => {

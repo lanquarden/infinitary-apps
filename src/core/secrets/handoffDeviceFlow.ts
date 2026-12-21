@@ -52,9 +52,10 @@ export type HandoffDeviceFlowOptions = {
  * approval handoff"): an Infinitary device with an enrolled approval key
  * reads pending views with its signed query, then presents the exact use to
  * a protected confirmation boundary. Only an explicit one-use Allow signs
- * the decision; Deny signs the device-bound denial, while Cancel and
- * Unavailable return typed refusals without signing. It works offline against
- * either `HandoffAuthority` or the pinned client and reads current enrollment.
+ * the decision and Deny signs the device-bound denial; the pending query is
+ * signed before the prompt, and Cancel and Unavailable produce no decision
+ * signature. It works offline against either `HandoffAuthority` or the pinned
+ * client and reads current enrollment.
  */
 export class HandoffDeviceFlow {
   private readonly channel: HandoffDeviceChannel;
