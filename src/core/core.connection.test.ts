@@ -59,6 +59,7 @@ import type { BrowserViewer } from "./browser/browserViews";
 import { startConnection } from "./connection/connection";
 import { replayOf } from "./connection/journal";
 import { claimLink } from "./devices/dial";
+import { ownFirewallLook } from "./devices/firewall";
 import { type Core, startCore } from "./index";
 import { createAppTools } from "./pi/appTools";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
@@ -73,6 +74,14 @@ import { keptRoot } from "./tasks/taskStops";
 vi.mock("./utilityQos", async (importOriginal) =>
   (await import("../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
+
+// A Linux host reads its own ufw into the addresses a link names; the loopback
+// link check is about the connection, not that host, so it stands in a
+// no-warning look and the host's own look returns after it.
+vi.mock("./devices/firewall", async (importOriginal) => {
+  const firewall = await importOriginal<typeof import("./devices/firewall")>();
+  return { ...firewall, ownFirewallLook: vi.fn(firewall.ownFirewallLook) };
+});
 
 /**
  * The connection over the real core (docs/connection.md, docs/devices.md):
@@ -1293,9 +1302,12 @@ describe("a development run keeps the connection to loopback at its own port", (
   let connection: ReturnType<typeof startConnection> | undefined;
 
   afterEach(async () => {
+    const firewall =
+      await vi.importActual<typeof import("./devices/firewall")>("./devices/firewall");
+    vi.mocked(ownFirewallLook).mockImplementation(firewall.ownFirewallLook);
     await connection?.close();
     connection = undefined;
-    core?.dispose();
+    await core?.dispose();
     core = undefined;
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
@@ -1313,6 +1325,7 @@ describe("a development run keeps the connection to loopback at its own port", (
   };
 
   it("the link names 127.0.0.1 at that port, a device joins there, and nothing else listens", async () => {
+    vi.mocked(ownFirewallLook).mockReturnValue(() => Promise.resolve(null));
     const { port, booted } = await boot(false);
     connection = startConnection({
       dispatch: booted.dispatch,
@@ -1357,7 +1370,7 @@ describe("a core a unit test boots announces only to the run's own dns-sd stand-
   let core: Core | undefined;
 
   afterEach(async () => {
-    core?.dispose();
+    await core?.dispose();
     core = undefined;
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
