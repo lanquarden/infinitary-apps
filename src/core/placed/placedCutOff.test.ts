@@ -821,7 +821,12 @@ describe("a task on another Mac while that Mac's own sign-in is cut off", () => 
     expect(home.supervisor.postures.workPosture(t1)).toEqual({
       state: "paused",
       reason: "access",
-      hold: { class: "signed_out", provider: "Claude", where: "on Mac mini" },
+      hold: {
+        class: "signed_out",
+        provider: "Claude",
+        where: "on Mac mini",
+        whereSaid: { m: "placeOn", a: { computer: "Mac mini" } },
+      },
     });
     // One sign-in card, and the Firstmate hears the cut-off once, for the account.
     await expect.poll(() => signInCards(at)).toEqual(["card-auth-t1"]);
@@ -947,6 +952,7 @@ describe("a task on another Mac while that Mac's own sign-in is cut off", () => 
       provider: "Claude",
       resetsAt: resetsAtMs,
       where: "on Mac mini",
+      whereSaid: { m: "placeOn", a: { computer: "Mac mini" } },
     });
     await at.dispatch("t2", "website header", "Fix the header.");
     // INF-11370 (INF-11366's plan, one wait-or-fail rule): a spent allowance holds no start in

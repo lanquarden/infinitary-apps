@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "correct-linux-firewall-and-placement-reader",
+      "reason": "Test-only: the connection test supplies a deterministic no-warning firewall look instead of reading a Linux host's ufw, and two placement tests expect the typed place words their code already returns. No app behavior changes."
+    }
+  ]
+}
